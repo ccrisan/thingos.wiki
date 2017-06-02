@@ -12,22 +12,22 @@
 
 # Features
 
- * support for popular single-board computers (see [Supported Single-board Computers])
- * quick boots (see [Boot Process])
- * read-only partitions to minimize corruption risks (see [Partition Layout])
- * simple configuration via text files (see [Configuration Files])
- * over-the-air "firmware" updates (see [Firmware Updates])
- * out-of-the box backup and restore mechanism (see [Backup/Restore])
- * high reliability (see [Watchdogs])
+ * support for popular single-board computers (see [[Supported Single-board Computers]])
+ * quick boots (see [[Boot Process]])
+ * read-only partitions to minimize corruption risks (see [[Partition Layout]])
+ * simple configuration via text files (see [[Configuration Files]])
+ * over-the-air "firmware" updates (see [[Firmware Updates]])
+ * out-of-the box backup and restore mechanism (see [[Backup/Restore]])
+ * high reliability (see [[Watchdogs]])
  * everything that [BuildRoot](https://buildroot.uclibc.org) has to offer
 
 # Getting Started
 
-Just follow the [Getting Started] guide.
+Just follow the [[Getting Started]] guide.
 
 # Supported Boards
 
-Here's a list of [Supported Single-board Computers].
+Here's a list of [[Supported Single-board Computers]].
 
 # Documentation
 
