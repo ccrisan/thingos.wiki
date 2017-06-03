@@ -38,7 +38,7 @@ Now create a branch called *thingos* to track the thingOS master branch:
 
     git branch --track thingos thingos/master
 
-Finally, switch to your master branch, which is identical to thingos/master, for now:
+Finally, switch to your master branch, which is up to date with thingos/master, for now:
 
     git checkout master
 
