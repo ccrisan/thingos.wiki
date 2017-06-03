@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/watch.conf`. At first boot, it is created from the template file `/boot/watch.conf`, if present, or otherwise from [`/etc/watch.conf`](https://github.com/ccrisan/motioneyeos/blob/master/board/common/overlay/etc/watch.conf).
+The file can be found at `/data/etc/watch.conf`. At first boot, it is created from the template file `/boot/watch.conf`, if present, or otherwise from [`/etc/watch.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/watch.conf).
 
 The file contains settings that control how various components of the system (such as services or network connectivity) are watched over.
 
@@ -45,11 +45,3 @@ Determines the timeout, in seconds, to wait for a successful TCP connection esta
 ##### `netwatch_interval`
 
 Determines the interval, in seconds, at which the netwatch test will be run. Defaults to `20`.
-
-##### `meyewatch_disable`
-
-If set to `true`, disables watching over the motionEye server. Defaults to `false`.
-
-##### `meyewatch_timeout`
-
-Determines the timeout, in seconds, to wait for an answer from the motionEye server, before considering the service dead and rebooting. Defaults to `120`.
