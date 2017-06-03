@@ -7,4 +7,4 @@ The file lives at `/data/etc/fstab.user`. It's not present by default and should
 The standard `fstab` file format is expected, e.g.:
 
     # <file system>    <mount point>    <type>    <options>    <dump>    <pass>
-    # /dev/sdc1        /data/mydisk     ext4      defaults      0         0
+      /dev/sdc1        /data/mydisk     ext4      defaults      0         0
