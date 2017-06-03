@@ -27,10 +27,10 @@ The *data* partition contains all the editable configuration files, logs and all
 
 Three different *fstab* files are used to mount the available filesystem, as follows:
 
-##### [/etc/fstab.sys](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.sys) is used by [mountsys](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/mountsys) to mount the pseudo-filesystems before executing any init script.
+*[/etc/fstab.sys](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.sys) is used by [mountsys](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/mountsys) to mount the pseudo-filesystems before executing any init script.
 
-##### [/etc/fstab.disk](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.disk) is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount the filesystems on the SD card.
+* [/etc/fstab.disk](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.disk) is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount the filesystems on the SD card.
 
-##### [/etc/fstab.extra](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.extra) is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any additional filesystems required by the OS.
+* [/etc/fstab.extra](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.extra) is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any additional filesystems required by the OS.
 
-##### /data/etc/fstab.user, if present, is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any user-configured filesystems.
+* /data/etc/fstab.user, if present, is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any user-configured filesystems.
