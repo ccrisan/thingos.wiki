@@ -19,8 +19,6 @@ Keep in mind that *boot* and *root* partitions are both overwritten when perform
 
 ### The Data Partition
 
-The *data* partition contains all the editable configuration files, logs and all other files that need to be persisted.
-
 The *data* partition is created and formatted at first boot in such a way that it fills up all remaining space on the SD card.
 
-Wiping out the *data* partition is equivalent to a *factory reset*.
+The *data* partition contains all the editable configuration files, logs and all other files that need to be persisted. This is the only partition on the SD card that is normally writable. Wiping out the *data* partition is equivalent to a *factory reset*.
