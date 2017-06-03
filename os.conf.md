@@ -20,7 +20,7 @@ If set to `true`, the system will consider prereleases/beta versions when checki
 
 ##### `os_tty_login`
 
-Determines the tty to be used as a login console (used for debugging purposes). The default value depends on the board, but it usually is `tty1`.
+Determines the tty to be used as a login console (used for debugging purposes). The default value depends on the board, but it usually is either `tty1` or `ttyS0`.
 
 ##### `os_eth`
 
