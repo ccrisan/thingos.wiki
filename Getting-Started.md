@@ -46,7 +46,8 @@ Finally, switch to your master branch, which is up to date with thingos/master, 
 
 Everytime you want to pull in changes from thingOS, you'll need to update the thingOS branch:
 
-    git checkout thingos && git pull
+    git checkout thingos
+    git pull
     
 Then you need to merge the changes into your master (or whatever branch you use):
 
