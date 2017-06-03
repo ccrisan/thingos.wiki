@@ -1,6 +1,6 @@
 * [Home](https://github.com/ccrisan/thingos/wiki)
 * [[Getting Started]]
-* [[Supported Single-board Computers]]
+* [[Supported Devices|Supported Single-board Computers]]
     * [[Add New Board]]
 * Source Code
     * [[Source Layout]]
