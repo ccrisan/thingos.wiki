@@ -4,7 +4,7 @@
     * [[Add New Board]]
 * Source Code
     * [[Source Layout]]
-    * [[Board Default Configurations]]
+    * [[Board Configurations]]
     * [[Building OS Images]]
     * [[Add New Packages]]
 * [[OS Configuration]]
