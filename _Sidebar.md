@@ -9,7 +9,7 @@
     * [[Add New Packages]]
 * [[OS Configuration]]
     * [[Batteries Included]]
-    * [Configuration Files]
+    * Configuration Files
         * [[date.conf]]
         * [[modprobe.conf]]
         * [[modules]]
