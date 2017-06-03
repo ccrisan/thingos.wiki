@@ -7,9 +7,15 @@
     * [[Board Default Configurations]]
     * [[Building OS Images]]
     * [[Add New Packages]]
-* OS Configuration
-    * [[Configuration Files]]
+* [[OS Configuration]]
     * [[Batteries Included]]
+    * [Configuration Files]
+    * [[date.conf]]
+    * [[modprobe.conf]]
+    * [[modules]]
+    * [[os.conf]]
+    * [[static_ip.conf]]
+    * [[watch.conf]]
 * Core Features
     * [[Reliability]]
     * [[Firmware Updates]]
