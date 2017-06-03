@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/static_ip.conf`. At first boot, it is created from the template file `/boot/static.conf`, if present, or otherwise from `/etc/static.conf`, if present. 
+The file can be found at `/data/etc/static_ip.conf`. At first boot, it is created from the template file `/boot/static_ip.conf`, if present, or otherwise from `/etc/static_ip.conf`, if present. 
 
 If the file is present at all, values defined by it are used to control the static IP configuration of the system.
 
