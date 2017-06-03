@@ -11,6 +11,7 @@
     * [[Batteries Included]]
     * Configuration Files
         * [[date.conf]]
+        * [[fstab.user]]
         * [[modprobe.conf]]
         * [[modules]]
         * [[os.conf]]
