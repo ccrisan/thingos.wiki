@@ -1,6 +1,6 @@
-### Partitions
+### SD Card Partition Layout
 
-thingOS uses three partitions:
+thingOS uses three partitions on the SD card:
 
 * a *boot* partition, FAT32, about 20M, mounted read-only at `/boot`
 * a *root* partition, EXT4, about 180M, mounted read-only at `/`
@@ -22,3 +22,15 @@ Keep in mind that *boot* and *root* partitions are both overwritten when perform
 The *data* partition is created and formatted at first boot in such a way that it fills up all remaining space on the SD card.
 
 The *data* partition contains all the editable configuration files, logs and all other files that need to be persisted. This is the only partition on the SD card that is normally writable. Wiping out the *data* partition is equivalent to a *factory reset*.
+
+### fstab Files
+
+Three different *fstab* files are used to mount the available filesystem, as follows:
+
+##### [/etc/fstab.sys](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.sys) is used by [mountsys](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/mountsys) to mount the pseudo-filesystems before executing any init script.
+
+##### [/etc/fstab.disk](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.disk) is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount the filesystems on the SD card.
+
+##### [/etc/fstab.extra](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.extra) is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any additional filesystems required by the OS.
+
+##### /data/etc/fstab.user, if present, is used by [S01mountall](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any user-configured filesystems.
