@@ -15,10 +15,10 @@
  * support for popular single-board computers (see [[Supported Single-board Computers]])
  * quick boots (see [[Boot Process]])
  * read-only partitions to minimize corruption risks (see [[Partitions]])
- * simple configuration via text files (see [[Configuration Files]])
+ * simple configuration via text files (see [[OS Configuration]])
  * over-the-air "firmware" updates (see [[Firmware Updates]])
  * out-of-the box backup and restore mechanism (see [[Backup/Restore]])
- * high reliability (see [[Watchdogs]])
+ * high reliability (see [[Reliability]])
  * everything that [BuildRoot](https://buildroot.uclibc.org) has to offer
 
 # Getting Started
