@@ -22,7 +22,7 @@
     * [[Firmware Updates]]
     * [[Backup/Restore]]
 * [[Internals]]
-    * [[Partition Layout]]
+    * [[Partitions]]
     * [[Boot Process]]
     * [[Init Scripts]]
 * [[FAQ]]
