@@ -16,6 +16,7 @@
         * [[modules]]
         * [[os.conf]]
         * [[static_ip.conf]]
+        * [[version]]
         * [[watch.conf]]
 * Core Features
     * [[Reliability]]
