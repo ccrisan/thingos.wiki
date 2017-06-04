@@ -6,6 +6,7 @@
 * [Customization](#customization)
 * [Building](#building)
 * [Installing](#installing)
+* [Committing](#committing)
 * [First Boot](#first-boot)
 
 ***
@@ -56,6 +57,8 @@ Then you need to merge the changes into your master (or whatever branch you use)
 
 ### Customization
 
+##### Packages
+
 The default configurations that come with thingOS aren't too useful as they are; you need to include some packages into your build to make it useful. BuildRoot allows selecting from a variety of packages using a user-friendly tool that you can start with (replace `<board_name>` with your actual board name, e.g. `raspberrypi3`):
 
     ./build.sh <board_name> xconfig
@@ -68,10 +71,44 @@ If you want to find out more on configuring your build, see BuildRoot's [configu
 
 In theory you can tweak whatever the too allows you, but it is recommended that you only add/remove *target packages*, as thingOS relies on various settings. See [[Internals]] to get an idea on what you should and what you should not tweak.
 
+##### Init Scripts
+
 If you include packages that need to be started at boot, they most likely come with a default init script. However, it may not work with the thingOS setup and you may not be satisfied with the order given to the script. You can get rid of it by adding it to [`cleanups.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/cleanups.sh) and you can design your own, following the guidelines from [[Init Scripts]].
+
+##### Build Wrapper
+
+As you probably have figured out already, thingOS provides a wrapper around the `make` commands used by BuildRoot, called `build.sh`. Its purpose is to make your like a bit easier when it comes to managing multiple boards at once. You can run `build.sh all <target>` instead of one `build.sh <board_name> <target>` for each available board and the command will be sequentially executed for all supported boards.
+
+To summarize, `build.sh <board_name> <target>` is practically equivalent to `make O=output/<board_name> <target>`, except for targets such as `mkimage` or `mkrelease`.
+
+##### Version
+
+You'll probably want to update the version of your operating system, as well as its name. You can do that by editing the [[version]] file.
 
 ### Building
 
+To build the OS image for your board, run:
+
+    ./build.sh <board_name>
+
+Go and fix yourself a coffee, because this is going to take a while (1-2 hours, depending on your machine).
+
+If your build succeeded, after tons of mesmerizing text, you'll see a line saying `build successful`. It's now time to build the final OS image (a gzipped .img file with the entire SD card image):
+
+    ./build.sh <board_name> mkrelease
+
+If the image has been put together successfully, you'll get a line saying:
+
+    your gzipped image is ready at /path/to/mythingos-<board_name>-<version>.img.gz
+
 ### Installing
+
+### Committing
+
+Until this point, everything happened in the folder `output/<board_name>`, which is systematically omitted by `.gitignore`.
+
+If you're satisfied with the OS image you have, you'll probably want to commit your changes and push them to your git server. Saving the BuildRoot configuration to git involves updating your `configs/<board_name>_defconfig` file:
+
+    ./build.sh <board_name> savedefconfig
 
 ### First Boot
