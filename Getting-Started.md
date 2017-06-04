@@ -107,6 +107,10 @@ Now that you have your `/path/to/mythingos-<board_name>-<version>.img.gz` file, 
 
     ./writeimage.sh -i /path/to/mythingos-<board_name>-<version>.img.gz -d /dev/mmcblk0
 
+You can also preconfigure your image as it is written to the SD. You can, for example, tell it to connect to a wireless network or set a static IP. For more details, run:
+
+    ./writeimage.sh
+
 ### Committing
 
 Until this point, almost everything happened in the folder `output/<board_name>`, which is systematically omitted by `.gitignore`.
