@@ -103,12 +103,25 @@ If the image has been put together successfully, you'll get a line saying:
 
 ### Installing
 
+Now that you have your `/path/to/mythingos-<board_name>-<version>.img.gz` file, it's time to "burn" it to an SD card. You can do that using whatever means you have (including the good old `dd` command), but the recommended way is to use the [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/master/writeimage.sh) script (replacing `/dev/mmcblk0` with your card reader's device, e.g. /dev/sdc):
+
+    ./writeimage.sh -i /path/to/mythingos-<board_name>-<version>.img.gz -d /dev/mmcblk0
+
 ### Committing
 
-Until this point, everything happened in the folder `output/<board_name>`, which is systematically omitted by `.gitignore`.
+Until this point, almost everything happened in the folder `output/<board_name>`, which is systematically omitted by `.gitignore`.
 
 If you're satisfied with the OS image you have, you'll probably want to commit your changes and push them to your git server. Saving the BuildRoot configuration to git involves updating your `configs/<board_name>_defconfig` file:
 
     ./build.sh <board_name> savedefconfig
+
+You probably have changed stuff in the `board` directory as well. In any case, you can safely add all changes to git and commit them:
+
+    git add .
+    git commit -am '<your_commit_message>'
+
+Don't forget to push your changes at some point:
+
+    git push
 
 ### First Boot
