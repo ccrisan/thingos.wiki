@@ -129,3 +129,13 @@ Don't forget to push your changes at some point:
     git push
 
 ### First Boot
+
+It is recommended that you do your first boot with a monitor attached, if your board can display output to a framebuffer, or otherwise you could use a serial terminal to watch the boot process.
+
+The first boot involves a few initialization steps and therefore it takes a bit more (1 - 2 minutes, depending on the board and SD card). *It is important that you do not disconnect or reboot your board during these first two minutes!*
+
+The initialization steps include:
+ * allocating & formatting the data partition
+ * creating the required directory structure on the data partition
+ * initializing SSH keys
+ * other service-specific initializations
