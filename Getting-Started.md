@@ -26,7 +26,7 @@ Before hitting the road, make sure that:
 
 With thingOS the workflow is a bit different than what you're probably expecting. In order to develop your OS, you're supposed to *fork* the thingOS repo and do your work on your own repo, unless, of course, you want to contribute directly to the thingOS project.
 
-Start by creating your own empty git repo, called *mythingos*:
+Either fork thingOS on GitHub or start by creating your own empty git repo, called *mythingos*:
 
     mkdir mythingos && cd mythingos && git init
 
