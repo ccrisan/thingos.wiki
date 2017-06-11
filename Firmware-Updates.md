@@ -15,7 +15,7 @@
 
 The firmware update process is divided into five successive steps:
 
-1. Downloading the new OS image archive
+##### Downloading The New OS Image Archive
 
     The very first thing the update process does is to make sure there's enough space on the SD card. The process will stop immediately unless there are at least 500MB available on the data partition
     
@@ -25,11 +25,11 @@ The firmware update process is divided into five successive steps:
     
     The archive file is downloaded in the `/data/.fwupdate` folder, using `curl`.
 
-2. Extracting the OS image archive
+##### Extracting The OS Image Archive
 
     The OS image archive needs to be extracted before it can be used. It contains the entire disk image that's going to be written to the SD card, compressed using gzip. During this step, the file is decompressed using `gunzip`.
 
-3. Flashing boot partition
+##### Flashing Boot Partition
 
     First off we make a backup of the root partition in `/data/.fwupdate/old_boot`. We need this backup for preserving some settings that live on the boot partition and need to be kept across upgrades.
 
@@ -39,13 +39,13 @@ The firmware update process is divided into five successive steps:
     
     The last part of this step is restoring boot configuration. After the boot partition is remounted, if the file `/usr/libexec/fw-restore-boot-cfg` is present, it is executed with the boot backup directory as argument. The script is responsible for effectively restoring files and/or contents inside files from the old boot directory to the new one. This file is board-specific and may be missing for some boards.
     
-4. Preparing for initramfs and rebooting
+##### Preparing For Initramfs
 
     The boot partition is remounted read-write so that boot configuration can be tweaked. The board-specific shell script `/usr/libexec/fw-prepare-boot` is executed then and it is expected to prepare the boot configuration so that it after reboot, the firmware update initramfs will be used.
     
     The system is then rebooted.
     
-5. Flashing root partition
+##### Flashing Root Partition
 
     The board-specific initramfs image file that is present on the boot partition is now used to assure an in-memory root filesystem so that the actual root partition can be safely overwritten.
     
