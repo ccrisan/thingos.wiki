@@ -1,13 +1,10 @@
 ### Topics:
 
-* [Prerequisites](#prerequisites)
-* [Preparing Your Repo](#preparing-your-repo)
-* [Synchronizing thingOS Changes](#synchronizing-thingos-changes)
-* [Customization](#customization)
-* [Building](#building)
-* [Installing](#installing)
-* [Committing](#committing)
-* [First Boot](#first-boot)
+* [How It Works](#how-it-works)
+* [The `fwupdate` Command](#the-fwupdate-command)
+* [Version Listing Scripts](#version-listing-scripts)
+* [Post-Upgrade Scripts](#post-upgrade-scripts)
+* [Rebuilding Initramfs Images](#rebuilding-initramfs-images)
 
 ***
 
