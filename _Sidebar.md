@@ -18,6 +18,7 @@
         * [[static_ip.conf]]
         * [[version]]
         * [[watch.conf]]
+        * [[wpa_supplicant.conf]]
 * Core Features
     * [[Reliability]]
     * [[Firmware Updates]]
