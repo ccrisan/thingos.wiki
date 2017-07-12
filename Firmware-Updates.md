@@ -77,6 +77,7 @@ Here's a brief explanation of the `fwupdate` script usage:
      * `extracted <version>`
      * `flashing boot <version>`
      * `boot ready <version>`
+ * `fwupdate upgrade <version|url>` will perform a full upgrade to the given version or URL
 
 If the phase order is not respected (e.g. `extract` is called before `download`), the `fwupdate` script will complain about missing required files. Calling the script for the same phase twice will simply repeat the phase (e.g. redownload the OS image).
 
