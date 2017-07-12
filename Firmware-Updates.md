@@ -2,8 +2,9 @@
 
 * [How It Works](#how-it-works)
 * [The `fwupdate` Command](#the-fwupdate-command)
+* [Versions](#versions)
 * [Version Listing Scripts](#version-listing-scripts)
-* [Post-Upgrade Scripts](#post-upgrade-scripts)
+* [Post-upgrade Scripts](#post-upgrade-scripts)
 * [Rebuilding Initramfs Images](#rebuilding-initramfs-images)
 
 ***
@@ -50,20 +51,74 @@ The special [`init`](https://github.com/ccrisan/thingos/blob/master/board/common
     
 If the optional, board-specific file `/prepare_initramfs` is present on the initramfs image, it is executed to help preparing the board ramfs environment.
     
-Then the root partition is written from the disk image on the data partition, using the `dd` command.
+Then the root partition is read from the extracted disk image and written on the data partition, using the `dd` command.
     
 Finally, the board-specific `/remove_initramfs` shell script is executed to commute the boot configuration back to normal (that is, straight to the OS, using the disk root filesystem).
     
-The system is the rebooted.
+The system is then rebooted.
 
 ### The `fwupdate` Command
 
-The firmware update process is controlled via one single shell script called [`fwupdate`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/sbin/fwupdate). 
+The firmware update process is controlled via one single shell script called [`fwupdate`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/sbin/fwupdate). It can be invoked separately for each upgrade phase or it can be executed once and be instructed to perform a full "unattended" upgrade. The separate phases way is meant to be used by frontends so that some kind of progress can be dispayed. The full upgrade command is usually helpful when upgrading manually, from the command line.
+
+Here's a brief explanation of the `fwupdate` script usage:
+
+ * `fwupdate versions` will simply list all available versions that match the currently running system.
+ * `fwupdate current` will display the current version
+ * `fwupdate download <version|url>` will download the OS image with the given version or from the given URL
+ * `fwupdate extract` will extract the previously downloaded OS image
+ * `fwupdate flashboot` will flash the boot partition using the previously extracted OS image
+ * `fwupdate flashreboot` will switch the boot configuration to flashing mode and will reboot
+ * `fwupdate status` can be used at any moment to display the current firmware updating status, which is one of:
+     * `idle`
+     * `downloading <version>`
+     * `downloaded <version>`
+     * `extracting <version>`
+     * `extracted <version>`
+     * `flashing boot <version>`
+     * `boot ready <version>`
+
+If the phase order is not respected (e.g. `extract` is called before `download`), the `fwupdate` script will complain about missing required files. Calling the script for the same phase twice will simply repeat the phase (e.g. redownload the OS image).
+
+### Versions
+
+The version text should be something alphabetically sortable and may contain groups separated by dots. When comparing versions, corresponding groups are compared as strings, so it's expected that they are of same length. Besides the separating dots, only digits and letters should be used in version texts.
+
+The file `/etc/version` contains the version of the currently running firmware. The file is also copied to `/data/etc/version` so that the OS can detect version mismatches between the system (root partition) and the data partition.
 
 ### Version Listing Scripts
 
-The shell script [`list-versions-github`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/list-versions-github), for example, will give details about all available versions for all supported boards.
+The shell script [`list-versions-github`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/list-versions-github), for example, will give details about all available versions for all supported boards. There's a corresponding variant for BitBucket, [`list-versions-bitbucket`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/list-versions-bitbucket).
 
-### Post-Upgrade Scripts
+Other methods of listing firmware versions can be added by writing a corresponding helper script, naming it `list-versions-<method>` and placing it in `/usr/libexec/`. The new `method` should then be configured in `os.conf` in the variable [`os_firmware_method`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_method).
+
+The script will be called with the value from [`os_firmware_repo`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_repo) as argument. It is then expected to write each known version at the standard output, line by line, in the following format:
+
+    <version>|<prerelease>|<board>|<url>
+
+The returned fields have the following meaning:
+
+ * `version` is the version string of the OS image (e.g. `20170314`)
+ * `prerelease` is either `true` or `false`, helping the system distinguish between *stable* releases and *prereleases*
+ * `board` is the name of the board, helping the system select OS images that match the current board, based on `/etc/board`
+ * `url` is the actual URL where the OS image archive can be downloaded from
+    
+The helper script will be invoket with two special environment variables that contain the credentials set in [`os_firmware_username`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_username) and [`os_firmware_password`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_password). The corresponding environment variables are `FW_USERNAME` and `FW_PASSWORD`. The same credentials will be used by the `curl` command to download the OS image from the given URL.
+
+Prerelease versions will only be considered if [`os_prereleases`](https://github.com/ccrisan/thingos/wiki/os.conf#os_prereleases) is set to `true`.
+
+### Post-upgrade Scripts
+
+Using the contents of the files `/etc/version` and `/data/etc/version`, the OS can detect if the firmware has been updated and can execute a series of commands called *post-upgrade scripts*. Knowing that the data partition is not updated by the firmware update mechanism, these can be used to update files on the data partition to match the new version.
+
+Post-upgrade scripts live in `/usr/share/post-upgrade` and must have the name `<version>.sh` (e.g. `20170314.sh`). The [`S14postupgrade`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S14postupgrade) init script will check if system version higher than the one on the data partition and will run all post-upgrade scripts that correspond to versions higher than the data version, one by one, in order.
 
 ### Rebuilding Initramfs Images
+
+Initramfs images differ from board to board. Each board has its own initramfs image configuration file that has to be used with BuildRoot just like the configuration for the board OS image. These initramfs configuration files live in `configs/<board>_initramfs_defconfig`. For a Raspberry PI board you would run the following command to rebuild the initramfs image:
+
+    ./build.sh raspberrypi_initramfs
+
+The resulted image can be found in `output/<board>/images`; its name and format differs from board to board. You'll need to copy this file to the `board/<board>` directory and overwrite the existing initramfs image.
+
+
