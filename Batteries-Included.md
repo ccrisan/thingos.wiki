@@ -27,6 +27,12 @@ The wireless connection is handled by the `wpa_supplicant` daemon. The [`S35wifi
 
 ### Cron Daemon
 
+The cron daemon included by default with thingOS is the one embedded in BusyBox. It is started at boot by [`S51crond`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S51crond).
+
+Two instances are started: one for the system configuration ([`/etc/crontabs`](https://github.com/ccrisan/thingos/tree/master/board/common/overlay/etc/crontabs)) and one for the "user" configuration (`/data/etc/crontabs`).
+
+The standard `crontab -e` command can be used to edit the "user" cron configuration.
+
 ### Logrotate
 
 ### Syslog
