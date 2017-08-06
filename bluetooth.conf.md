@@ -18,3 +18,5 @@ An official example of a Bluetooth configuration file can be found [here](https:
     [Policy]
     AutoEnable = true
     FastConnectable = true
+
+In the absence of a `Name` directive, the hostname of the system will be used.
