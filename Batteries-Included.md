@@ -15,3 +15,7 @@ thingOS comes with many services that are commonly found in a Linux distro:
 ### Logrotate
 
 ### Syslog
+
+### Udev
+
+### DBus
