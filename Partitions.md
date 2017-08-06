@@ -34,3 +34,9 @@ Three different *fstab* files are used to mount the available filesystem, as fol
 * [`/etc/fstab.extra`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.extra) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any additional filesystems required by the OS.
 
 * `/data/etc/fstab.user`, if present, is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any user-configured filesystems.
+
+### External Drives
+
+Common partitions found on any connected drives are automatically mounted at `/data/media`. These partition types include *ext2*, *ext3*, *ext4*, *fat32* and *ntfs*. The mount point is built based on the block device name (e.g. `/data/media/sdb2`).
+
+This job is done by *udev* and its [storage rules file](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/udev/rules.d/61-usb-storage.rules).
