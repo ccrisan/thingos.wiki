@@ -11,6 +11,8 @@ thingOS comes with many services that are commonly found in a Linux distro:
 * [Udev](#udev)
 * [DBus](#dbus)
 
+***
+
 ### WiFi
 
 ### Bluetooth
