@@ -15,6 +15,8 @@ thingOS comes with many services that are commonly found in a Linux distro:
 
 ### WiFi
 
+The wireless connection is handled by the `wpa_supplicant` daemon. The [`S35wifi`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S35wifi) init script starts and monitors the wireless connection, if a wireless network is configured in [`wpa_supplicant.conf`](https://github.com/ccrisan/thingos/wiki/wpa_supplicant.conf).
+
 ### Bluetooth
 
 ### 3G/4G Modem
