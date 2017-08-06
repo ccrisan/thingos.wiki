@@ -11,6 +11,7 @@
     * [[Batteries Included]]
     * [[Network Connection]]
     * Configuration Files
+        * [[bluetooth.conf]]
         * [[date.conf]]
         * [[fstab.user]]
         * [[localtime]]
