@@ -27,6 +27,7 @@
     * [[Partitions]]
     * [[Boot Process]]
     * [[Init Scripts]]
+    * [[Logs]]
 * [[FAQ]]
 * [[Troubleshooting]]
 * Various
