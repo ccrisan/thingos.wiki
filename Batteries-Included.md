@@ -19,7 +19,9 @@ The wireless connection is handled by the `wpa_supplicant` daemon. The [`S35wifi
 
 ### Bluetooth
 
-The init script [`S37bluetooth`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S37bluetooth) that takes care of initializing the Bluetooth stack has been included with thingOS. However, the BlueZ 5 packages aren't enabled by default; you'll need to enable the `bluez-utils 5.x` as well as the `build CLI client` option and possibly other tools and plugins.
+The init script [`S37bluetooth`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S37bluetooth) that takes care of initializing the Bluetooth stack has been included with thingOS. The BlueZ 5 packages are enabled by default, together with the required command line tools.
+
+The [`bluetooth.conf`](https://github.com/ccrisan/thingos/wiki/bluetooth.conf) file is used to configure the bluetooth stack.
 
 ### 3G/4G Modem
 
