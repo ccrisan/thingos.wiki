@@ -12,6 +12,7 @@
     * Configuration Files
         * [[date.conf]]
         * [[fstab.user]]
+        * [[localtime]]
         * [[modprobe.conf]]
         * [[modules]]
         * [[os.conf]]
