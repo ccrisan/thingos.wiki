@@ -9,6 +9,7 @@
     * [[Add New Packages]]
 * [[OS Configuration]]
     * [[Batteries Included]]
+    * [[Network Connection]]
     * Configuration Files
         * [[date.conf]]
         * [[fstab.user]]
