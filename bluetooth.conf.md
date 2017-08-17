@@ -6,7 +6,7 @@ The file lives at `/data/etc/bluetooth.conf`. At first boot, it is created from 
 
 The file is used as configuration for the `BlueZ 5` Bluetooth stack. In fact, the configuration file used by the `bluetoothd` daemon is `/etc/bluetooth/main.conf`, which, through some indirections, will have the content of the  `/data/etc/bluetooth.conf`.
 
-An official example of a Bluetooth configuration file can be found [here](https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/src/main.conf). Following is a common example of a `bluetooth.conf` file that will connect to the network named `mynet` with network key `mykey1234`:
+An official example of a Bluetooth configuration file can be found [here](https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/src/main.conf). Following is a simple example of a `bluetooth.conf` file:
 
     [General]
     Name = myThingOS
