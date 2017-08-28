@@ -27,14 +27,14 @@ Currently the following single-board computers are supported:
 ### Raspberry PI (A, B, A+, B+, Compute Module, Zero and Zero W models)
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.4 (raspbian)
+* kernel: 4.9 (raspbian)
 
 ### Raspberry PI 2
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.4 (raspbian)
+* kernel: 4.9 (raspbian)
 
 ### Raspberry PI 3
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.4 (raspbian)
+* kernel: 4.9 (raspbian)
