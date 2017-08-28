@@ -1,10 +1,10 @@
 ### Configuration Paths
 
-Most of the programs/services/daemons will expect to find their configuration files somewhere under `/etc`. While this directory is present on a thingOS machine, it's normally read-only. All programs/services/daemons should deal with this limitation.
+Most of the programs/services/daemons will expect to find their configuration files somewhere under `/etc`. While this directory is present on a thingOS machine, it's normally read-only. All services should deal with this limitation.
 
-If the program/service/daemon comes with a hardcoded configuration file and its configuration never changes afterwards, the OS can simply provide the file at compile time, at the expected location in `/etc`.
+If the service comes with a hardcoded configuration file and its configuration never changes afterwards, the OS can simply provide the file at compile time, at the expected location in `/etc`.
 
-If the configuration of a program/service/daemon can be changed during normal OS use, the system OS image should include symlinks to the configuration file (or to an included part) that is present on the (writable) data partition.
+If the configuration of a service can be changed during normal OS use, the system OS image should include symlinks to the configuration file (or to an included part) that is present on the (writable) data partition.
 
 If a configuration file is built dynamically at each boot (such as the `/etc/resolv.conf` file), a symlink should be used to point to the file placed in `/var/run`. The `/var/run` folder is in its turn a symlink to `/tmp`, which resides in RAM.
 
