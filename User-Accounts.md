@@ -20,4 +20,4 @@ The service-specific password can be synchronized with the Unix account password
 
 Executing `adminpasswd` with the `PASSWORD` environment variable set to the new password will update the Unix root/admin password accordingly.
 
-Moreover, if you want to update other accounts' passwords as well (such as Samba, by calling `smbpasswd`), you can create an executable script in `/etc/adminpasswd.d`. All executable scripts in this directory will be executed with the `PASSWORD` environment set.
+Moreover, if you want to update other accounts' passwords as well (such as Samba, by calling `smbpasswd`), you can create an executable script in `/etc/adminpasswd.d`. All executable scripts in this directory will be executed with the `PASSWORD` environment set, whenever the `adminpasswd` helper is run.
