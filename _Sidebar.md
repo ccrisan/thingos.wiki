@@ -31,6 +31,7 @@
     * [[Boot Process]]
     * [[Init Scripts]]
     * [[Logs]]
+    * [[User Accounts]]
 * [[FAQ]]
 * [[Troubleshooting]]
 * Various
