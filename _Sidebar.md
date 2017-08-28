@@ -10,7 +10,7 @@
 * [[OS Configuration]]
     * [[Batteries Included]]
     * [[Network Connection]]
-    * Configuration Files
+    * [[Configuration Files]]
         * [[bluetooth.conf]]
         * [[date.conf]]
         * [[fstab.user]]
