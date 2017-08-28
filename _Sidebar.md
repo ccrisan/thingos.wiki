@@ -26,6 +26,7 @@
     * [[Reliability]]
     * [[Firmware Updates]]
     * [[Backup/Restore]]
+    * [[Other Goodies]]
 * [[Internals]]
     * [[Partitions]]
     * [[Boot Process]]
