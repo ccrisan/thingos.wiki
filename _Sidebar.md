@@ -14,6 +14,7 @@
         * [[bluetooth.conf]]
         * [[date.conf]]
         * [[fstab.user]]
+        * [[hostapd.conf]]
         * [[localtime]]
         * [[modprobe.conf]]
         * [[modules]]
