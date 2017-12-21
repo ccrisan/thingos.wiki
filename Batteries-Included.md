@@ -4,6 +4,7 @@ thingOS comes with many useful services:
 * [WiFi Access Point](#wifi-access-point)
 * [Bluetooth](#bluetooth)
 * [3G/4G Modem](#3g-4g-modem)
+* [DHCP Server](#dhcp-server)
 * [Date/Time](#date-time)
 * [SSH Server](#ssh-server)
 * [Cron Daemon](#cron-daemon)
@@ -37,6 +38,12 @@ The init script [`S37bluetooth`](https://github.com/ccrisan/thingos/blob/master/
 The [`bluetooth.conf`](https://github.com/ccrisan/thingos/wiki/bluetooth.conf) file is used to configure the bluetooth stack.
 
 ### 3G/4G Modem
+
+### DHCP Server
+
+The DHCP server is handled by the `dnsmasq` daemon. The [`S45dnsmasq`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S45dnsmasq) init script starts the daemon, if the [`dnsmasq.conf`](https://github.com/ccrisan/thingos/wiki/dnsmasq.conf) configuration file is present.
+
+**Note** that the `dnsmasq` package is not enabled by default in thingOS.
 
 ### Date/Time
 
