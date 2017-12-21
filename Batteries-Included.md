@@ -1,4 +1,4 @@
-thingOS comes with many services that are commonly found in a Linux distro:
+thingOS comes with many useful services:
 
 * [WiFi](#wifi)
 * [WiFi Access Point](#wifi-access-point)
@@ -19,6 +19,16 @@ thingOS comes with many services that are commonly found in a Linux distro:
 The wireless connection is handled by the `wpa_supplicant` daemon. The [`S35wifi`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S35wifi) init script starts and monitors the wireless connection, if a wireless network is configured in [`wpa_supplicant.conf`](https://github.com/ccrisan/thingos/wiki/wpa_supplicant.conf).
 
 ### WiFi Access Point
+
+The wireless access point is handled by the `hostapd` daemon. The [`S33hostapd`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S33hostapd) init script starts and monitors the daemon, if the [`hostapd.conf`](https://github.com/ccrisan/thingos/wiki/hostapd.conf) configuration file is present.
+
+Keep in mind however that:
+
+ * your WiFi adapter (driver) may not support the AP mode and may simply not work with `hostapd`
+ * wireless drivers are known to be less stable and less reliable when acting as an access point than when used as a client (station)
+ * the actual throughput when using such an AP is often less than that of a regular wireless router
+
+**Note** that the `hostapd` package is not enabled by default in thingOS.
 
 ### Bluetooth
 
