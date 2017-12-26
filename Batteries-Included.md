@@ -33,9 +33,11 @@ Keep in mind however that:
 
 ### Bluetooth
 
-The init script [`S37bluetooth`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S37bluetooth) that takes care of initializing the Bluetooth stack has been included with thingOS. The BlueZ 5 packages are enabled by default, together with the required command line tools.
+The init script [`S37bluetooth`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S37bluetooth) that takes care of initializing the Bluetooth stack. 
 
 The [`bluetooth.conf`](https://github.com/ccrisan/thingos/wiki/bluetooth.conf) file is used to configure the bluetooth stack.
+
+**Note** that the `bluez-utils 5.x` package is not enabled by default in thingOS.
 
 ### 3G/4G Modem
 
