@@ -4,7 +4,7 @@ The file can be found at `/data/etc/hostapd.conf`. At first boot, it is created 
 
 If the file is present, the [hostapd](https://w1.fi/hostapd/) daemon will be started to enable the *WiFi access point* on your system.
 
-**Note** that the hostapd package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
+**Note** that the `hostapd` package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
 ## File Format
 
