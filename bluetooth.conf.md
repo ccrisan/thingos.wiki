@@ -2,7 +2,7 @@
 
 The file lives at `/data/etc/bluetooth.conf`. At first boot, it is created from the template file `/boot/bluetooth.conf`, if present, or otherwise from `/etc/bluetooth.conf`. The file is not present by default and should be created by the user, if the Bluetooth stack is needed.
 
-**Note** that the bluez5 package required for bluetooth to work is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
+**Note** that the `bluez-utils 5.x` package required for Bluetooth to work is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
 ## File Format
 
