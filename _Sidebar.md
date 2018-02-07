@@ -13,6 +13,7 @@
     * [[Configuration Files]]
         * [[bluetooth.conf]]
         * [[date.conf]]
+        * [[dnsmasq.conf]]
         * [[fstab.user]]
         * [[hostapd.conf]]
         * [[localtime]]
