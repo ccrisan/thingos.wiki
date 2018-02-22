@@ -7,6 +7,7 @@
     * [[Board Configurations]]
     * [[Building OS Images]]
     * [[Add New Packages]]
+    * [[Branches]]
 * [[OS Configuration]]
     * [[Batteries Included]]
     * [[Network Connection]]
