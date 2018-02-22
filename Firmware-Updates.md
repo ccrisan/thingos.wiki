@@ -25,7 +25,7 @@ The archive file is downloaded in the `/data/.fwupdate` folder, using `curl`.
 
 ##### Extracting The OS Image Archive
 
-The OS image archive needs to be extracted before it can be used. It contains the entire disk image that's going to be written to the SD card, compressed using gzip. During this step, the file is decompressed using `gunzip`.
+The OS image archive needs to be extracted before it can be used. It contains the entire disk image that's going to be written to the SD card, compressed using gzip or xz. During this step, the file is decompressed.
 
 ##### Flashing Boot Partition
 
