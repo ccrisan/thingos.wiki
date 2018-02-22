@@ -2,4 +2,4 @@
 
  * `master` - the stable branch, recommended for forking
  * `dev` - the development branch, potentially containing new, untested, experimental stuff
- * `buildroot-next` - used to merge in new versions of [BuildRoot](buildroot.uclibc.org)
+ * `buildroot-next` - used to merge in new versions of [BuildRoot](https://buildroot.uclibc.org/)
