@@ -93,19 +93,22 @@ To build the OS image for your board, run:
 
 Go and fix yourself a coffee, because this is going to take a while (1-2 hours, depending on your machine).
 
-If your build succeeded, after tons of mesmerizing text, you'll see a line saying `build successful`. It's now time to build the final OS image (a gzipped .img file with the entire SD card image):
+If your build succeeded, after tons of mesmerizing text, you should see a line saying `build successful`. It's now time to build the final OS image (compressed .xz and .gz variants with the entire SD card image):
 
     ./build.sh <board_name> mkrelease
 
-If the image has been put together successfully, you'll get a line saying:
+If the image has been put together successfully, you'll get the following lines:
 
-    your gzipped image is ready at /path/to/mythingos-<board_name>-<version>.img.gz
+    your xz image is ready at /path/to/mythingos-<board_name>-<version>.img.xz
+    your gz image is ready at /path/to/mythingos-<board_name>-<version>.img.gz
+
+You only need one of them. Using the .xz variant is generally recommended as it's smaller than the .gz one.
 
 ### Installing
 
-Now that you have your `/path/to/mythingos-<board_name>-<version>.img.gz` file, it's time to "burn" it to an SD card. You can do that using whatever means you have (including the good old `dd` command), but the recommended way is to use the [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/master/writeimage.sh) script (replacing `/dev/mmcblk0` with your card reader's device, e.g. /dev/sdc):
+Now that you have your `/path/to/mythingos-<board_name>-<version>.img.xz` file, it's time to "burn" it to an SD card. You can do that using whatever means you have (including the good old `dd` command), but the recommended way is to use the [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/master/writeimage.sh) script (replacing `/dev/mmcblk0` with your card reader's device, e.g. /dev/sdc):
 
-    ./writeimage.sh -i /path/to/mythingos-<board_name>-<version>.img.gz -d /dev/mmcblk0
+    ./writeimage.sh -i /path/to/mythingos-<board_name>-<version>.img.xz -d /dev/mmcblk0
 
 You can also preconfigure your image as it is written to the SD. You can, for example, tell it to connect to a wireless network or set a static IP. For more details, run:
 
