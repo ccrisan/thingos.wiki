@@ -85,6 +85,8 @@ To summarize, `build.sh <board_name> <target>` is practically equivalent to `mak
 
 You'll probably want to update the version of your operating system, as well as its name. You can do that by editing the [[version]] file.
 
+Alternatively, you could set the `THINGOS_VERSION` environment variable to your version when using the `build.sh` script.
+
 ### Building
 
 To build the OS image for your board, run:
