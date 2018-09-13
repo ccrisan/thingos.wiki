@@ -10,7 +10,7 @@ thingOS comes with many useful services:
 * [Cron Daemon](#cron-daemon)
 * [Logrotate](#logrotate)
 * [Syslog](#syslog)
-* [Udev](#udev)
+* [Automount](#automount)
 * [DBus](#dbus)
 
 ***
@@ -41,6 +41,8 @@ The [`bluetooth.conf`](https://github.com/ccrisan/thingos/wiki/bluetooth.conf) f
 
 ### 3G/4G Modem
 
+TODO
+
 ### DHCP Server
 
 The DHCP server is handled by the `dnsmasq` daemon. The [`S45dnsmasq`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S45dnsmasq) init script starts the daemon, if the [`dnsmasq.conf`](https://github.com/ccrisan/thingos/wiki/dnsmasq.conf) configuration file is present.
@@ -49,7 +51,11 @@ The DHCP server is handled by the `dnsmasq` daemon. The [`S45dnsmasq`](https://g
 
 ### Date/Time
 
+Unless your board has a [[RTC module|Add-A-RTC-Module]], the system date/time is set at boot and then regularly updated using the network connection. This is done via the [`S50date`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S50date) init script. Either NTP or simple HTTP requests can be used to synchronize the time. See [[date.conf]] for configuration.
+
 ### SSH Server
+
+If you need remote acess to your board, [`S60sshd`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S60sshd) will start the SSH daemon. Authorized keys should be put in `/data/etc/ssh_authorized_keys`. The host keys are generated at first run and kept in `/data/etc`. SFTP also available. The SSH daemon can be configured by editing [`/etc/sshd_config`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/sshd_config).
 
 ### Cron Daemon
 
@@ -61,8 +67,16 @@ The standard `crontab -e` command can be used to edit the "user" cron configurat
 
 ### Logrotate
 
+Logrotate is run daily and will rotate all files matching `/var/log/.*log` as soon as their size goes above 10MB, keeping 9 rotated versions. This behavior can be configured by editing [`/etc/logrotate.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/logrotate.conf).
+
 ### Syslog
 
-### Udev
+Syslog is started via the [`S04syslog`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S04syslog) and can be configured by editing [`/etc/syslog.conf`](https://github.com/ccrisan/thingos/tree/master/board/common/overlay/etc/syslog.conf). System logging goes to `/var/log/messages`.
+
+### Automount
+
+External drives are automatically mounted using the UDev rule [`/etc/udev/rules.d/61-usb-storage.rules`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/udev/rules.d/61-usb-storage.rules). A mount target is automatically created in `/data/media` and will have the name of the storage device. Supported filesystems are EXT2/3/4, VFAT and NTFS.
 
 ### DBus
+
+The DBus daemon is started by [`S30dbus`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S30dbus) and uses the [`/etc/dbus-1/system.conf`](https://github.com/ccrisan/thingos/tree/master/board/common/overlay/etc/dbus-1/system.conf) file for configuration.
