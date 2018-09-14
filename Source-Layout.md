@@ -1,9 +1,9 @@
 The source code, being inherited from BuildRoot, is organized as follows:
 
 * [`board` Folder](#board-folder)
-    * [`board/common` Scripts](#board-common-scripts)
-    * [`board/common/skeleton` Folder](#board-common-skeleton-folder)
-    * [`board/common/overlay` Folder](#board-common-overlay-folder)
+    * [`board/common` Scripts](#boardcommon-scripts)
+    * [`board/common/skeleton` Folder](#boardcommonskeleton-folder)
+    * [`board/common/overlay` Folder](#boardcommonoverlay-folder)
     * [Board-specific Files & Folders](#board-specific-files-folders)
 * [`configs` Folder](#configs-folder)
 * [`package` Folder](#package-folder)
