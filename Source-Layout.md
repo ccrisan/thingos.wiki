@@ -49,6 +49,8 @@ In the [`configs`](https://github.com/ccrisan/thingos/blob/master/configs) folde
 
  * `<board>_defconfig` - the default thingOS configuration corresponding to that board
  * `<board>_initramfs_defconfig` - the default initramfs configuration corresponding to that board
+ 
+See [[Board Configurations]] for more details.
 
 ### `package` Folder
 
