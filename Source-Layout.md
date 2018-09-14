@@ -9,8 +9,8 @@ The source code, being inherited from BuildRoot, is organized as follows:
 * [`package` Folder](#package-folder)
 * [`output` Folder](#output-folder)
 * [`dl` Folder](#dl-folder)
-* [`build.sh` Script](#build-sh-script)
-* [`writeimage.sh` Script](#writeimage-sh-script)
+* [`build.sh` Script](#buildsh-script)
+* [`writeimage.sh` Script](#writeimagesh-script)
 
 ***
 
