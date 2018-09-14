@@ -4,7 +4,7 @@ The source code, being inherited from BuildRoot, is organized as follows:
     * [`board/common` Scripts](#boardcommon-scripts)
     * [`board/common/skeleton` Folder](#boardcommonskeleton-folder)
     * [`board/common/overlay` Folder](#boardcommonoverlay-folder)
-    * [Board-specific Files & Folders](#board-specific-files-folders)
+    * [Board-specific Files & Folders](#board-specific-files--folders)
 * [`configs` Folder](#configs-folder)
 * [`package` Folder](#package-folder)
 * [`output` Folder](#output-folder)
@@ -42,6 +42,13 @@ Each supported board has a corresponding subfolder in `board`. In a board-specif
  * an `overlay-initramfs` folder used to build the initramfs filesystem (see [[Firmware Updates]])
  * `postscript.sh`, `cleanups.sh` and `mkimage.sh` scripts having the same role as the corresponding ones in `board/common`, but applied only for the respective board
  * various board-specific files, such as kernel or boot configurations
+
+### `configs` Folder
+
+In the [`configs`](https://github.com/ccrisan/thingos/blob/master/configs) folder you'll find two files for each supported board:
+
+ * `<board>_defconfig` - the default thingOS configuration corresponding to that board
+ * `<board>_initramfs_defconfig` - the default initramfs configuration corresponding to that board
 
 ### `package` Folder
 
