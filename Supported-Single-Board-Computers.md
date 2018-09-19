@@ -26,7 +26,7 @@ Currently the following single-board computers are supported:
 * [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438)
 * kernel: 3.14 (hardkernel)
 
-### Odroid XU4
+### Odroid XU4/XU4Q/HC1/HC2/MC1
 
 * [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825)
 * kernel: 4.9 (hardkernel)
