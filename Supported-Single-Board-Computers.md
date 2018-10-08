@@ -4,16 +4,19 @@ Currently the following single-board computers are supported:
 * [board home page](http://www.bananapi.org/p/product.html)
 * kernel: 4.4 (vanilla)
 
+### Nano Pi Neo
+
+ * [board home page](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO)
+ * kernel 4.14 (friendlyarm)
+
 ### Nano Pi Neo2
 
- * [board home page](http://www.friendlyarm.com/index.php?route=product/product&product_id=180)
- * latest version: [20180627](https://github.com/ccrisan/motioneyeos/releases/download/20180627/motioneyeos-nanopineo2-20180627.img.xz)
+ * [board home page](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2)
  * kernel 4.11 (friendlyarm)
 
 ### Orange Pi One
 
  * [board home page](http://www.orangepi.org/orangepione/)
- * latest version: [20180627](https://github.com/ccrisan/motioneyeos/releases/download/20180627/motioneyeos-orangepione-20180627.img.xz)
  * kernel 4.14 (megous)
 
 ### Odroid C1/C1+
