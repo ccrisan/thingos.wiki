@@ -34,6 +34,7 @@
     * [[Partitions]]
     * [[Boot Process]]
     * [[Init Scripts]]
+    * [[Panic Reboots]]
     * [[Logs]]
     * [[User Accounts]]
 * [[FAQ]]
