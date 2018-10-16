@@ -9,3 +9,9 @@ Init scripts may also monitor their services using a background watch subprocess
 ### Panic Sources
 
 When calling the panic action, each service should specify a panic source as argument. Panic sources are usually (close to) the script names; for example, the [`/etc/init.d/S40network`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S40network) script, when fails, will call the panic action with source set to `network`.
+
+### Panic Action Implementation
+
+The panic action function can be found in [`/etc/init.d/panic`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/panic) and is included in all init scripts.
+
+Regardless of the panic source, the default implementation will simply reboot the system. It will however make sure the system isn't rebooted too often to prevent killing the SD card or the flash memory. This is achieved by gradually increasing the reboot delay until reaching 1 hour.
