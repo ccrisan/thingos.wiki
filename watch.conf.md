@@ -16,7 +16,7 @@ Enables or disables watching over the network links. Defaults to `true`.
 
 ##### `link_watch_timeout`
 
-Determines the timeout, in seconds, after which a network link that goes down will cause a system reboot. Defaults to `20`.
+Determines the timeout, in seconds, after which a network link that goes down will cause a [[panic reboot|Panic Reboots]]. Defaults to `20`.
 
 ##### `ip_watch`
 
@@ -24,7 +24,7 @@ Enables or disables a watch routine that makes sure all configured network inter
 
 ##### `ip_watch_timeout`
 
-Determines the timeout, in seconds, after which a network that has lost its IP address will cause a system reboot. Defaults to `40`.
+Determines the timeout, in seconds, after which a network that has lost its IP address will cause a [[panic reboot|Panic Reboots]]. Defaults to `40`.
 
 ##### `netwatch_host`
 
@@ -36,7 +36,7 @@ Determines the destination TCP port to be used by the netwatch mechanism. This i
 
 ##### `netwatch_retries`
 
-Determines the number of retries in case of a TCP connection failure, when using the netwatch mechanism, after which the system will reboot. Defaults to `3`.
+Determines the number of retries in case of a TCP connection failure, when using the netwatch mechanism, after which the system will go into [[panic reboot|Panic Reboots]]. Defaults to `3`.
 
 ##### `netwatch_timeout`
 
