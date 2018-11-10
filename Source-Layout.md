@@ -2,7 +2,6 @@ The source code, being inherited from BuildRoot, is organized as follows:
 
 * [`board` Folder](#board-folder)
     * [`board/common` Scripts](#boardcommon-scripts)
-    * [`board/common/skeleton` Folder](#boardcommonskeleton-folder)
     * [`board/common/overlay` Folder](#boardcommonoverlay-folder)
     * [Board-specific Files & Folders](#board-specific-files--folders)
 * [`configs` Folder](#configs-folder)
@@ -25,10 +24,6 @@ In [`board/common`](https://github.com/ccrisan/thingos/blob/master/board/common)
  * [`postscript.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/postscript.sh) - gives the final touches to the root filesystem
  * [`cleanups.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/cleanups.sh) - called from `postscript.sh`, removes unnecessary files installed by packages
  * [`mkimage.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/mkimage.sh) - combines the boot and root filesystems into a full OS image
-
-#### `board/common/skeleton` Folder
-
-The folders found in [`board/common/skeleton`](https://github.com/ccrisan/thingos/blob/master/board/common/skeleton) are used to create the initial folder structure of the root filesystem. This is part of the first root filesystem preparation stage, taking place before installing any packages.
 
 #### `board/common/overlay` Folder
 
