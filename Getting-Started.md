@@ -55,6 +55,11 @@ Then you need to merge the changes into your master (or whatever branch you use)
     git checkout master
     git merge thingos
 
+Alternatively, you can do a merge directly from the thingos remote (on your `master` branch):
+
+    git fetch thingos
+    git merge thingos/master
+
 ### Customization
 
 ##### Packages
