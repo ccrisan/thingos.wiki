@@ -1,31 +1,24 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/date.conf`. It can be provisioned using `/boot/date.conf` and uses [`/etc/date.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/date.conf) as a default.
+The file lives at `/data/etc/bluetooth.conf`. It can be provisioned using `/boot/bluetooth.conf` and uses `/etc/bluetooth.conf` as a default. The file is not present by default and should be created by the user, if the Bluetooth stack is needed.
 
-The file contains settings that control how the system time is updated.
+**Note** that the `bluez-utils 5.x` package required for Bluetooth to work is not enabled by default in thingOS. You'll need to enable it (as well as the deprecated CLI tools) in your configurations to have this functionality.
 
 ## File Format
 
-This is a simple shell script that should contain only `name="value"` lines. The file is *sourced* by the date init script.
+The file is used as configuration for the `BlueZ 5` Bluetooth stack. In fact, the configuration file used by the `bluetoothd` daemon is `/etc/bluetooth/main.conf`, which, through some indirections, will have the content of the  `/data/etc/bluetooth.conf`.
 
-## Available Variables
+An official example of a Bluetooth configuration file can be found [here](https://git.kernel.org/pub/scm/bluetooth/bluez.git/tree/src/main.conf). Following is a simple example of a `bluetooth.conf` file:
 
-##### `date_timeout`
+    [General]
+    Name = myThingOS
+    Class = 0x240404
+    DiscoverableTimeout = 60
+    PairableTimeout = 60
+    NameResolving = false
 
-Determines the timeout, in seconds, used to wait for a response from the date/time server, when synchronizing the system time. Defaults to `10`.
+    [Policy]
+    AutoEnable = true
+    FastConnectable = true
 
-##### `date_method`
-
-Determines the method (protocol) used to synchronize the system time. Possible values are `http` and `ntp`. Defaults to `http`.
-
-##### `date_host`
-
-Sets the HTTP server (and optionally port) to use when `date_method` is set to `http`. Defaults to `google.com:80`.
-
-##### `date_interval`
-
-Sets the interval of time, in seconds, at which the system time will be updated, when `date_method` is set to `http`. Defaults to `900`.
-
-##### `date_ntp_server`
-
-Sets the NTP server to use when `date_method` is set to `ntp`. Defaults to `0.pool.ntp.org`.
+In the absence of a `Name` directive, the hostname of the system will be used.
