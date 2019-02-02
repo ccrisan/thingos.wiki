@@ -13,6 +13,10 @@ thingOS comes with many useful services:
 * [Automount](#automount)
 * [DBus](#dbus)
 * [FTP Server](#ftp-server)
+* [Samba](#samba)
+* [MongoDB](#mongodb)
+* [Redis](#redis)
+* [PostgreSQL](#postgresql)
 
 ***
 
@@ -30,7 +34,7 @@ Keep in mind however that:
  * wireless drivers are known to be less stable and less reliable when acting as an access point than when used as a client (station)
  * the actual throughput when using such an AP is often less than that of a regular wireless router
 
-**Note** that the `hostapd` package is not enabled by default in thingOS.
+**Note** that `hostapd` package is not enabled by default in thingOS.
 
 ### Bluetooth
 
@@ -38,7 +42,7 @@ The init script [`S37bluetooth`](https://github.com/ccrisan/thingos/blob/master/
 
 The [`bluetooth.conf`](https://github.com/ccrisan/thingos/wiki/bluetooth.conf) file is used to configure the bluetooth stack.
 
-**Note** that the `bluez-utils 5.x` package is not enabled by default in thingOS.
+**Note** that `bluez-utils 5.x` package is not enabled by default in thingOS.
 
 ### 3G/4G Modem
 
@@ -48,7 +52,7 @@ TODO
 
 The DHCP server is handled by the `dnsmasq` daemon. The [`S45dnsmasq`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S45dnsmasq) init script starts the daemon, if the [`dnsmasq.conf`](https://github.com/ccrisan/thingos/wiki/dnsmasq.conf) configuration file is present.
 
-**Note** that the `dnsmasq` package is not enabled by default in thingOS.
+**Note** that `dnsmasq` package is not enabled by default in thingOS.
 
 ### Date/Time
 
@@ -84,6 +88,30 @@ The DBus daemon is started by [`S30dbus`](https://github.com/ccrisan/thingos/blo
 
 ### FTP Server
 
-The FTP server is handled by the `proftpd` daemon. The [`S61dnsmasq`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S61proftpd) init script starts the daemon, if the [`proftpd.conf`](https://github.com/ccrisan/thingos/wiki/proftpd.conf) configuration file is present.
+The FTP server is handled by the `proftpd` daemon. The [`S61proftpd`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S61proftpd) init script starts the daemon, if the [`proftpd.conf`](https://github.com/ccrisan/thingos/wiki/proftpd.conf) configuration file is present.
 
-**Note** that the `proftpd` package is not enabled by default in thingOS.
+**Note** that `proftpd` package is not enabled by default in thingOS.
+
+### Samba
+
+The SMB server functionality is handled by the `samba` package. The [`S62smb`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S62smb) init script starts the daemon, if the [`smb.conf`](https://github.com/ccrisan/thingos/wiki/smb.conf) configuration file is present.
+
+**Note** that `samba` package is not enabled by default in thingOS.
+
+### MongoDB
+
+The [`S70mongod`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S70mongod) init script starts the daemon, if the [`mongodb.conf`](https://github.com/ccrisan/thingos/wiki/mongodb.conf) configuration file is present.
+
+**Note** that `mongodb` package is not enabled by default in thingOS.
+
+### Redis
+
+The [`S71redis`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S71redis) init script starts the daemon, if the [`redis.conf`](https://github.com/ccrisan/thingos/wiki/redis.conf) configuration file is present.
+
+**Note** that `redis` package is not enabled by default in thingOS.
+
+### PostgreSQL
+
+The [`S72postgresql`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S72postgresql) init script starts the daemon.
+
+**Note** that `postgresql` package is not enabled by default in thingOS.
