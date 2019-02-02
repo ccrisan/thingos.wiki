@@ -12,6 +12,7 @@ thingOS comes with many useful services:
 * [Syslog](#syslog)
 * [Automount](#automount)
 * [DBus](#dbus)
+* [Firewall](#firewall)
 * [FTP Server](#ftp-server)
 * [Samba](#samba)
 * [MongoDB](#mongodb)
@@ -85,6 +86,10 @@ External drives are automatically mounted using the UDev rule [`/etc/udev/rules.
 ### DBus
 
 The DBus daemon is started by [`S30dbus`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S30dbus) and uses the [`/etc/dbus-1/system.conf`](https://github.com/ccrisan/thingos/tree/master/board/common/overlay/etc/dbus-1/system.conf) file for configuration.
+
+### Firewall
+
+The firewall is handled by the `iptables` command. The [`S43proftpd`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S43firewall) init script starts the firewall, if the [`firewall.sh`](https://github.com/ccrisan/thingos/wiki/firewall.sh) configuration file is present.
 
 ### FTP Server
 
