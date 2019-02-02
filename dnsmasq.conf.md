@@ -1,8 +1,8 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/dnsmasq.conf`. At first boot, it is created from the template file `/boot/dnsmasq.conf`, if present, or otherwise from `/etc/dnsmasq.conf`, if present.
+The file lives at `/data/etc/dnsmasq.conf`. It can be provisioned using `/boot/dnsmasq.conf` and uses `/etc/dnsmasq.conf` as a default. The file is not present by default and should be created by the user, if dnsmasq is needed.
 
-If the file is present, the [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) daemon will be started to make  your system act as a *DHCP server* (and other possible dnsmasq functionalities).
+If the file is present, the [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) daemon will be started to make your system act as a *DHCP server* (and other possible dnsmasq functionalities).
 
 **Note** that the dnsmasq package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
