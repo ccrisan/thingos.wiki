@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file lives at `/data/etc/wpa_supplicant.conf`. At first boot, it is created from the template file `/boot/wpa_supplicant.conf`, if present, or otherwise from `/etc/wpa_supplicant.conf`. The file is not present by default and should be created by the user, if wireless network connectivity is desired.
+The file lives at `/data/etc/wpa_supplicant.conf`. It can be provisioned using `/boot/wpa_supplicant.conf` and uses `/etc/wpa_supplicant.conf` as a default. The file is not present by default and should be created by the user, if a WiFi connection is needed.
 
 ## File Format
 
