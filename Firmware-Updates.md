@@ -4,6 +4,7 @@
 * [The `fwupdate` Command](#the-fwupdate-command)
 * [Versions](#versions)
 * [Version Listing Scripts](#version-listing-scripts)
+* [Pre-upgrade Scripts](#pre-upgrade-scripts)
 * [Post-upgrade Scripts](#post-upgrade-scripts)
 * [Rebuilding Initramfs Images](#rebuilding-initramfs-images)
 
@@ -65,7 +66,7 @@ Here's a brief explanation of the `fwupdate` script usage:
 
  * `fwupdate versions` will simply list all available versions that match the currently running system.
  * `fwupdate current` will display the current version
- * `fwupdate download <version|url>` will download the OS image with the given version or from the given URL
+ * `fwupdate download <version|url|file>` will download the OS image with the given version, from the given URL or local file
  * `fwupdate extract` will extract the previously downloaded OS image
  * `fwupdate flashboot` will flash the boot partition using the previously extracted OS image
  * `fwupdate flashreboot` will switch the boot configuration to flashing mode and will reboot
@@ -77,7 +78,7 @@ Here's a brief explanation of the `fwupdate` script usage:
      * `extracted <version>`
      * `flashing boot <version>`
      * `boot ready <version>`
- * `fwupdate upgrade <version|url>` will perform a full upgrade to the given version or URL
+ * `fwupdate upgrade <version|url|file>` will perform a full upgrade to the given version, URL or local file
 
 If the phase order is not respected (e.g. `extract` is called before `download`), the `fwupdate` script will complain about missing required files. Calling the script for the same phase twice will simply repeat the phase (e.g. redownload the OS image).
 
@@ -107,6 +108,17 @@ The returned fields have the following meaning:
 The helper script will be invoket with two special environment variables that contain the credentials set in [`OS_FIRMWARE_USERNAME`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_username) and [`OS_FIRMWARE_PASSWORD`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_password). The corresponding environment variables are `FW_USERNAME` and `FW_PASSWORD`. The same credentials will be used by the `curl` command to download the OS image from the given URL.
 
 Prerelease versions will only be considered if [`OS_PRERELEASES`](https://github.com/ccrisan/thingos/wiki/os.conf#os_prereleases) is set to `true`.
+
+### Pre-upgrade Scripts
+
+Right before actually writing the partitions that come with the new OS image, the root partition of the new image will be unpacked and all scripts in `/usr/share/pre-upgrade` will be executed, in shell order, if executable. These scripts can be used to prepare the existing system for the upgrade.
+
+The following conditions are met when these scripts are executed:
+
+ * the `boot` and `root` partitions are mounted as read-write and still contain the old OS
+ * the new `boot` and `root` partitions are mounted at `${TMP_BOOT_DIR}` and `${TMP_ROOT_DIR}`, respectively
+ * all environment variables [defined](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/sbin/fwupdate#L34) in `fwupdate` are available
+ * all environment variables from [[os.conf|os.conf]] and [[version|version]] are available
 
 ### Post-upgrade Scripts
 
