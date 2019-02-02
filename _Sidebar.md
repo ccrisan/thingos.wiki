@@ -22,6 +22,7 @@
         * [[modules]]
         * [[os.conf]]
         * [[proftpd.conf]]
+        * [[smb.conf]]
         * [[static_ip.conf]]
         * [[version]]
         * [[watch.conf]]
