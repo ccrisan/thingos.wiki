@@ -22,6 +22,7 @@
         * [[modprobe.conf]]
         * [[modules]]
         * [[mongodb.conf]]
+        * [[ntp.conf]]
         * [[os.conf]]
         * [[proftpd.conf]]
         * [[redis.conf]]
