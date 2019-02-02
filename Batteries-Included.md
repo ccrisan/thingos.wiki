@@ -12,6 +12,7 @@ thingOS comes with many useful services:
 * [Syslog](#syslog)
 * [Automount](#automount)
 * [DBus](#dbus)
+* [FTP Server](#ftp-server)
 
 ***
 
@@ -80,3 +81,9 @@ External drives are automatically mounted using the UDev rule [`/etc/udev/rules.
 ### DBus
 
 The DBus daemon is started by [`S30dbus`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S30dbus) and uses the [`/etc/dbus-1/system.conf`](https://github.com/ccrisan/thingos/tree/master/board/common/overlay/etc/dbus-1/system.conf) file for configuration.
+
+### FTP Server
+
+The FTP server is handled by the `proftpd` daemon. The [`S61dnsmasq`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S61proftpd) init script starts the daemon, if the [`proftpd.conf`](https://github.com/ccrisan/thingos/wiki/proftpd.conf) configuration file is present.
+
+**Note** that the `proftpd` package is not enabled by default in thingOS.
