@@ -15,6 +15,7 @@
         * [[bluetooth.conf]]
         * [[date.conf]]
         * [[dnsmasq.conf]]
+        * [[environment]]
         * [[fstab.user]]
         * [[hostapd.conf]]
         * [[localtime]]
