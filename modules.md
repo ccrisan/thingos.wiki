@@ -1,6 +1,8 @@
 ## File Location And Role
 
-The file lives at `/data/etc/modules`. It's not present by default and should be created by the user, if some kernel modules must be manually loaded. The file is used to extend the existing system file [`/etc/modules`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/modules).
+The following paths are searched: [`/etc/modules`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/modules), `/boot/modules` and `/data/etc/modules`.
+
+They are used to load extra kernel modules.
 
 ## File Format
 
