@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/hostapd.conf`. At first boot, it is created from the template file `/boot/hostapd.conf`, if present, or otherwise from `/etc/hostapd.conf`, if present. 
+The file lives at `/data/etc/hostapd.conf`. It can be provisioned using `/boot/hostapd.conf` and uses `/etc/hostapd.conf` as a default. The file is not present by default and should be created by the user, if hostapd is needed.
 
 If the file is present, the [hostapd](https://w1.fi/hostapd/) daemon will be started to enable the *WiFi access point* on your system.
 
