@@ -89,7 +89,7 @@ The DBus daemon is started by [`S30dbus`](https://github.com/ccrisan/thingos/blo
 
 ### Firewall
 
-The firewall is handled by the `iptables` command. The [`S43proftpd`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S43firewall) init script starts the firewall, if the [`firewall.sh`](https://github.com/ccrisan/thingos/wiki/firewall.sh) configuration file is present.
+The firewall is handled by the `iptables` command. The [`S43firewall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S43firewall) init script starts the firewall, if the [`firewall.sh`](https://github.com/ccrisan/thingos/wiki/firewall.sh) configuration file is present.
 
 ### FTP Server
 
