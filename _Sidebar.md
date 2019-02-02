@@ -21,6 +21,7 @@
         * [[modprobe.conf]]
         * [[modules]]
         * [[os.conf]]
+        * [[proftpd.conf]]
         * [[static_ip.conf]]
         * [[version]]
         * [[watch.conf]]
