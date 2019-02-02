@@ -17,7 +17,7 @@ The firmware update process is divided into five successive steps:
 
 The very first thing the update process does is to make sure there's enough space on the SD card. The process will stop immediately unless there are at least 500MB available on the data partition
     
-The `os_firmware_*` settings from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_method) are used to determine the version listing script that tells us where the OS images live (see [Version Listing Scripts](#version-listing-scripts below)). 
+The `OS_FIRMWARE_*` settings from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_method) are used to determine the version listing script that tells us where the OS images live (see [Version Listing Scripts](#version-listing-scripts below)). 
 
 The board type from `/etc/board` and the given version string are used to determine which of the available listed versions will be used and from which URL the archive will be downloaded.
     
@@ -91,9 +91,9 @@ The file `/etc/version` contains the version of the currently running firmware. 
 
 The shell script [`list-versions-github`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/list-versions-github), for example, will give details about all available versions for all supported boards. There's a corresponding variant for BitBucket, [`list-versions-bitbucket`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/list-versions-bitbucket).
 
-Other methods of listing firmware versions can be added by writing a corresponding helper script, naming it `list-versions-<method>` and placing it in `/usr/libexec/`. The new `method` should then be configured in `os.conf` in the variable [`os_firmware_method`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_method).
+Other methods of listing firmware versions can be added by writing a corresponding helper script, naming it `list-versions-<method>` and placing it in `/usr/libexec/`. The new `method` should then be configured in `os.conf` in the variable [`OS_FIRMWARE_METHOD`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_method).
 
-The script will be called with the value from [`os_firmware_repo`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_repo) as argument. It is then expected to write each known version at the standard output, line by line, in the following format:
+The script will be called with the value from [`OS_FIRMWARE_REPO`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_repo) as argument. It is then expected to write each known version at the standard output, line by line, in the following format:
 
     <version>|<prerelease>|<board>|<url>
 
@@ -104,9 +104,9 @@ The returned fields have the following meaning:
  * `board` is the name of the board, helping the system select OS images that match the current board, based on `/etc/board`
  * `url` is the actual URL where the OS image archive can be downloaded from
     
-The helper script will be invoket with two special environment variables that contain the credentials set in [`os_firmware_username`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_username) and [`os_firmware_password`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_password). The corresponding environment variables are `FW_USERNAME` and `FW_PASSWORD`. The same credentials will be used by the `curl` command to download the OS image from the given URL.
+The helper script will be invoket with two special environment variables that contain the credentials set in [`OS_FIRMWARE_USERNAME`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_username) and [`OS_FIRMWARE_PASSWORD`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_password). The corresponding environment variables are `FW_USERNAME` and `FW_PASSWORD`. The same credentials will be used by the `curl` command to download the OS image from the given URL.
 
-Prerelease versions will only be considered if [`os_prereleases`](https://github.com/ccrisan/thingos/wiki/os.conf#os_prereleases) is set to `true`.
+Prerelease versions will only be considered if [`OS_PRERELEASES`](https://github.com/ccrisan/thingos/wiki/os.conf#os_prereleases) is set to `true`.
 
 ### Post-upgrade Scripts
 
