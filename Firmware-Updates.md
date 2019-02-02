@@ -118,8 +118,6 @@ Post-upgrade scripts live in `/usr/share/post-upgrade` and must have the name `<
 
 Initramfs images differ from board to board. Each board has its own initramfs image configuration file that has to be used with BuildRoot just like the configuration for the board OS image. These initramfs configuration files live in `configs/<board>_initramfs_defconfig`. For a Raspberry PI board you would run the following command to rebuild the initramfs image:
 
-    ./build.sh raspberrypi_initramfs
+    ./build.sh raspberrypi initramfs
 
-The resulted image can be found in `output/<board>/images`; its name and format differs from board to board. You'll need to copy this file to the `board/<board>` directory and overwrite the existing initramfs image.
-
-
+The resulted image is automatically copied to `board/<board>` directory and will overwrite the existing initramfs image.
