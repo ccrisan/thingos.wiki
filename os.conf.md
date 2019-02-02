@@ -1,12 +1,12 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/os.conf`. At first boot, it is created from the template file `/boot/os.conf`, if present, or otherwise from [`/etc/os.conf`](https://github.com/ccrisan/thingosos/blob/master/board/common/overlay/etc/os.conf).
+The following paths are searched: [`/etc/os.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/os.conf), `/data/etc/os.conf` and `/boot/os.conf`, in this order, and sourced in for all init scripts, through [`/etc/init.d/os_conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/os_conf).
 
-The file contains settings that affect the functioning of the entire operating system.
+These files contain settings that affect the functioning of the entire operating system.
 
 ## File Format
 
-This is a simple shell script that should contain only `name="value"` lines. The file is *sourced* by various init scripts.
+This is a simple shell script that should contain only `NAME="value"` lines.
 
 ## Available Variables
 
