@@ -12,12 +12,14 @@ If a configuration file is built dynamically at each boot (such as the `/etc/res
 
 Having (parts of) the configuration file on the data partition is just fine for configurations that change during a normal functioning of the OS. The data partition, however, is created at first boot and a default configuration should be provided for all services/programs/daemons relying on these files on the data partition.
 
-The service's init script is responsible of making sure a complete configuration exists. What most init scripts provided by thingOS do is to look for a configuration file on the `/boot` partition and use it. In the absence of such a file, they would look for a system-provided configuration, usually placed under the `/etc/` system folder and use it as a default configuration.
+The service's init script is responsible of making sure a complete configuration exists. What most init scripts provided by thingOS do is to look for a configuration file on the `/boot` partition and use it for provisioning, moving it to the data partition. In the absence of such a file, they would look for a system-provided configuration, usually placed under the `/etc/` system folder and use it as a default configuration.
+
+Long story short, *system* configuration files are used as defaults, while *boot* configurations are used for provisioning.
 
 Provisioning via the *boot* partition is particularly useful for Windows or Mac users, since it's a FAT partition that can be mounted on virtually any possible operating system.
 
 ### Examples
 
-The [`S35wifi`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S35wifi) init script will look for `/boot/wpa_supplicant.conf` and `/etc/wpa_supplicant.conf` files, in this order, to use them  as a default. If such a file is found, it is copied over to `/data/etc/wpa_supplicant.conf` and used thereafter.
+The [`S35wifi`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S35wifi) init script will look for `/boot/wpa_supplicant.conf` and will move it to `/data/etc/wpa_supplicant.conf` if found. In the absence of a `/data/etc/wpa_supplicant.conf` and `/boot/wpa_supplicant.conf`, the `/etc/wpa_supplicant.conf` will be used as a default and copied over to `/data/etc/wpa_supplicant.conf`.
 
 The `modprobe` command uses the `/etc/modprobe.d` folder to read its configuration. thingOS provides a system [`/etc/modprobe.d/modprobe.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/modprobe.d/modprobe.conf) as well as a symlink to [`/data/etc/modprobe.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/modprobe.d/user-modprobe.conf) for this purpose.
