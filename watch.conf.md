@@ -1,47 +1,47 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/watch.conf`. At first boot, it is created from the template file `/boot/watch.conf`, if present, or otherwise from [`/etc/watch.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/watch.conf).
+The file can be found at `/data/etc/watch.conf`. It can be provisioned using `/boot/watch.conf` and uses [`/etc/watch.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/watch.conf) as a default.
 
 The file contains settings that control how various components of the system (such as services or network connectivity) are watched over.
 
 ## File Format
 
-This is a simple shell script that should contain only `name="value"` lines. The file is *sourced* by many init scripts.
+This is a simple shell script that should contain only `NAME="value"` lines. The file is *sourced* by many init scripts.
 
 ## Available Variables
 
-##### `link_watch`
+##### `LINK_WATCH`
 
 Enables or disables watching over the network links. Defaults to `true`.
 
-##### `link_watch_timeout`
+##### `LINK_WATCH_TIMEOUT`
 
 Determines the timeout, in seconds, after which a network link that goes down will cause a [[panic reboot|Panic Reboots]]. Defaults to `20`.
 
-##### `ip_watch`
+##### `IP_WATCH`
 
 Enables or disables a watch routine that makes sure all configured network interfaces have an IP address. Defaults to `true`.
 
-##### `ip_watch_timeout`
+##### `IP_WATCH_TIMEOUT`
 
 Determines the timeout, in seconds, after which a network that has lost its IP address will cause a [[panic reboot|Panic Reboots]]. Defaults to `40`.
 
-##### `netwatch_host`
+##### `NETWATCH_HOST`
 
 When set, this variable determines the host used to test the TCP connectivity. When unset, the netwatch mechanism is disabled. This is unset by default.
 
-##### `netwatch_port`
+##### `NETWATCH_PORT`
 
 Determines the destination TCP port to be used by the netwatch mechanism. This is unset by default.
 
-##### `netwatch_retries`
+##### `NETWATCH_RETRIES`
 
 Determines the number of retries in case of a TCP connection failure, when using the netwatch mechanism, after which the system will go into [[panic reboot|Panic Reboots]]. Defaults to `3`.
 
-##### `netwatch_timeout`
+##### `NETWATCH_TIMEOUT`
 
 Determines the timeout, in seconds, to wait for a successful TCP connection establishment, when using the netwatch mechanism. Defaults to `5`.
 
-##### `netwatch_interval`
+##### `NETWATCH_INTERVAL`
 
 Determines the interval, in seconds, at which the netwatch test will be run. Defaults to `20`.
