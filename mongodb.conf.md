@@ -8,8 +8,38 @@ If the file is present, the [mongod](https://docs.mongodb.com/manual/reference/p
 
 ## File Format
 
-[Here](https://docs.mongodb.com/manual/reference/program/mongod/) are some details on the file format.
+[Here](https://redis.io/topics/config) are some details on the file format.
 
 ## Example
 
-TODO
+    bind 127.0.0.1
+    protected-mode yes
+    port 6379
+    tcp-backlog 16
+    timeout 0
+    tcp-keepalive 300
+
+    maxmemory 128M
+    maxmemory-policy noeviction
+
+    daemonize yes
+    supervised no
+
+    pidfile /var/run/redis.pid
+    loglevel notice
+    logfile /var/log/redis.log
+
+    databases 2
+    save 10 2
+    stop-writes-on-bgsave-error yes
+    rdbcompression yes
+    dir /var/lib/redis/
+    dbfilename dump.rdb
+
+    appendonly no
+    appendfilename appendonly.aof
+    appendfsync everysec
+    no-appendfsync-on-rewrite no
+    auto-aof-rewrite-percentage 100
+    auto-aof-rewrite-min-size 64mb
+    aof-load-truncated yes
