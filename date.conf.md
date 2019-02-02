@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/date.conf`. At first boot, it is created from the template file `/boot/date.conf`, if present, or otherwise from [`/etc/date.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/date.conf).
+The file can be found at `/data/etc/date.conf`. It can be provisioned using `/boot/date.conf` and uses [`/etc/date.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/date.conf) as a default.
 
 The file contains settings that control how the system time is updated.
 
