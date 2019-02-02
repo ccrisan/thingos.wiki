@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The following paths are searched: `/etc/sysctl.conf`, `/data/etc/sysctl.conf` and `/boot/sysctl.conf`.
+The following paths are searched: `/etc/sysctl.conf`, `/data/etc/sysctl.conf` and `/boot/sysctl.conf`, in this order.
 
 They are used to configure the kernel parameters at runtime.
 
