@@ -20,6 +20,7 @@
         * [[localtime]]
         * [[modprobe.conf]]
         * [[modules]]
+        * [[mongodb.conf]]
         * [[os.conf]]
         * [[proftpd.conf]]
         * [[smb.conf]]
