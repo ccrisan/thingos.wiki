@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file lives at `/etc/proftpd.conf. It is not present by default and should be created by the user, if proftpd is needed.
+The file lives at `/etc/proftpd.conf`. It is not present by default and should be created by the user, if proftpd is needed.
 
 If the file is present, the [proftpd](http://www.proftpd.org/) daemon will be started to make your system act as an *FTP server*.
 
