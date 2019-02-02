@@ -16,6 +16,7 @@
         * [[date.conf]]
         * [[dnsmasq.conf]]
         * [[environment]]
+        * [[firewall.sh]]
         * [[fstab.user]]
         * [[hostapd.conf]]
         * [[localtime]]
