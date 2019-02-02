@@ -29,6 +29,7 @@
         * [[redis.conf]]
         * [[smb.conf]]
         * [[static_ip.conf]]
+        * [[sysctl.conf]]
         * [[version]]
         * [[watch.conf]]
         * [[wpa_supplicant.conf]]
