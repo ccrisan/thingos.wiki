@@ -4,7 +4,7 @@ The file lives at `/data/etc/dnsmasq.conf`. It can be provisioned using `/boot/d
 
 If the file is present, the [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) daemon will be started to make your system act as a *DHCP server* (and other possible dnsmasq functionalities).
 
-**Note** that the dnsmasq package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
+**Note** that `dnsmasq` package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
 ## File Format
 
