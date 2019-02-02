@@ -23,6 +23,7 @@
         * [[mongodb.conf]]
         * [[os.conf]]
         * [[proftpd.conf]]
+        * [[redis.conf]]
         * [[smb.conf]]
         * [[static_ip.conf]]
         * [[version]]
