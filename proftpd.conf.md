@@ -12,7 +12,7 @@ If the file is present, the [proftpd](http://www.proftpd.org/) daemon will be st
 
 ## Example
 
-Following is a simple example of a proftpd configuration that will enable a simple FTP server that allows only reading and includes a user config present at `/data/etc/proftpd.conf`:
+Following is a simple example of a proftpd configuration that will enable a simple FTP server that allows only reading and includes user configuration files present at `/data/etc/proftpd*.conf`:
 
     ServerIdent off
     ServerType standalone
