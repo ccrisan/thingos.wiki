@@ -4,7 +4,7 @@ The file lives at `/etc/proftpd.conf`. It is not present by default and should b
 
 If the file is present, the [proftpd](http://www.proftpd.org/) daemon will be started to make your system act as an *FTP server*.
 
-**Note** that the proftpd package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
+**Note** that `proftpd` package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
 ## File Format
 
