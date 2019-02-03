@@ -13,7 +13,7 @@ The *boot* and *root* partitions are normally mounted read-only to reduce the ch
     mount -o remount,rw /
     mount -o remount,rw /boot
 
-If the [`os_debug`](https://github.com/ccrisan/thingos/wiki/os.conf#os_debug) variable is set to `true`, these partitions are automatically mounted as read-write at boot, to allow debugging.
+If the [`OS_DEBUG`](https://github.com/ccrisan/thingos/wiki/os.conf#os_debug) variable is set to `true`, these partitions are automatically mounted as read-write at boot, to allow debugging.
 
 Keep in mind that *boot* and *root* partitions are both overwritten when performing a firmware update (except for some board-specific files which are preserved). 
 
