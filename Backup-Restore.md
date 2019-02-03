@@ -13,3 +13,8 @@ The following command creates an archived folder for `/data/etc` and places in `
 
 ### Restore Archived Folders
 
+Archived folders placed on the *boot* partition and named `backup-*.tar.gz` will automatically be restored at next boot.
+
+The [`S20restorebackups`](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/init.d/S02restorebackups) init script will extract and restore all archives with the above name to `/data`. After a successful restoration, the archive file is removed from *boot* partition.
+
+Before the restoration, the *boot* partition is mounted read-write. It is remounted read-only afterwards.
