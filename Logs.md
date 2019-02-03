@@ -44,7 +44,7 @@ The boot log (the output from the init scripts) is written (appended) to `/var/l
 
 ##### `dmesg.log`
 
-The kernel log (dmesg) is written (appended) to `/var/log/dmesg.log`. This is done by the [`/etc/init.d/S04syslog`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S04syslog) init script, using `dmesg -w`.
+The kernel log (dmesg) is written (appended) to `/var/log/dmesg.log`. This is done by the [`/etc/init.d/S05syslog`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S05syslog) init script, using `dmesg -w`.
 
 ##### `messages`
 
