@@ -1,3 +1,11 @@
+### Topics:
+
+* [Log Directory](#log-directory)
+* [Log Rotation](#log-rotation)
+* [Logs In RAM](#logs-in-ram)
+* [Syslog](#syslog)
+* [Common Log Files](#common-log-files)
+
 ### Log Directory
 
 All the components are configured so that they put their log files in `/var/log`. It is in fact a [symbolic link](https://github.com/ccrisan/thingos/blob/master/board/common/postscript.sh#L14) to `/data/log`, a directory that is created at first boot. This way, logs are persisted on the only writable partition and are preserved across firmware updates.
