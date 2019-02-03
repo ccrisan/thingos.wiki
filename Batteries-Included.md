@@ -77,7 +77,7 @@ Logrotate is run daily and will rotate all files matching `/var/log/.*log` as so
 
 ### Syslog
 
-Syslog is started via the [`S04syslog`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S04syslog) and can be configured by editing [`/etc/syslog.conf`](https://github.com/ccrisan/thingos/tree/master/board/common/overlay/etc/syslog.conf). System logging goes to `/var/log/messages`.
+Syslog is started via the [`S05syslog`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S05syslog) and can be configured by editing [`/etc/syslog.conf`](https://github.com/ccrisan/thingos/tree/master/board/common/overlay/etc/syslog.conf). System logging goes to `/var/log/messages`.
 
 ### Automount
 
