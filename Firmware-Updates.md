@@ -6,6 +6,7 @@
 * [Version Listing Scripts](#version-listing-scripts)
 * [Pre-upgrade Scripts](#pre-upgrade-scripts)
 * [Post-upgrade Scripts](#post-upgrade-scripts)
+* [Partition Sizes](#partition-sizes)
 * [Rebuilding Initramfs Images](#rebuilding-initramfs-images)
 
 ***
@@ -28,20 +29,26 @@ The archive file is downloaded in the `/data/.fwupdate` folder, using `curl`.
 
 The OS image archive needs to be extracted before it can be used. It contains the entire disk image that's going to be written to the SD card, compressed using gzip or xz. During this step, the file is decompressed.
 
+The [pre-upgrade scripts](#pre-upgrade-scripts) are run at the end of this steps.
+
 ##### Flashing Boot Partition
 
 First off we make a backup of the root partition in `/data/.fwupdate/old_boot`. We need this backup for preserving some settings that live on the boot partition and need to be kept across upgrades.
 
 Then we make sure the system isn't rebooted during update (at least not internally), by temporarily renaming the `/sbin/reboot` file to `/sbin/reboot.bak`. Scripts and watchdogs that use this command to reboot the system won't be able to do it.
 
-The full OS image contains two partitions: the *boot* partition and the *root* partition. During this step, only the boot partition is written. It is unmounted and then flashed using `dd`. `fdisk` is used to determine the partition offset inside the disk image.
-    
+The full OS image contains two partitions: the *boot* partition and the *root* partition. During this step, only the boot partition is written. But before that, we ensure that the [allocated size](#partition-sizes) for the partition is enough, reallocating it if necessary and possible.
+
+The boot partition is then unmounted and flashed using `dd`. `fdisk` is used to determine the partition offset inside the disk image.
+
 The last part of this step is restoring boot configuration. After the boot partition is remounted, if the file `/usr/libexec/fw-restore-boot-cfg` is present, it is executed with the boot backup directory as argument. The script is responsible for effectively restoring files and/or contents inside files from the old boot directory to the new one. This file is board-specific and may be missing for some boards.
     
 ##### Preparing For Initramfs
 
+We now ensure that the [allocated size](#partition-sizes) for the root partition is enough, reallocating it if necessary and possible.
+
 The boot partition is remounted read-write so that boot configuration can be tweaked. The board-specific shell script `/usr/libexec/fw-prepare-boot` is executed then and it is expected to prepare the boot configuration so that it after reboot, the firmware update initramfs will be used.
-    
+
 The system is then rebooted.
     
 ##### Flashing Root Partition
@@ -127,6 +134,14 @@ If a script returns a non-zero exit code, the upgrade process is aborted.
 Using the contents of the files `/etc/version` and `/data/etc/version`, the OS can detect if the firmware has been updated and can execute a series of commands called *post-upgrade scripts*. Knowing that the data partition is not updated by the firmware update mechanism, these can be used to update files on the data partition to match the new version.
 
 Post-upgrade scripts live in `/usr/share/post-upgrade` and must have the name `<version>.sh` (e.g. `20170314.sh`). The [`S14postupgrade`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S14postupgrade) init script will check if system version higher than the one on the data partition and will run all post-upgrade scripts that correspond to versions higher than the data version, one by one, in order.
+
+### Partition Sizes
+
+The minimum required free space on the data partition is set to 500MB; it is needed to download and extract the firmware image. The upgrade process will be aborted if free space is not enough.
+
+If the new *boot* or *root* partitions are different (normally larget) than the current ones, the upgrade mechanism will try to reallocate them within the available remaining space. With the default size and offset settings, the boot partition can grow up to approximately `100MB`, while the root partition can grow up to `900MB`. The upgrade process will be aborted if unallocated space is not enough for partition growth.
+
+For more details on partitions, see [Partitions](https://github.com/ccrisan/thingos/wiki/Partitions).
 
 ### Rebuilding Initramfs Images
 
