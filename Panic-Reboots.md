@@ -1,3 +1,11 @@
+### Topics:
+
+* [Panic Action Triggers](#panic-action-triggers)
+* [Panic Sources](#panic-sources)
+* [Panic Action Implementation](#panic-action-implementation)
+
+***
+
 ### Panic Action Triggers
 
 Panic reboots are abnormal system reboots caused by various services that are malfunctioning. These services are usually started via init scripts in [`/etc/init.d`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d).
