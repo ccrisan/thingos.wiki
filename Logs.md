@@ -34,7 +34,7 @@ After reboot, you can optionally remove the old logs directory:
 
 ### Syslog
 
-The syslog daemon provided by busybox is automatically started at boot by [`S04syslog`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S04syslog). It uses the [`/etc/syslog.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/syslog.conf) configuration file and logs to `/var/log/messages`.
+The syslog daemon provided by busybox is automatically started at boot by [`S05syslog`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S05syslog). It uses the [`/etc/syslog.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/syslog.conf) configuration file and logs to `/var/log/messages`.
 
 ### Common Log Files
 
