@@ -1,3 +1,14 @@
+### Topics:
+
+* [SD Card Partition Layout](#sd-card-partition-layout)
+* [Partition Sizes](#partition-sizes)
+* [Read-only Mounts](#read-only-mounts)
+* [The Data Partition](#the-data-partition)
+* [fstab Files](#fstab-files)
+* [External Drives](#external-drives)
+
+***
+
 ### SD Card Partition Layout
 
 thingOS uses three partitions on the SD card:
