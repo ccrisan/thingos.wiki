@@ -49,7 +49,7 @@ Currently the following single-board computers are supported:
 * [board home page](http://www.raspberrypi.org)
 * kernel: 4.14 (raspbian)
 
-### Raspberry PI 3 (B, B+, Compute Module 3)
+### Raspberry PI 3 (A+, B, B+, Compute Module 3)
 
 * [board home page](http://www.raspberrypi.org)
 * kernel: 4.14 (raspbian)
