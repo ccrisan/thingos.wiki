@@ -15,6 +15,7 @@
         * [[bluetooth.conf]]
         * [[date.conf]]
         * [[dnsmasq.conf]]
+        * [[dtoverlays]]
         * [[environment]]
         * [[firewall.sh]]
         * [[fstab.user]]
