@@ -5,6 +5,8 @@
 * [Default Password](#default-password)
 * [Automatically Update Passwords](#automatically-update-passwords)
 
+***
+
 ### The `passwd` And `shadow` Files
 
 The standard [`passwd`](https://github.com/ccrisan/thingos/blob/master/system/skeleton/etc/passwd) Unix file provides the available user accounts. This file is read-only and therefore no user accounts can be added/removed to/from a running system. You can statically configure available user accounts by editing this file before building your OS.
