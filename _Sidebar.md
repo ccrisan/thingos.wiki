@@ -10,6 +10,8 @@
     * [[Branches]]
 * [[OS Configuration]]
     * [[Batteries Included]]
+        * [[Dynamic DNS]]
+        * [[HTTPS]]
     * [[Network Connection]]
     * [[Configuration Files]]
         * [[bluetooth.conf]]
