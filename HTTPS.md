@@ -1,3 +1,12 @@
+### Topics:
+
+* [Requirements](#requirements)
+* [How It Works](#how-it-works)
+* [Configuration](#configuration)
+* [Remarks](#remarks)
+
+***
+
 Dealing with setup and renewal of SSL/TLS certificates can be a real burden sometimes. Therefore thingOS comes with an integrated mechanism that registers, generates and automatically updates the SSL/TLS certificates provided by the free [Let's Encrypt](https://letsencrypt.org/) service.
 
 ### Requirements
