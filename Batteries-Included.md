@@ -18,8 +18,8 @@ thingOS comes with many useful services:
 * [MongoDB](#mongodb)
 * [Redis](#redis)
 * [PostgreSQL](#postgresql)
-* [HTTPS](#https)
 * [Dynamic DNS](#dynamic-dns)
+* [HTTPS](#https)
 
 ***
 
@@ -123,10 +123,10 @@ The [`S72postgresql`](https://github.com/ccrisan/thingos/blob/master/board/commo
 
 **Note** that `postgresql` package is not enabled by default in thingOS.
 
-### HTTPS
-
-The system can be configured to automatically install and update SSL certificates provided by [Let's Encrypt](https://letsencrypt.org/). See [HTTPS](https://github.com/ccrisan/thingos/wiki/https) for more details.
-
 ### Dynamic DNS
 
 A script can be configured to automatically update a DNS record upon boot and at regular intervals. This allows you to access your system via a dynamic DNS domain name. See [Dynamic DNS](https://github.com/ccrisan/thingos/wiki/dynamic-dns) for more details.
+
+### HTTPS
+
+The system can be configured to automatically install and update SSL certificates provided by [Let's Encrypt](https://letsencrypt.org/). See [HTTPS](https://github.com/ccrisan/thingos/wiki/https) for more details.
