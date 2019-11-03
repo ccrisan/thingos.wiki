@@ -32,6 +32,8 @@
         * [[proftpd.conf]]
         * [[redis.conf]]
         * [[smb.conf]]
+        * [[ssl/domain]]
+        * [[ssl/email]]
         * [[static_ip.conf]]
         * [[sysctl.conf]]
         * [[version]]
