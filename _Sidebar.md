@@ -18,6 +18,7 @@
         * [[date.conf]]
         * [[dnsmasq.conf]]
         * [[dtoverlays]]
+        * [[dyndns-update.sh]]
         * [[environment]]
         * [[firewall.sh]]
         * [[fstab.user]]
