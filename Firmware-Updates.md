@@ -79,12 +79,14 @@ Here's a brief explanation of the `fwupdate` script usage:
  * `fwupdate flashreboot` will switch the boot configuration to flashing mode and will reboot
  * `fwupdate status` can be used at any moment to display the current firmware updating status, which is one of:
      * `idle`
-     * `downloading <version>`
-     * `downloaded <version>`
-     * `extracting <version>`
-     * `extracted <version>`
-     * `flashing boot <version>`
-     * `boot ready <version>`
+     * `downloading`
+     * `downloaded [version]`
+     * `extracting [version]`
+     * `extracted [version]`
+     * `flashing boot [version]`
+     * `boot flashed [version]`
+     * `rebooting [version]`
+     * `error: message`
  * `fwupdate upgrade <version|url|file>` will perform a full upgrade to the given version, URL or local file
 
 If the phase order is not respected (e.g. `extract` is called before `download`), the `fwupdate` script will complain about missing required files. Calling the script for the same phase twice will simply repeat the phase (e.g. redownload the OS image).
