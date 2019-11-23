@@ -26,7 +26,7 @@ thingOS comes with a wrapper to this dehydrated script, present at [`/usr/sbin/d
 
 Once configured, cron will check every 30 days to see if the certificate is about to expire and needs to be renewed. It does this by running `dehydrated-wrapper -c`. All output goes to `/var/log/messages`, marked with `dehydrated` tag. If certificate requires renewal, the [`/usr/libexec/dehydrated-hook`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/dehydrated-hook) script will be called with first argument set to `deploy_challenge`.
 
-Let's Encrypt requires the server to correctly respond to a so-called *HTTP-01* challenge to verify that the host is actually associated to the claimed domain. This validation requires the system to (temporarily) be able to serve a file containing a nonce at a well-known location, on port 80. To this end, thingOS includes a dump HTTP server built using `nc`, present at [`/usr/libexec/dehydrated-dumb-httpd`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/dehydrated-dumb-httpd). The dumb server is started by the `/usr/libexec/dehydrated-hook` call and automatically exists after 10 seconds.
+Let's Encrypt requires the server to correctly respond to a so-called *HTTP-01* challenge to verify that the host is actually associated to the claimed domain. This validation requires the system to (temporarily) be able to serve a file containing a nonce at a well-known location, on port 80. To this end, thingOS includes a dump HTTP server built using `socat`, present at [`/usr/libexec/dehydrated-dumb-httpd`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/dehydrated-dumb-httpd). The dumb server is started by the `/usr/libexec/dehydrated-hook` call and automatically exists after 10 seconds.
 
 When the certificate has been renewed, the `/usr/libexec/dehydrated-hook` will be called with first argument set to `deploy_cert`. It will make sure the new certificate file and private key files are placed in `/data/etc/ssl` and will reboot the system.
 
@@ -34,7 +34,7 @@ The HTTPS server that runs on the system reads the certificate files from `/data
 
 ### Configuration
 
-1. Make sure you enable the `dehydrated` package, before building your OS. It should in turn enable the `openssl` (+ binary) package.
+1. Make sure you enable the `dehydrated` and `socat` packages, before building your OS. This should, in turn, enable the `openssl` (+ binary) package.
 
 2. Make sure port 80 is free, by stopping any server that may listen on it.
 
