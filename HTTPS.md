@@ -71,3 +71,6 @@ Here are a few remarks:
  * thingOS does not automatically enable or run HTTPS servers such as Nginx, Apache or Lighttpd. It's up to you to configure your OS so that it includes and runs the HTTPS server that uses the generated certificate.
  * HTTPS is the most common SSL/TLS service but the generated certificates can be just as well used for any other use cases where domain validation is required. From Let's Encrypt's FAQ: "Let's Encrypt certificates are standard Domain Validation certificates, so you can use them for any server that uses a domain name, like web servers, mail servers, FTP servers, and many more".
  * Make sure your system does not run any service that listens on port 80; port 80 is temporarily used while obtaining the certificate to validate the HTTP-01 challenge. If you must run your service on port 80, you could tweak the [`/usr/libexec/dehydrated-hook`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/dehydrated-hook) to inform your service to serve the HTTP-01 challenge instead of starting the `nc`-based dumb HTTP server.
+ * If you want to start over with dehydrated, you can simply do a:
+
+        rm -r /var/lib/dehydrated
