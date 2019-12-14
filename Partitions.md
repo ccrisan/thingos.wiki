@@ -47,7 +47,7 @@ By default, `/data/usr` is mounted over `/usr` to effectively allow changes to t
 
 ### fstab Files
 
-Three different *fstab* files are used to mount the available filesystem, as follows:
+Different *fstab* files are used to mount the various available filesystems, as follows:
 
 * [`/etc/fstab.sys`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.sys) is used by [`mountsys`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/mountsys) to mount the pseudo-filesystems before executing any init script.
 
