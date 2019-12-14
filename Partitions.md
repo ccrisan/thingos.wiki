@@ -4,6 +4,7 @@
 * [Partition Sizes](#partition-sizes)
 * [Read-only Mounts](#read-only-mounts)
 * [The Data Partition](#the-data-partition)
+* [Overlay Filesystems](#overlay-filesystems)
 * [fstab Files](#fstab-files)
 * [External Drives](#external-drives)
 
@@ -38,6 +39,12 @@ The *data* partition is created and formatted at first boot in such a way that i
 
 The *data* partition contains all the editable configuration files, logs and all other files that need to be persisted. This is the only partition on the SD card that is normally writable. Wiping out the *data* partition is equivalent to a *factory reset*.
 
+### Overlay Filesystems
+
+To circumvent the read-only state of *root* and *boot* partitions when user changes really need to me made to these partitions, the power of [OverlayFS](https://www.kernel.org/doc/Documentation/filesystems/overlayfs.txt) is leveraged. [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) will mount all overlay filesystems defined in [`/etc/fstab.overlay`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.overlay), if the running kernel supports OverlayFS.
+
+By default, `/data/usr` is mounted over `/usr` to effectively allow changes to the `/usr` folder structure. Just add more entries to `/etc/fstab.overlay` to cover other parts of the *root* or *boot* filesystems structure.
+
 ### fstab Files
 
 Three different *fstab* files are used to mount the available filesystem, as follows:
@@ -47,6 +54,8 @@ Three different *fstab* files are used to mount the available filesystem, as fol
 * [`/etc/fstab.disk`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.disk) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount the filesystems on the SD card.
 
 * [`/etc/fstab.extra`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.extra) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any additional filesystems required by the OS.
+
+* [`/etc/fstab.overlay`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.overlay) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount overlay filesystems.
 
 * `/data/etc/fstab.user`, if present, is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any user-configured filesystems.
 
