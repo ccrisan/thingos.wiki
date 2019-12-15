@@ -43,7 +43,13 @@ The *data* partition contains all the editable configuration files, logs and all
 
 To circumvent the read-only state of *root* and *boot* partitions when user changes really need to me made to these partitions, the power of [OverlayFS](https://www.kernel.org/doc/Documentation/filesystems/overlayfs.txt) is leveraged. [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) will mount all overlay filesystems defined in [`/etc/fstab.overlay`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.overlay), if the running kernel supports OverlayFS.
 
-By default, `/data/usr` is mounted over `/usr` to effectively allow changes to the `/usr` folder structure. Just add more entries to `/etc/fstab.overlay` to cover other parts of the *root* or *boot* filesystems structure.
+By default, the following overlay filesystems are mounted:
+
+ * `/data/usr` over `/usr`
+ * `/data/varlib` over `/var/lib`
+ * `/data/log` over `/var/log`
+
+Just add more entries to `/etc/fstab.overlay` to cover other parts of the *root* or *boot* filesystems structure.
 
 ### fstab Files
 
