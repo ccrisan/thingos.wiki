@@ -1,4 +1,4 @@
-### How They Work
+### How Init Scripts Work
 
 Init scripts are simple shell scripts that live in `/etc/init.d`. There's no dependency management, they are just run in alphabetical order. Naming of these scripts is therefore, important.
 
