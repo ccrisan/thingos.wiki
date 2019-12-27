@@ -15,12 +15,22 @@ Init scripts work with a command line argument, which represents the internal co
     * `restart` - supported by init scripts that have a `stop` command, internally runs a `stop` followed by a `start`
     * `reload` - supported by some init scripts, tries to reload the service configuration without a full restart
 
-At startup, [`/etc/init.d/rcS`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/rcS) runs each of these scripts in order, with the `start` command.
+Running an init script without arguments should simply print its usage, along with supported commands.
 
-At shutdown, [`/etc/init.d/rcK`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/rcK) runs each of these scripts in reverse order, with the `stop` command.
+At startup, [`/etc/init.d/rcS`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/rcS) runs each of these scripts in order, with the `start` command. At shutdown, [`/etc/init.d/rcK`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/rcK) runs each of these scripts in reverse order, with the `stop` command. See [[Boot Process]] for more details.
 
 Needles to say that init scripts must be executable.
 
 ### Manual Control
+
+Init scripts can be manually run using commands such as `/etc.init.d/<script> restart`. There is however a more convenient way to control them, using the [`service`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/sbin/service) helper command. For example, restarting the WiFi service can be done running:
+
+    service wifi restart
+
+### User Disabled Scripts
+
+Given the purpose of thingOS, users probably shouldn't manually disable scripts on their systems. If however one wants a script to be disabled on a particular setup, the presence of a simple, empty file called `/data/etc/no_<script>` will prevent the automatic init script execution. For example, the presence of the following file will prevent the WiFi service from starting at boot:
+
+    /data/etc/no_S35wifi
 
 ### Writing An Init Script
