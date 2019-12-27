@@ -12,10 +12,10 @@ The scripts have the following naming convention:
 
 Init scripts work with a command line argument, which represents the internal command supplied to the script. The following commands are supported by most scripts:
 
-    * `start` - mandatory for all init scripts, starts the corresponding service
-    * `stop` - supported by most init scripts, stops the corresponding service
-    * `restart` - supported by init scripts that have a `stop` command, internally runs a `stop` followed by a `start`
-    * `reload` - supported by some init scripts, tries to reload the service configuration without a full restart
+* `start` - mandatory for all init scripts, starts the corresponding service
+* `stop` - supported by most init scripts, stops the corresponding service
+* `restart` - supported by init scripts that have a `stop` command, internally runs a `stop` followed by a `start`
+* `reload` - supported by some init scripts, tries to reload the service configuration without a full restart
 
 Running an init script without arguments should simply print its usage, along with supported commands.
 
