@@ -1,3 +1,14 @@
+### Topics:
+
+* [Naming](#naming)
+* [Internal Commands](#internal-commands)
+* [Automatic Functionality Detection](#automatic-functionality-detection)
+* [Manual Control](#manual-control)
+* [User Disabled Scripts](#user-disabled-scripts)
+* [Writing An Init Script](#writing-an-init-script)
+
+***
+
 ### Naming
 
 Init scripts are simple shell scripts that live in `/etc/init.d`. There's no dependency management, they are just run in alphabetical order. Naming of these scripts is therefore, important.
