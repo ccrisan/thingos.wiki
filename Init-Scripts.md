@@ -44,6 +44,17 @@ Given the purpose of thingOS, users probably shouldn't manually disable scripts 
 Being regular shell scripts, one can do anything in an init scripts. Following are a few pointers though on what to do and what not to do.
 
  * The best way to write a new init script is to take an existing one as example. [`S12udev`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S12udev) is a simple init script and may be a good starting point
+ * Define the configuration file(s) and executable program name(s) at the beginning and use them throughout the script.
+ * The following line ensures the inclusion of the [`base`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/base) for init scripts:
 
- * Needles to say that init scripts must be executable.
+        test -n "${OS_VERSION}" || source /etc/init.d/base
+
+    You'll then have functions like `msg_begin`, `msg_done` and `msg_fail`, which should be used for showing messages.
+
+ * Use a `case` statement and always provide `start`, `stop` and usage commands.
+ * Use the `prepare_conf` function to use a configuration file from the `data` partition, while first looking it up on `boot` and `root` partitions:
+
+        prepare_conf ${CONF} ${SYS_CONF} ${BOOT_CONF}
+
+ * Needles to say that init scripts must have a shebang and be executable.
 
