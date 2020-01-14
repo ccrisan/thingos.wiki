@@ -109,7 +109,7 @@ The script will be called with the value from [`OS_FIRMWARE_REPO`](https://githu
 
 The returned fields have the following meaning:
 
- * `version` is the version string of the OS image (e.g. `20170314`)
+ * `version` is the version string of the OS image (e.g. `3.14.15-beta.2`)
  * `prerelease` is either `true` or `false`, helping the system distinguish between *stable* releases and *prereleases*
  * `board` is the name of the board, helping the system select OS images that match the current board, based on `/etc/board`
  * `url` is the actual URL where the OS image archive can be downloaded from
@@ -135,7 +135,7 @@ If a script returns a non-zero exit code, the upgrade process is aborted.
 
 Using the contents of the files `/etc/version` and `/data/etc/version`, the OS can detect if the firmware has been updated and can execute a series of scripts called *post-upgrade scripts*. Knowing that the data partition is not updated by the firmware update mechanism, these can be used to apply any migrations required for the data partition to properly function with the new version.
 
-Post-upgrade scripts live in `/usr/share/post-upgrade` and must have the name `<version>.sh` (e.g. `20170314.sh`). The [`S14postupgrade`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S14postupgrade) init script will check if system version higher than the one on the data partition and will run all post-upgrade scripts that correspond to versions higher than the data version, one by one, in order.
+Post-upgrade scripts live in `/usr/share/post-upgrade` and must have the name `<version>.sh` (e.g. `3.14.15-beta.2.sh`). The [`S14postupgrade`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S14postupgrade) init script will check if system version higher than the one on the data partition and will run all post-upgrade scripts that correspond to versions higher than the data version, one by one, in order.
 
 If the file `/usr/share/post-upgrade/post-upgrade.sh` is present and executable, it will be executed after each upgrade.
 
