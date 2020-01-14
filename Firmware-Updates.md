@@ -139,6 +139,8 @@ Post-upgrade scripts live in `/usr/share/post-upgrade` and must have the name `<
 
 If the file `/usr/share/post-upgrade/post-upgrade.sh` is present and executable, it will be executed after each upgrade.
 
+Normally post-upgrade scripts do not require a network connection and are executed as early as possible. If however some of your post-upgrade scripts require a network connection, just add a `-net` suffix to the filename and the [`S42postupgradenet`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S42postupgradenet) will execute it right after the network connection is established. For example, `3.14.15-beta.2-net.sh` and `post-upgrade-net.sh` will be executed with a network connection.
+
 All output from upgrade scripts goes to `/var/log/post-upgrade.log`.
 
 ### Partition Sizes
