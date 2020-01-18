@@ -65,3 +65,9 @@ You may want to run remote commands from within thingOS using the `ssh` command,
 5. Test the setup; it should run the `ls -l` command remotely without asking for a password (will ask you to confirm the authenticity of the remote host once, though):
 
         # ssh user@otherhost ls -l
+
+### SFTP
+
+The SFTP functionality is enabled by default in thingOS. Using the correct [credentials](#credentials), an SFTP client will allow you to browse the files on your device:
+
+    $ sftp root@yourdevice
