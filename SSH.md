@@ -4,10 +4,19 @@ SSH can be used to remotely log in to the device. If you're familiar with Linux,
 
 ### Credentials
 
-By default, `root` is the only user that is available for login (with its `admin` alias). At boot, its password is empty. You should make the necessary steps to set a root password as soon as you booted up your system. See [[User Accounts]] for more details.
+##### Username & Password
 
- * password
- * ssh keys
+By default, `root` is the only user that is available for login (with its `admin` alias). At boot, its password is empty. You should make the necessary steps to set a root password as soon as you've booted up your system. See [[User Accounts]] for more details.
+
+##### SSH Key
+
+The SSH server uses [`/etc/sshd_config`](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/sshd_config) as configuration file, which sets the unique authorized keys file path to `/data/etc/ssh_authorized_keys`.
+
+Once you've generated your SSH private/public key pair using `ssh-keygen`, you can use `ssh-copy-id` to transfer your public key to the device:
+
+    $ ssh-copy-id root@your_device
+
+Alternatively, just copy the contents of your laptop's `~/.ssh/id_rsa.pub` to the device's `/data/etc/authorized_keys`.
 
 ### Command Line
 
