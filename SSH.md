@@ -32,4 +32,28 @@ You can play around with the system but keep in mind that:
  * you can mount the `root` and `boot` partitions read-write, but a firmware update will discard any of your changes
  * you may actually make changes to `/usr`, `/var/lib` and `/var/log`; the mounted overlay filesystems allow you to
 
+See [[Partitions]] for more details.
+
 ### SSH Client
+
+You may want to run remote commands from within thingOS using the `ssh` command, on another machine. You can automate the login process using SSH keys as follows (run these commands on the device):
+
+1. Generate a key pair for your device:
+
+        # ssh-keygen -f /data/etc/ssh_id_rsa
+
+2. Configure the SSH client so that it reads the identity from the newly created private key:
+
+        # echo "IdentityFile /data/etc/ssh_id_rsa" >> /data/etc/ssh_config
+
+3. Tell your SSH client to store known hosts data on the writable partition:
+
+        # echo "UserKnownHostsFile /data/etc/ssh_known_hosts" >> /data/etc/ssh_config
+
+3. Copy your device's public key and add it to your other machine's `~user/.ssh/authorized_keys` file:
+
+        # cat /data/etc/ssh_id_rsa.pub
+
+4. Test the setup; it should run the `ls -l` command remotely without asking for a password (will ask you to confirm the authenticity of the remote host once, though):
+
+        # ssh user@otherhost ls -l
