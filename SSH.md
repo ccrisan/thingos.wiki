@@ -12,7 +12,11 @@ By default, `root` is the only user that is available for login (with its `admin
 
 The SSH server uses [`/etc/sshd_config`](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/sshd_config) as configuration file, which sets the unique authorized keys file path to `/data/etc/ssh_authorized_keys`.
 
-Once you've generated your SSH private/public key pair using `ssh-keygen`, you can use `ssh-copy-id` to transfer your public key to the device:
+First, ensure you have your SSH private/public key pair, *on your laptop* (assuming you run Linux):
+
+    $ test -f ~/.ssh/id_rsa.pub || ssh-keygen
+
+Then transfer your public key to the device:
 
     $ ssh-copy-id root@your_device
 
