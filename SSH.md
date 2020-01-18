@@ -24,4 +24,12 @@ Alternatively, just copy the contents of your laptop's `~/.ssh/id_rsa.pub` to th
 
 ### Command Line
 
+The thingOS command line is a regular shell based on `bash`. Most binaries are however provided by [BusyBox](https://www.busybox.net/), so you may find some incompatibilities/limitations when compared to a fully fledged Linux system.
+
+You can play around with the system but keep in mind that:
+
+ * the `root` and `boot` partitions are read-only
+ * you can mount the `root` and `boot` partitions read-write, but a firmware update will discard any of your changes
+ * you may actually make changes to `/usr`, `/var/lib` and `/var/log`; the mounted overlay filesystems allow you to
+
 ### SSH Client
