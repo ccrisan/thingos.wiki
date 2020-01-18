@@ -12,6 +12,7 @@
     * [[Batteries Included]]
         * [[Dynamic DNS]]
         * [[HTTPS]]
+        * [[SSH]]
     * [[Network Connection]]
     * [[Configuration Files]]
         * [[bluetooth.conf]]
