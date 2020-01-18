@@ -1,3 +1,11 @@
+### Topics
+
+ * [About](#about)
+ * [Credentials](#credentials)
+ * [Command Line](#command-line)
+ * [SSH Client](#ssh-client)
+ * [SFTP](#sftp)
+
 ### About
 
 SSH can be used to remotely log in to the device. If you're familiar with Linux, you'll find the command line offered by thingOS suitable for tweaking the OS, debugging or simply exploring the internals.
@@ -50,10 +58,10 @@ You may want to run remote commands from within thingOS using the `ssh` command,
 
         # echo "UserKnownHostsFile /data/etc/ssh_known_hosts" >> /data/etc/ssh_config
 
-3. Copy your device's public key and add it to your other machine's `~user/.ssh/authorized_keys` file:
+4. Copy your device's public key and add it to your other machine's `~user/.ssh/authorized_keys` file:
 
         # cat /data/etc/ssh_id_rsa.pub
 
-4. Test the setup; it should run the `ls -l` command remotely without asking for a password (will ask you to confirm the authenticity of the remote host once, though):
+5. Test the setup; it should run the `ls -l` command remotely without asking for a password (will ask you to confirm the authenticity of the remote host once, though):
 
         # ssh user@otherhost ls -l
