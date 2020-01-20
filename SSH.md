@@ -28,7 +28,7 @@ Then transfer your public key to the device:
 
     $ ssh-copy-id root@your_device
 
-Alternatively, just copy the contents of your laptop's `~/.ssh/id_rsa.pub` to the device's `/data/etc/authorized_keys`.
+Alternatively, just copy the contents of your laptop's `~/.ssh/id_rsa.pub` to the device's `/data/etc/ssh_authorized_keys`.
 
 ### Command Line
 
