@@ -62,6 +62,10 @@ You may want to run remote commands from within thingOS using the `ssh` command,
 
         # cat /data/etc/ssh_id_rsa.pub
 
+    ~Alternatively, you can use `ssh-copy-id` for this transfer:~
+
+        # ssh-copy-id -i /data/etc/ssh_id_rsa user@othermachine
+
 5. Test the setup; it should run the `ls -l` command remotely without asking for a password (will ask you to confirm the authenticity of the remote host once, though):
 
         # ssh user@otherhost ls -l
