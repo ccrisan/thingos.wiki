@@ -110,4 +110,4 @@ The SFTP functionality is enabled by default in thingOS. Using the correct [cred
 
 #### `ssh-copy-id` hangs when trying to copy public key to thingOS device
 
-Make sure you have set a root (admin) password on your device. It won't work with empty passwords.
+Make sure you have set a `root` (`admin`) password on your device. It won't work with empty passwords.
