@@ -5,31 +5,39 @@
  * [Command Line](#command-line)
  * [SSH Client](#ssh-client)
  * [SFTP](#sftp)
+ * [Advanced Configuration](#advanced-configuration)
  * [Troubleshooting](#troubleshooting)
+ 
+---
+
 
 ### About
 
 SSH can be used to remotely log in to the device. If you're familiar with Linux, you'll find the command line offered by thingOS suitable for tweaking the OS, debugging or simply exploring the internals.
 
+If your laptop runs Windows, there's an SSH client called [Putty](https://www.putty.org/) that you may use to connect remotely to your thingOS device.
+
+Another possibly interesting use case is using the [SSH client](#ssh-client) from the thingOS device to connect and run commands or transfer files to remote machines.
+
+
 ### Credentials
 
-##### Username & Password
+#### Username & Password
 
 By default, `root` is the only user that is available for login (with its `admin` alias). At boot, its password is empty. You should make the necessary steps to set a root password as soon as you've booted up your system. See [[User Accounts]] for more details.
 
-##### SSH Key
+#### SSH Key
 
-The SSH server uses [`/etc/sshd_config`](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/sshd_config) as configuration file, which sets the unique authorized keys file path to `/data/etc/ssh_authorized_keys`.
-
-First, ensure you have your SSH private/public key pair, *on your laptop* (assuming you run Linux):
+First, ensure you have your SSH private/public key pair, *on your laptop* (assuming you run Linux), hitting *Enter* whenever asked for something:
 
     $ test -f ~/.ssh/id_rsa.pub || ssh-keygen
 
 Then transfer your public key to the device:
 
-    $ ssh-copy-id root@your_device
+    $ ssh-copy-id root@yourdevice
+    
+The SSH server uses the authorized keys from `/data/etc/ssh_authorized_keys` file to determine which public keys are authorized to log in to the device. The `ssh-copy-id` command will create it for you. Alternatively, you can just copy the contents of your laptop's `~/.ssh/id_rsa.pub` to the device's `/data/etc/ssh_authorized_keys`.
 
-Alternatively, just copy the contents of your laptop's `~/.ssh/id_rsa.pub` to the device's `/data/etc/ssh_authorized_keys`.
 
 ### Command Line
 
@@ -39,37 +47,56 @@ You can play around with the system but keep in mind that:
 
  * the `root` and `boot` partitions are read-only
  * you can mount the `root` and `boot` partitions read-write, but a firmware update will discard any of your changes
- * you may actually make changes to `/usr`, `/var/lib` and `/var/log`; the mounted overlay filesystems allow you to
+ * you may actually make permanent changes to `/usr`, `/var/lib` and `/var/log` (the mounted overlay filesystems allow you to), but don't do it unless you know what you're doing
 
 See [[Partitions]] for more details.
 
+
 ### SSH Client
 
-You may want to run remote commands from within thingOS using the `ssh` command, on another machine. You can automate the login process using SSH keys as follows (run these commands on the device):
+You may want to run remote commands (or transfer files) from your thingOS device using the `ssh` command, on (to) another machine. You can automate the login process using SSH keys as follows (run these commands on the device):
 
-1. Generate a key pair for your device:
+1. Generate a key pair for your device (hit *Enter* whenever asked something):
 
-        # ssh-keygen -f /data/etc/ssh_id_rsa
+        # ssh-keygen
 
-2. Configure the SSH client so that it reads the identity from the newly created private key:
+2. Copy your device's public key your other machine:
+        
+        # ssh-copy-id user@otherhost
 
-        # echo "IdentityFile /data/etc/ssh_id_rsa" >> /data/etc/ssh_config
+    Alternatively, you can manually add it to your other machine's `~user/.ssh/authorized_keys`:
 
-3. Tell your SSH client to store known hosts data on the writable partition:
+        # cat ~/.ssh/id_rsa.pub
 
-        # echo "UserKnownHostsFile /data/etc/ssh_known_hosts" >> /data/etc/ssh_config
-
-4. Copy your device's public key and add it to your other machine's `~user/.ssh/authorized_keys` file:
-
-        # cat /data/etc/ssh_id_rsa.pub
-
-    ~Alternatively, you can use `ssh-copy-id` for this transfer:~
-
-        # ssh-copy-id -i /data/etc/ssh_id_rsa user@otherhost
-
-5. Test the setup; it should run the `ls -l` command remotely without asking for a password (will ask you to confirm the authenticity of the remote host once, though):
+3. Test the setup; it should run the `ls -l` command remotely without asking for a password (will ask you to confirm the authenticity of the remote host once, though):
 
         # ssh user@otherhost ls -l
+
+
+### Advanced Configuration
+
+#### How It Works
+
+At first boot, the [`S60sshd`](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/init.d/S60sshd) init script will create your device's SSH *host* keys and place them in `/data/etc/ssh`.
+
+At each boot, the `S60sshd` init script will create a temporary `sshd_config` made from merging together the system provided `/etc/ssh/sshd_config` and the user-provided `/data/etc/ssh/sshd_config` (see [[ssh/sshd_config]]); directives in the latter take precedence.
+
+Practically all editable client & server SSH configuration on your device lives in `/data/etc/ssh`, since `/root/.ssh` is a symlink to that location.
+
+#### Server Configuration
+
+Simply create the `/data/etc/ssh/sshd_config` file and put all your [sshd_config](https://www.ssh.com/ssh/sshd_config) directives there (see [[ssh/sshd_config]]).
+
+For example, setting a custom port can be achieved by using the `Port` directive:
+
+##### `/data/etc/ssh/sshd_config:`
+```
+Port 22222
+```
+
+#### Client Configuration
+
+If you need to persistently customize your `ssh`/`sftp`/`scp` clients on your thingOS device, it suffices to create a `/data/etc/ssh/config` config file, where you can place your [ssh_config](https://www.ssh.com/ssh/config) directives (see [[ssh/config]]). Your client configuration applies to the `root` (`admin`) user, since `/root/.ssh` points to `/data/etc/ssh`.
 
 
 ### SFTP
