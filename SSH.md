@@ -5,6 +5,7 @@
  * [Command Line](#command-line)
  * [SSH Client](#ssh-client)
  * [SFTP](#sftp)
+ * [Troubleshooting](#troubleshooting)
 
 ### About
 
@@ -70,8 +71,16 @@ You may want to run remote commands from within thingOS using the `ssh` command,
 
         # ssh user@otherhost ls -l
 
+
 ### SFTP
 
 The SFTP functionality is enabled by default in thingOS. Using the correct [credentials](#credentials), an SFTP client will allow you to browse the files on your device:
 
     $ sftp root@yourdevice
+
+
+### Troubleshooting
+
+#### `ssh-copy-id` hangs when trying to copy public key to thingOS device
+
+Make sure you have set a root (admin) password on your device. It won't work with empty passwords.
