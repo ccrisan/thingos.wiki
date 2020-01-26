@@ -33,6 +33,8 @@
         * [[proftpd.conf]]
         * [[redis.conf]]
         * [[smb.conf]]
+        * [[ssh/config]
+        * [[ssh/sshd_config]
         * [[ssl/domain]]
         * [[ssl/email]]
         * [[static_ip.conf]]
