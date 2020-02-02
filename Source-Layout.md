@@ -11,9 +11,10 @@ The source code, being inherited from BuildRoot, is organized as follows:
 * [`build.sh` Script](#buildsh-script)
 * [`writeimage.sh` Script](#writeimagesh-script)
 
-***
+---
 
-### `board` Folder
+
+## `board` Folder
 
 The [`board`](https://github.com/ccrisan/thingos/blob/master/board) folder contains files required to put together the boot and root filesystems of the OS. It is divided into two parts: a *common* part (living under [`board/common`](https://github.com/ccrisan/thingos/blob/master/board/common)), dealing with things that are common to all boards and a *board-specific* part, dealing with the particularities of each board (living under `board/<board>`.
 
@@ -38,7 +39,8 @@ Each supported board has a corresponding subfolder in `board`. In a board-specif
  * `postscript.sh`, `cleanups.sh` and `mkimage.sh` scripts having the same role as the corresponding ones in `board/common`, but applied only for the respective board
  * various board-specific files, such as kernel or boot configurations
 
-### `configs` Folder
+
+## `configs` Folder
 
 In the [`configs`](https://github.com/ccrisan/thingos/blob/master/configs) folder you'll find two files for each supported board:
 
@@ -47,11 +49,13 @@ In the [`configs`](https://github.com/ccrisan/thingos/blob/master/configs) folde
  
 See [[Board Configurations]] for more details.
 
-### `package` Folder
+
+## `package` Folder
 
 The [`package`](https://github.com/ccrisan/thingos/blob/master/package) folder contains all the available packages. See [[Add New Packages]] for understanding how to add your own packages to the source tree.
 
-### `output` Folder
+
+## `output` Folder
 
 The `output` folder is not actually part of the source tree but is rather created as soon as you start configuring and building the OS for a board.
 
@@ -63,16 +67,19 @@ For each board that you build the OS for, a subfolder will be created in `output
  * `target` - this is where the root filesystem of your OS is created
  * `images` - this is the folder where the various images are created
 
-### `dl` Folder
+
+## `dl` Folder
 
 The `dl` folder is not actually part of the source tree but is rather created as soon as you start configuring and building the OS for a board.
 
 Everything that needs to be downloaded goes to this `dl` folder.
 
-### `build.sh` Script
+
+## `build.sh` Script
 
 [`build.sh`](https://github.com/ccrisan/thingos/blob/master/build.sh) is the main script that should be used to configure, build and prepare the OS image. See [[Getting Started/Building|Getting-Started#building]] for more details.
 
-### `writeimage.sh` Script
+
+## `writeimage.sh` Script
 
 [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/master/writeimage.sh) is a helper script that should be used to transfer an OS image to an SD card. See [[Getting Started/Installing|Getting-Started#installing]] for more details.
