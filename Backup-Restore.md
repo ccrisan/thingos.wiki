@@ -1,9 +1,10 @@
-### Topics:
-
 * [Create Archived Folders](#create-archived-folders)
 * [Restore Archived Folders](#restore-archived-folders)
 
-### Create Archived Folders
+---
+
+
+## Create Archived Folders
 
 Archived (and compressed) folders can be created with the purpose of backing up data and restoring it later. The archived folder's contents should be relative to `/data`.
 
@@ -11,7 +12,8 @@ The following command creates an archived folder for `/data/etc` and places in `
 
     tar -acf /boot/backup-etc.tar.gz -C /data etc
 
-### Restore Archived Folders
+
+## Restore Archived Folders
 
 Archived folders placed on the *boot* partition and named `backup-*.tar.gz` will automatically be restored at next boot.
 
