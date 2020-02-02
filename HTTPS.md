@@ -1,15 +1,18 @@
-### Topics:
-
+* [About](#about)
 * [Requirements](#requirements)
 * [How It Works](#how-it-works)
 * [Configuration](#configuration)
 * [Remarks](#remarks)
 
-***
+---
+
+
+## Abount
 
 Dealing with setup and renewal of SSL/TLS certificates can be a real burden sometimes. Therefore thingOS comes with an integrated mechanism that registers, generates and automatically updates the SSL/TLS certificates provided by the free [Let's Encrypt](https://letsencrypt.org/) service.
 
-### Requirements
+
+## Requirements
 
 Before proceeding, make sure you have:
 
@@ -18,7 +21,8 @@ Before proceeding, make sure you have:
  * An email address that you can supply when registering your domain with Let's Encrypt.
  * An HTTPS-capable server that runs on your setup and is capable of using the generated SSL certificate and key.
 
-### How It Works
+
+## How It Works
 
 Let's Encrypt service offers an API called ACME, allowing registration, certificate creation and renewal and more. The [dehydrated](https://github.com/lukas2511/dehydrated) project relies on this API to provide a convenient shell script to maange these certificates.
 
@@ -32,7 +36,8 @@ When the certificate has been renewed, the `/usr/libexec/dehydrated-hook` will b
 
 The HTTPS server that runs on the system reads the certificate files from `/data/etc/ssl` and uses them to create its required SSL context.
 
-### Configuration
+
+## Configuration
 
 1. Make sure you enable the `dehydrated` and `socat` packages, before building your OS. This should, in turn, enable the `openssl` (+ binary) package.
 
@@ -64,7 +69,8 @@ The HTTPS server that runs on the system reads the certificate files from `/data
         ssl_certificate /data/etc/ssl/cert.pem;
         ssl_certificate_key /data/etc/ssl/privkey.pem;
 
-### Remarks
+
+## Remarks
 
 Here are a few remarks:
 
