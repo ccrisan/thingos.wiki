@@ -1,4 +1,10 @@
-### Configuration Paths
+* [Configuration Paths](#configuration-paths)
+* [Default Configuration Provisioning](#default-configuration-provisioning)
+* [Examples](#examples)
+
+---
+
+## Configuration Paths
 
 Most of the programs/services/daemons will expect to find their configuration files somewhere under `/etc`. While this directory is present on a thingOS machine, it's normally read-only. All services should deal with this limitation.
 
@@ -8,7 +14,8 @@ If the configuration of a service can be changed during normal OS use, the syste
 
 If a configuration file is built dynamically at each boot (such as the `/etc/resolv.conf` file), a symlink should be used to point to the file placed in `/var/run`. The `/var/run` folder is in its turn a symlink to `/tmp`, which resides in RAM.
 
-### Default Configuration Provisioning
+
+## Default Configuration Provisioning
 
 Having (parts of) the configuration file on the data partition is just fine for configurations that change during a normal functioning of the OS. The data partition, however, is created at first boot and a default configuration should be provided for all services/programs/daemons relying on these files on the data partition.
 
@@ -18,7 +25,8 @@ Long story short, *system* configuration files are used as defaults, while *boot
 
 Provisioning via the *boot* partition is particularly useful for Windows or Mac users, since it's a FAT partition that can be mounted on virtually any possible operating system.
 
-### Examples
+
+## Examples
 
 The [`S35wifi`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S35wifi) init script will look for `/boot/wpa_supplicant.conf` and will move it to `/data/etc/wpa_supplicant.conf` if found. In the absence of a `/data/etc/wpa_supplicant.conf` and `/boot/wpa_supplicant.conf`, the `/etc/wpa_supplicant.conf` will be used as a default and copied over to `/data/etc/wpa_supplicant.conf`.
 
