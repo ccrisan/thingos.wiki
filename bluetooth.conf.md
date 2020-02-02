@@ -4,6 +4,7 @@ The file lives at `/data/etc/bluetooth.conf`. It can be provisioned using `/boot
 
 **Note** that the `bluez-utils 5.x` package required for Bluetooth to work is not enabled by default in thingOS. You'll need to enable it (as well as the deprecated CLI tools) in your configurations to have this functionality.
 
+
 ## File Format
 
 The file is used as configuration for the `BlueZ 5` Bluetooth stack. In fact, the configuration file used by the `bluetoothd` daemon is `/etc/bluetooth/main.conf`, which, through some indirections, will have the content of the  `/data/etc/bluetooth.conf`.
