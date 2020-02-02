@@ -27,7 +27,7 @@ Currently the following single-board computers are supported:
 ### Odroid C2
 
 * [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438)
-* kernel: 3.14 (hardkernel)
+* kernel: 3.16 (hardkernel)
 
 ### Odroid XU4/XU4Q/HC1/HC2/MC1
 
@@ -42,14 +42,19 @@ Currently the following single-board computers are supported:
 ### Raspberry PI (A, B, A+, B+, Compute Module, Zero and Zero W models)
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.14 (raspbian)
+* kernel: 4.19 (raspbian)
 
 ### Raspberry PI 2
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.14 (raspbian)
+* kernel: 4.19 (raspbian)
 
 ### Raspberry PI 3 (A+, B, B+, Compute Module 3)
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.14 (raspbian)
+* kernel: 4.19 (raspbian)
+
+### Raspberry PI 4
+
+* [board home page](http://www.raspberrypi.org)
+* kernel: 4.19 (raspbian)
