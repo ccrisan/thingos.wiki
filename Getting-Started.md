@@ -1,5 +1,3 @@
-### Topics:
-
 * [Prerequisites](#prerequisites)
 * [Preparing Your Repo](#preparing-your-repo)
 * [Synchronizing thingOS Changes](#synchronizing-thingos-changes)
@@ -9,9 +7,10 @@
 * [Committing](#committing)
 * [First Boot](#first-boot)
 
-***
+---
 
-### Prerequisites
+
+## Prerequisites
 
 Before hitting the road, make sure that:
 
@@ -22,7 +21,8 @@ Before hitting the road, make sure that:
 * you know what BuildRoot is about and you have read (at least briefly) their [user manual](https://buildroot.uclibc.org/downloads/manual/manual.html)
 * your Linux system meets BuildRoot's [requirements](https://buildroot.uclibc.org/downloads/manual/manual.html#requirement)
 
-### Preparing Your Repo
+
+## Preparing Your Repo
 
 With thingOS the workflow is a bit different than what you're probably expecting. In order to develop your OS, you're supposed to *fork* the thingOS repo and do your work on your own repo, unless, of course, you want to contribute directly to the thingOS project.
 
@@ -43,7 +43,8 @@ Finally, switch to your master branch, which is up to date with thingos/master, 
 
     git checkout master
 
-### Synchronizing thingOS Changes
+
+## Synchronizing thingOS Changes
 
 Everytime you want to pull in changes from thingOS, you'll need to update the thingOS branch:
 
@@ -60,7 +61,8 @@ Alternatively, you can do a merge directly from the thingos remote (on your `mas
     git fetch thingos
     git merge thingos/master
 
-### Customization
+
+## Customization
 
 ##### Packages
 
@@ -76,23 +78,24 @@ If you want to find out more on configuring your build, see BuildRoot's [configu
 
 In theory you can tweak whatever the too allows you, but it is recommended that you only add/remove *target packages*, as thingOS relies on various settings. See [[Internals]] to get an idea on what you should and what you should not tweak.
 
-##### Init Scripts
+#### Init Scripts
 
 If you include packages that need to be started at boot, they most likely come with a default init script. However, it may not work with the thingOS setup and you may not be satisfied with the order given to the script. You can get rid of it by adding it to [`cleanups.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/cleanups.sh) and you can design your own, following the guidelines from [[Init Scripts]].
 
-##### Build Wrapper
+#### Build Wrapper
 
 As you probably have figured out already, thingOS provides a wrapper around the `make` commands used by BuildRoot, called `build.sh`. Its purpose is to make your like a bit easier when it comes to managing multiple boards at once. You can run `build.sh all <target>` instead of one `build.sh <board_name> <target>` for each available board and the command will be sequentially executed for all supported boards.
 
 To summarize, `build.sh <board_name> <target>` is practically equivalent to `make O=output/<board_name> <target>`, except for targets such as `mkimage` or `mkrelease`.
 
-##### Version
+#### Version
 
 You'll probably want to update the version of your operating system, as well as its name. You can do that by editing the [[version]] file.
 
 Alternatively, you could set the `THINGOS_VERSION` environment variable to your version when using the `build.sh` script.
 
-### Building
+
+## Building
 
 To build the OS image for your board, run:
 
@@ -111,7 +114,8 @@ If the image has been put together successfully, you'll get the following lines:
 
 You only need one of them. Using the .xz variant is generally recommended as it's smaller than the .gz one.
 
-### Installing
+
+## Installing
 
 Now that you have your `/path/to/mythingos-<board_name>-<version>.img.xz` file, it's time to "burn" it to an SD card. You can do that using whatever means you have (including the good old `dd` command), but the recommended way is to use the [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/master/writeimage.sh) script (replacing `/dev/mmcblk0` with your card reader's device, e.g. /dev/sdc):
 
@@ -121,7 +125,8 @@ You can also preconfigure your image as it is written to the SD. You can, for ex
 
     ./writeimage.sh
 
-### Committing
+
+## Committing
 
 Until this point, almost everything happened in the folder `output/<board_name>`, which is systematically omitted by `.gitignore`.
 
@@ -138,7 +143,8 @@ Don't forget to push your changes at some point:
 
     git push
 
-### First Boot
+
+## First Boot
 
 It is recommended that you do your first boot with a monitor attached, if your board can display output to a framebuffer, or otherwise you could use a serial terminal to watch the boot process.
 
