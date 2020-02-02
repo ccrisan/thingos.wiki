@@ -1,5 +1,3 @@
-The source code, being inherited from BuildRoot, is organized as follows:
-
 * [`board` Folder](#board-folder)
     * [`board/common` Scripts](#boardcommon-scripts)
     * [`board/common/overlay` Folder](#boardcommonoverlay-folder)
