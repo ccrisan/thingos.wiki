@@ -1,5 +1,3 @@
-### Topics
-
  * [About](#about)
  * [Credentials](#credentials)
  * [Command Line](#command-line)
@@ -11,7 +9,7 @@
 ---
 
 
-### About
+## About
 
 SSH can be used to remotely log in to the device. If you're familiar with Linux, you'll find the command line offered by thingOS suitable for tweaking the OS, debugging or simply exploring the internals.
 
@@ -20,7 +18,7 @@ If your laptop runs Windows, there's an SSH client called [Putty](https://www.pu
 Another possibly interesting use case is using the [SSH client](#ssh-client) from the thingOS device to connect and run commands or transfer files to remote machines.
 
 
-### Credentials
+## Credentials
 
 #### Username & Password
 
@@ -39,7 +37,7 @@ Then transfer your public key to the device:
 The SSH server uses the authorized keys from `/data/etc/ssh_authorized_keys` file to determine which public keys are authorized to log in to the device. The `ssh-copy-id` command will create it for you. Alternatively, you can just copy the contents of your laptop's `~/.ssh/id_rsa.pub` to the device's `/data/etc/ssh_authorized_keys`.
 
 
-### Command Line
+## Command Line
 
 The thingOS command line is a regular shell based on `bash`. Most binaries are however provided by [BusyBox](https://www.busybox.net/), so you may find some incompatibilities/limitations when compared to a fully fledged Linux system.
 
@@ -52,7 +50,7 @@ You can play around with the system but keep in mind that:
 See [[Partitions]] for more details.
 
 
-### SSH Client
+## SSH Client
 
 You may want to run remote commands (or transfer files) from your thingOS device using the `ssh` command, on (to) another machine. You can automate the login process using SSH keys as follows (run these commands on the device):
 
@@ -73,7 +71,7 @@ You may want to run remote commands (or transfer files) from your thingOS device
         # ssh user@otherhost ls -l
 
 
-### Advanced Configuration
+## Advanced Configuration
 
 #### How It Works
 
@@ -99,14 +97,14 @@ Port 22222
 If you need to persistently customize your `ssh`/`sftp`/`scp` clients on your thingOS device, it suffices to create a `/data/etc/ssh/config` config file, where you can place your [ssh_config](https://www.ssh.com/ssh/config) directives (see [[ssh/config]]). Your client configuration applies to the `root` (`admin`) user, since `/root/.ssh` points to `/data/etc/ssh`.
 
 
-### SFTP
+## SFTP
 
 The SFTP functionality is enabled by default in thingOS. Using the correct [credentials](#credentials), an SFTP client will allow you to browse the files on your device:
 
     $ sftp root@yourdevice
 
 
-### Troubleshooting
+## Troubleshooting
 
 #### `ssh-copy-id` hangs when trying to copy public key to thingOS device
 
