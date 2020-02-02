@@ -1,14 +1,13 @@
-### Topics:
-
 * [How It Works](#how-it-works)
 * [Configuration](#configuration)
 * [Examples](#examples)
 
-***
+---
+
+
+## How It Works
 
 Systems that live behind a network with a dynamic *public* IP address can be accessed via a known domain name managed by a so-called dynamic DNS service.
-
-### How It Works
 
 The init script [`S97dyndns`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S97dyndns) runs at each boot and executes [`dyndns-update`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/sbin/dyndns-update). Cron will also execute `dyndns-update` every 15 minutes.
 
@@ -16,7 +15,8 @@ The init script [`S97dyndns`](https://github.com/ccrisan/thingos/blob/master/boa
 
 The output of the dynamic DNS update procedure can be found in `/var/log/messages`, marked with `dyndns` tag.
 
-### Configuration
+
+## Configuration
 
 Simply create the [`/data/etc/dyndns-update.sh`](https://github.com/ccrisan/thingos/wiki/dyndns-update.sh) file and place the dynamic DNS updating command inside. This command differs from one dynamic DNS provider to another but is usually an HTTP request performed with cURL (see examples below).
 
@@ -24,7 +24,8 @@ The recommended cURL command line args are `-Ss`, telling it to not output the r
 
 Make sure to surround the URL in quotes so that special characters such as `&` are properly passed to the `curl` process.
 
-### Examples
+
+## Examples
 
 ##### DuckDNS
 
