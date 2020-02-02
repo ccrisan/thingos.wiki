@@ -64,7 +64,7 @@ Alternatively, you can do a merge directly from the thingos remote (on your `mas
 
 ## Customization
 
-##### Packages
+#### Packages
 
 The default configurations that come with thingOS aren't too useful as they are; you need to include some packages into your build to make it useful. BuildRoot allows selecting from a variety of packages using a user-friendly tool that you can start with (replace `<board_name>` with your actual board name, e.g. `raspberrypi3`):
 
