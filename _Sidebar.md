@@ -1,22 +1,21 @@
-[Home](https://github.com/ccrisan/thingos/wiki)
-
-[[Getting Started]]
-
-[[Supported Devices|Supported Single-board Computers]]
+[Home](https://github.com/ccrisan/thingos/wiki)  
+[[Getting Started]]  
+[[Supported Devices|Supported Single-board Computers]]  
  * [[Add New Board]]
 
-Source Code
+Source Code  
  * [[Source Layout]]
  * [[Board Configurations]]
  * [[Building OS Images]]
  * [[Add New Packages]]
  * [[Branches]]
 
-[[OS Configuration]]
+[[OS Configuration]]  
  * [[Batteries Included]]
      * [[Dynamic DNS]]
      * [[HTTPS]]
      * [[SSH]]
+
  * [[Network Connection]]
  * [[Configuration Files]]
      * [[bluetooth.conf]]
@@ -47,13 +46,13 @@ Source Code
      * [[watch.conf]]
      * [[wpa_supplicant.conf]]
 
-Core Features
+Core Features  
  * [[Reliability]]
  * [[Firmware Updates]]
  * [[Backup/Restore]]
  * [[Other Goodies]]
 
-[[Internals]]
+[[Internals]]  
  * [[Partitions]]
  * [[Boot Process]]
  * [[Init Scripts]]
@@ -61,9 +60,7 @@ Core Features
  * [[Logs]]
  * [[User Accounts]]
 
-[[FAQ]]
-
-[[Troubleshooting]]
-
-Various
+[[FAQ]]  
+[[Troubleshooting]]  
+Various  
  * [[Add A RTC Module]]
