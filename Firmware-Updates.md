@@ -49,7 +49,7 @@ We now ensure that the [allocated size](#partition-sizes) for the root partition
 The boot partition is remounted read-write so that boot configuration can be tweaked. The board-specific shell script `/usr/libexec/fw-prepare-boot` is executed then and it is expected to prepare the boot configuration so that it after reboot, the firmware update initramfs will be used.
 
 The system is then rebooted.
-    
+
 #### Flashing Root Partition
 
 The board-specific initramfs image file that is present on the boot partition is now used to assure an in-memory root filesystem so that the actual root partition can be safely overwritten.
@@ -67,7 +67,7 @@ The system is then rebooted.
 
 ## The `fwupdate` Command
 
-The firmware update process is controlled via one single shell script called [`fwupdate`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/sbin/fwupdate). It can be invoked separately for each upgrade phase or it can be executed once and be instructed to perform a full "unattended" upgrade. The separate phases way is meant to be used by frontends so that some kind of progress can be dispayed. The full upgrade command is usually helpful when upgrading manually, from the command line.
+The firmware update process is controlled via one single shell script called [`fwupdate`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/sbin/fwupdate). It can be invoked separately for each upgrade phase or it can be executed once and be instructed to perform a full "unattended" upgrade. The separate phases way is meant to be used by frontends so that some kind of progress can be displayed. The full upgrade command is usually helpful when upgrading manually, from the command line.
 
 Here's a brief explanation of the `fwupdate` script usage:
 
@@ -94,7 +94,7 @@ If the phase order is not respected (e.g. `extract` is called before `download`)
 
 ## Versions
 
-The version text should be something alphabetically sortable and may contain groups separated by dots. When comparing versions, corresponding groups are compared as strings, so it's expected that they are of same length. Besides the separating dots, only digits and letters should be used in version texts.
+The version text should respect the [semver](https://semver.org/) specifications.
 
 The file `/etc/version` contains the version of the currently running firmware. The file is also copied to `/data/etc/version` so that the OS can detect version mismatches between the system (root partition) and the data partition.
 
@@ -107,7 +107,7 @@ Other methods of listing firmware versions can be added by writing a correspondi
 
 The script will be called with the value from [`OS_FIRMWARE_REPO`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_repo) as argument. It is then expected to write each known version at the standard output, line by line, in the following format:
 
-    <version>|<prerelease>|<board>|<url>
+    <version>|<prerelease>|<board>|<url>|<date>|<latest>
 
 The returned fields have the following meaning:
 
@@ -115,6 +115,8 @@ The returned fields have the following meaning:
  * `prerelease` is either `true` or `false`, helping the system distinguish between *stable* releases and *prereleases*
  * `board` is the name of the board, helping the system select OS images that match the current board, based on `/etc/board`
  * `url` is the actual URL where the OS image archive can be downloaded from
+ * `date` is the release date in the format `YYYY-MM-DD`
+ * `latest` is either `true` or `false`, indicating whether the version is the latest version for the respective board; each board may have two corresponding latest versions: one stable and one prerelease
     
 The helper script will be invoket with two special environment variables that contain the credentials set in [`OS_FIRMWARE_USERNAME`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_username) and [`OS_FIRMWARE_PASSWORD`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_password). The corresponding environment variables are `FW_USERNAME` and `FW_PASSWORD`. The same credentials will be used by the `curl` command to download the OS image from the given URL.
 
