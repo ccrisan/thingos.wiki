@@ -71,7 +71,7 @@ The firmware update process is controlled via one single shell script called [`f
 
 Here's a brief explanation of the `fwupdate` script usage:
 
- * `fwupdate versions` will simply list all available versions that match the currently running system.
+ * `fwupdate versions [-j]` will simply list all available versions that match the currently running system; if `-j` is supplied, output is formatted as JSON and will contain all available details
  * `fwupdate current` will display the current version
  * `fwupdate download <version|url|file>` will download the OS image with the given version, from the given URL or local file
  * `fwupdate extract` will extract the previously downloaded OS image
@@ -107,7 +107,7 @@ Other methods of listing firmware versions can be added by writing a correspondi
 
 The script will be called with the value from [`OS_FIRMWARE_REPO`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_repo) as argument. It is then expected to write each known version at the standard output, line by line, in the following format:
 
-    <version>|<prerelease>|<board>|<url>|<date>|<latest>
+    <version>|<prerelease>|<board>|<url>|<date>|<published>
 
 The returned fields have the following meaning:
 
@@ -116,7 +116,7 @@ The returned fields have the following meaning:
  * `board` is the name of the board, helping the system select OS images that match the current board, based on `/etc/board`
  * `url` is the actual URL where the OS image archive can be downloaded from
  * `date` is the release date in the format `YYYY-MM-DD`
- * `latest` is either `true` or `false`, indicating whether the version is the latest version for the respective board; each board may have two corresponding latest versions: one stable and one prerelease
+ * `published` is either `true` or `false`, indicating whether the version has been published or is just available if explicitly requested
     
 The helper script will be invoket with two special environment variables that contain the credentials set in [`OS_FIRMWARE_USERNAME`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_username) and [`OS_FIRMWARE_PASSWORD`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_password). The corresponding environment variables are `FW_USERNAME` and `FW_PASSWORD`. The same credentials will be used by the `curl` command to download the OS image from the given URL.
 
