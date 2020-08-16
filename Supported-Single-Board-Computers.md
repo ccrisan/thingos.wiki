@@ -19,12 +19,12 @@ Currently the following single-board computers are supported:
  * [board home page](http://www.orangepi.org/orangepione/)
  * kernel 4.14 (megous)
 
-### Odroid C1/C1+
+### ~Odroid C1/C1+~
 
 * [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G141578608433)
 * kernel: 3.10 (hardkernel)
 
-### Odroid C2
+### ~Odroid C2~
 
 * [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438)
 * kernel: 3.16 (hardkernel)
@@ -34,7 +34,7 @@ Currently the following single-board computers are supported:
 * [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825)
 * kernel: 4.9 (hardkernel)
 
-### Pine64/Pine64+
+### ~Pine64/Pine64+~
 
 * [board home page](https://www.pine64.org/)
 * kernel: 3.10 (longsleep)
