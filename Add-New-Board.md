@@ -73,7 +73,7 @@ The Initramfs is used while performing [[Firmware Updates]]. The contents of the
 
 Use `./build.sh <board> xconfig` to choose how your kernel is provided.
 
-Use `./build.sh <board> linux-xconfig` to configure your kernel. After tweaking the configuration, run `./build.sh <board> linux-update-config` to copy the configuration over to the default, in-tree location.
+Use `./build.sh <board> linux-xconfig` to configure your kernel. After tweaking the configuration, run `./build.sh <board> linux-update-defconfig` to copy the configuration over to the default, in-tree location.
 
 
 ## Non-standard Configurations
