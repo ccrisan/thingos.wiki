@@ -16,7 +16,7 @@ Determines the timeout, in seconds, used to wait for a response from the date/ti
 
 ##### `DATE_METHOD`
 
-Determines the method (protocol) used to synchronize the system time. Possible values are `http` and `ntp`. Defaults to `http`.
+Determines the method (protocol) used to synchronize the system time. Possible values are `ntp`, `sntp` and `http`. Defaults to `sntp`.
 
 ##### `DATE_HOST`
 
@@ -28,4 +28,4 @@ Sets the interval of time, in seconds, at which the system time will be updated,
 
 ##### `DATE_NTP_SERVER`
 
-Sets the NTP server to use when `date_method` is set to `ntp`. Defaults to `0.pool.ntp.org`.
+Sets the NTP server to use when `date_method` is set to `ntp`. Defaults to `pool.ntp.org`.
