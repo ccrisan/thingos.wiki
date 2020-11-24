@@ -8,8 +8,24 @@ If the file is present, the [mongod](https://docs.mongodb.com/manual/reference/p
 
 ## File Format
 
-[Here](https://redis.io/topics/config) are some details on the file format.
+The configuration file uses the YAML format.
 
 ## Example
 
-TODO
+    systemLog:
+      destination: file
+      logAppend: true
+      path: /var/log/mongodb.log
+
+    storage:
+      dbPath: /var/lib/mongodb
+      journal:
+        enabled: true
+
+    processManagement:
+      pidFilePath: /var/run/mongodb.pid
+      timeZoneInfo: /usr/share/zoneinfo
+
+    net:
+      port: 27017
+      bindIp: 127.0.0.1
