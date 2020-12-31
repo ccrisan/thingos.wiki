@@ -13,7 +13,7 @@
 
 thingOS uses three partitions on the SD card:
 
-* a *boot* partition, FAT32, about 20M, mounted read-only at `/boot`
+* a *boot* partition, FAT, about 20M, mounted read-only at `/boot`
 * a *root* partition, EXT4, about 180M, mounted read-only at `/`
 * a *data* partition, EXT4, fills up the entire remaining card space, mounted read-write at `/data`
 
