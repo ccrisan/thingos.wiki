@@ -25,4 +25,4 @@ The panic action function can be found in [`/etc/init.d/panic`](https://github.c
 
 Regardless of the panic source, the default implementation will simply reboot the system. It will however make sure the system isn't rebooted too often to prevent killing the SD card or the flash memory. This is achieved by gradually increasing the reboot delay until reaching 1 hour.
 
-To inhibit panic reboots, just create an empty file at `/var/run/panic_inhibited`. This will temporarily prevent reboots due to panic actions, until the next boot.
+To inhibit panic reboots, just execute `/sbin/panic_inhibit`. This will temporarily prevent reboots due to panic actions, for at most one hour (by default).
