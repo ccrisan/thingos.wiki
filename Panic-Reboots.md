@@ -23,6 +23,6 @@ When calling the panic action, each service should specify a panic source as arg
 
 The panic action function can be found in [`/etc/init.d/panic`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/panic) and is included in all init scripts.
 
-Regardless of the panic source, the default implementation will simply reboot the system. It will however make sure the system isn't rebooted too often to prevent killing the SD card or the flash memory. This is achieved by gradually increasing the reboot delay until reaching 1 hour.
+Regardless of the panic source, the default implementation will log the error message (supplied as second argument) and will simply reboot the system. It will however make sure the system isn't rebooted too often to prevent killing the SD card or the flash memory. This is achieved by gradually increasing the reboot delay until reaching 1 hour.
 
 To inhibit panic reboots, just execute `/sbin/panic_inhibit`. This will temporarily prevent reboots due to panic actions, for at most one hour (by default).
