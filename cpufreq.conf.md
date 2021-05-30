@@ -20,4 +20,4 @@ Sets the minimum scaling frequency (in kHz). Leave empty for default platform va
 
 ##### `CPU_FREQ_MAX`
 
-Sets the maximu,m scaling frequency (in kHz). Leave empty for default platform value.
+Sets the maximum scaling frequency (in kHz). Leave empty for default platform value.
