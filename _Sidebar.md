@@ -13,6 +13,7 @@
 
 #### [[Configuration Files]]
  * [[bluetooth.conf]]
+ * [[cpufreq.conf]]
  * [[date.conf]]
  * [[dnsmasq.conf]]
  * [[dtoverlays]]
