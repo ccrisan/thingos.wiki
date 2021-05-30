@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/cpufreq.conf`. It can be provisioned using `/boot/cpufreq.conf` and uses `/etc/cpufreq.conf` as a default.
+The following paths are searched: `/etc/cpufreq.conf`, `/data/etc/cpufreq.conf` and `/boot/cpufreq.conf`, in this order, and sourced in.
 
 The file contains settings for the CPU frequency management.
 
