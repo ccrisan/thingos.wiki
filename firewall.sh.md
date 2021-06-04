@@ -1,18 +1,16 @@
 ## File Location And Role
 
-The file lives at `/data/etc/firewall.sh`. It can be provisioned using `/boot/firewall.sh` and uses `/etc/firewall.sh` as a default. The file is not present by default and should be created by the user, if a firewall is needed.
+The following paths are searched, in this order: `/etc/firewall.sh`, `/data/etc/firewall.sh` and `/boot/firewall.sh`. Files that are present are run in order to set up the firewall.
 
-If the file is present, it will be executed, assuming it contains [iptables](http://ipset.netfilter.org/iptables.man.html) commands.
+No firewall files are present by default and should be created by the user, if a firewall is needed.
 
 ## File Format
 
-The file is a shell script that should contain `iptables` commands.
+The file is a shell script that should contain `iptables` commands. There's no need for executable flag.
 
 ## Example
 
 The following firewall script blocks access to the system on all ports except `22` and `80`, as well as ping:
-
-    #!/bin/bash
 
     # default policies
     iptables -t filter -P INPUT DROP
