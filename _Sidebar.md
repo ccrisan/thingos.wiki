@@ -22,6 +22,7 @@
  * [[firewall.sh]]
  * [[fstab.user]]
  * [[hostapd.conf]]
+ * [[ifalias.conf]]
  * [[localtime]]
  * [[modprobe.conf]]
  * [[modules]]
