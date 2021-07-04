@@ -1,8 +1,6 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/watch.conf`. It can be provisioned using `/boot/watch.conf` and uses [`/etc/watch.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/watch.conf) as a default.
-
-The file contains settings that control how various components of the system (such as services or network connectivity) are watched over.
+The following paths are searched, in this order: [`/etc/watch.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/watch.conf), `/data/etc/watch.conf` and `/boot/watch.conf`. Files that are present are used to source in options for configuring how various components of the system (such as services or network connectivity) are watched over.
 
 ## File Format
 
