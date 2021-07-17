@@ -40,6 +40,7 @@
  * [[sysctl.conf]]
  * [[version]]
  * [[watch.conf]]
+ * [[watchdog.conf]]
  * [[wpa_supplicant.conf]]
 
 #### Core Features
