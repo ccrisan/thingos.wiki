@@ -1,0 +1,25 @@
+## File Location And Role
+
+The following paths are searched, in this order: `/etc/watchdog.conf`, `/data/etc/watch.conf` and `/boot/watch.conf`. Files that are present are used to source in options for configuring the system watchdog.
+
+## File Format
+
+This is a simple shell script that should contain only `NAME="value"` lines. The file is *sourced* by many init scripts.
+
+## Available Variables
+
+##### `DEVICE`
+
+Sets the watchdog device. Defaults to `/dev/watchdog`.
+
+##### `TIMEOUT`
+
+Determines the watchdog feed timeout, in seconds. Defaults to `5`.
+
+##### `THERMAL_ZONE`
+
+If set, determines the thermal zone used to read the system temperature (e.g. `thermal_zone0`). Disabled by default.
+
+##### `MAX_TEMP`
+
+Determines the temperature threshold, in degrees Celsius, above which the system generates a panic. Disabled by default.
