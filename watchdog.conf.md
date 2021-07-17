@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The following paths are searched, in this order: `/etc/watchdog.conf`, `/data/etc/watch.conf` and `/boot/watch.conf`. Files that are present are used to source in options for configuring the system watchdog.
+The following paths are searched, in this order: `/etc/watchdog.conf`, `/data/etc/watchdog.conf` and `/boot/watchdog.conf`. Files that are present are used to source in options for configuring the system watchdog.
 
 ## File Format
 
