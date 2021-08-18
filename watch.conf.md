@@ -36,6 +36,10 @@ Determines the destination TCP port to be used by the netwatch mechanism. This i
 
 Determines the number of retries in case of a TCP connection failure, when using the netwatch mechanism, after which the system will go into [[panic reboot|Panic Reboots]]. Defaults to `3`.
 
+##### `NETWATCH_DELAY`
+
+Determines the time, in seconds, to delay the first TCP connection check after boot. This prevents panic reboots due to network connection issues after a power outage. Defaults to `300`.
+
 ##### `NETWATCH_TIMEOUT`
 
 Determines the timeout, in seconds, to wait for a successful TCP connection establishment, when using the netwatch mechanism. Defaults to `5`.
