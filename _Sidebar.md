@@ -27,6 +27,7 @@
  * [[modprobe.conf]]
  * [[modules]]
  * [[mongodb.conf]]
+ * [[netwatch.conf]]
  * [[ntp.conf]]
  * [[os.conf]]
  * [[proftpd.conf]]
@@ -39,7 +40,6 @@
  * [[static_ip.conf]]
  * [[sysctl.conf]]
  * [[version]]
- * [[watch.conf]]
  * [[watchdog.conf]]
  * [[wpa_supplicant.conf]]
 
