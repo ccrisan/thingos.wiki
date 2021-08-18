@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The following paths are searched, in this order: [`/etc/watch.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/watch.conf), `/data/etc/watch.conf` and `/boot/watch.conf`. Files that are present are used to source in options for configuring how various components of the system (such as services or network connectivity) are watched over.
+The following paths are searched, in this order: [`/etc/netwatch.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/netwatch.conf), `/data/etc/netwatch.conf` and `/boot/netwatch.conf`. Files that are present are used to source in options for configuring how various network-related parts of the system (such as services or network connectivity) are watched over.
 
 ## File Format
 
@@ -24,26 +24,26 @@ Enables or disables a watch routine that makes sure all configured network inter
 
 Determines the timeout, in seconds, after which a network that has lost its IP address will cause a [[panic reboot|Panic Reboots]]. Defaults to `40`.
 
-##### `NETWATCH_HOST`
+##### `NET_WATCH_HOST`
 
 When set, this variable determines the host used to test the TCP connectivity. When unset, the netwatch mechanism is disabled. This is unset by default.
 
-##### `NETWATCH_PORT`
+##### `NET_WATCH_PORT`
 
 Determines the destination TCP port to be used by the netwatch mechanism. This is unset by default.
 
-##### `NETWATCH_RETRIES`
+##### `NET_WATCH_RETRIES`
 
 Determines the number of retries in case of a TCP connection failure, when using the netwatch mechanism, after which the system will go into [[panic reboot|Panic Reboots]]. Defaults to `3`.
 
-##### `NETWATCH_DELAY`
+##### `NET_WATCH_DELAY`
 
 Determines the time, in seconds, to delay the first TCP connection check after boot. This prevents panic reboots due to network connection issues after a power outage. Defaults to `300`.
 
-##### `NETWATCH_TIMEOUT`
+##### `NET_WATCH_TIMEOUT`
 
 Determines the timeout, in seconds, to wait for a successful TCP connection establishment, when using the netwatch mechanism. Defaults to `5`.
 
-##### `NETWATCH_INTERVAL`
+##### `NET_WATCH_INTERVAL`
 
 Determines the interval, in seconds, at which the netwatch test will be run. Defaults to `20`.
