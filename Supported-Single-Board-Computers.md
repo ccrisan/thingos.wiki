@@ -1,60 +1,17 @@
 Currently the following single-board computers are supported:
-### Banana PI
-
-* [board home page](http://www.bananapi.org/p/product.html)
-* kernel: 4.4 (vanilla)
-
-### Nano Pi Neo
-
- * [board home page](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO)
- * kernel 4.14 (friendlyarm)
-
-### Nano Pi Neo2
-
- * [board home page](http://wiki.friendlyarm.com/wiki/index.php/NanoPi_NEO2)
- * kernel 4.11 (friendlyarm)
-
-### Orange Pi One
-
- * [board home page](http://www.orangepi.org/orangepione/)
- * kernel 4.14 (megous)
-
-### ~Odroid C1/C1+~
-
-* [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G141578608433)
-* kernel: 3.10 (hardkernel)
-
-### ~Odroid C2~
-
-* [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G145457216438)
-* kernel: 3.16 (hardkernel)
-
-### Odroid XU4/XU4Q/HC1/HC2/MC1
-
-* [board home page](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G143452239825)
-* kernel: 4.9 (hardkernel)
-
-### ~Pine64/Pine64+~
-
-* [board home page](https://www.pine64.org/)
-* kernel: 3.10 (longsleep)
 
 ### Raspberry PI (A, B, A+, B+, Compute Module, Zero and Zero W models)
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.19 (raspbian)
 
 ### Raspberry PI 2
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.19 (raspbian)
 
-### Raspberry PI 3 (A+, B, B+, Compute Module 3)
-
-* [board home page](http://www.raspberrypi.org)
-* kernel: 4.19 (raspbian)
-
-### Raspberry PI 4
+### Raspberry PI 3 (A+, B, B+, Compute Module 3, Zero 2W)
 
 * [board home page](http://www.raspberrypi.org)
-* kernel: 4.19 (raspbian)
+
+### Raspberry PI 4 (B, Compute Module 4)
+
+* [board home page](http://www.raspberrypi.org)
