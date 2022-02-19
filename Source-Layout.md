@@ -22,7 +22,6 @@ In [`board/common`](https://github.com/ccrisan/thingos/blob/master/board/common)
 
  * [`postscript.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/postscript.sh) - gives the final touches to the root filesystem
  * [`cleanups.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/cleanups.sh) - called from `postscript.sh`, removes unnecessary files installed by packages
- * [`mkimage.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/mkimage.sh) - combines the boot and root filesystems into a full OS image
 
 #### `board/common/overlay` Folder
 
@@ -34,7 +33,7 @@ Each supported board has a corresponding subfolder in `board`. In a board-specif
 
  * an `overlay` folder used in a similar way to `board/common/overlay`, but only for the respective board
  * an `overlay-initramfs` folder used to build the initramfs filesystem (see [[Firmware Updates]])
- * `postscript.sh`, `cleanups.sh` and `mkimage.sh` scripts having the same role as the corresponding ones in `board/common`, but applied only for the respective board
+ * `postscript.sh` and `cleanups.sh` scripts having the same role as the corresponding ones in `board/common`, but applied only for the respective board
  * various board-specific files, such as kernel or boot configurations
 
 
