@@ -35,13 +35,13 @@ Then add *thingOS* as a git remote and fetch it:
     git remote add thingos https://github.com/ccrisan/thingos.git
     git fetch thingos
 
-Now create a branch called *thingos* to track the thingOS master branch:
+Now create a branch called *thingos* to track the thingOS main branch:
 
-    git branch --track thingos thingos/master
+    git branch --track thingos thingos/main
 
-Finally, switch to your master branch, which is up to date with thingos/master, for now:
+Finally, switch to your main branch, which is up to date with thingos/main, for now:
 
-    git checkout master
+    git checkout main
 
 
 ## Synchronizing thingOS Changes
@@ -51,15 +51,15 @@ Everytime you want to pull in changes from thingOS, you'll need to update the th
     git checkout thingos
     git pull
     
-Then you need to merge the changes into your master (or whatever branch you use):
+Then you need to merge the changes into your main (or whatever branch you use):
 
-    git checkout master
+    git checkout main
     git merge thingos
 
-Alternatively, you can do a merge directly from the thingos remote (on your `master` branch):
+Alternatively, you can do a merge directly from the thingos remote (on your `main` branch):
 
     git fetch thingos
-    git merge thingos/master
+    git merge thingos/main
 
 
 ## Customization
@@ -80,7 +80,7 @@ In theory you can tweak whatever the too allows you, but it is recommended that 
 
 #### Init Scripts
 
-If you include packages that need to be started at boot, they most likely come with a default init script. However, it may not work with the thingOS setup and you may not be satisfied with the order given to the script. You can get rid of it by adding it to [`cleanups.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/cleanups.sh) and you can design your own, following the guidelines from [[Init Scripts]].
+If you include packages that need to be started at boot, they most likely come with a default init script. However, it may not work with the thingOS setup and you may not be satisfied with the order given to the script. You can get rid of it by adding it to [`cleanups.sh`](https://github.com/ccrisan/thingos/blob/main/board/common/cleanups.sh) and you can design your own, following the guidelines from [[Init Scripts]].
 
 #### Build Wrapper
 
@@ -117,7 +117,7 @@ You only need one of them. Using the .xz variant is generally recommended as it'
 
 ## Installing
 
-Now that you have your `/path/to/mythingos-<board_name>-<version>.img.xz` file, it's time to "burn" it to an SD card. You can do that using whatever means you have (including the good old `dd` command), but the recommended way is to use the [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/master/writeimage.sh) script (replacing `/dev/mmcblk0` with your card reader's device, e.g. /dev/sdc):
+Now that you have your `/path/to/mythingos-<board_name>-<version>.img.xz` file, it's time to "burn" it to an SD card. You can do that using whatever means you have (including the good old `dd` command), but the recommended way is to use the [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/main/writeimage.sh) script (replacing `/dev/mmcblk0` with your card reader's device, e.g. /dev/sdc):
 
     ./writeimage.sh -i /path/to/mythingos-<board_name>-<version>.img.xz -d /dev/mmcblk0
 
