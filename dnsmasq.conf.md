@@ -19,7 +19,3 @@ Following is a simple example of a dnsmasq configuration that will enable the DH
     interface=%i
     dhcp-range=192.168.27.50,192.168.27.150,24h
     dhcp-leasefile=/data/dnsmasq.leases
-
-Add the following line to obtain a captive-portal DNS-level redirect effect:
-
-    address=/#/192.168.27.1
