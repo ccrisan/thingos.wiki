@@ -6,6 +6,8 @@ If the file is present, the [hostapd](https://w1.fi/hostapd/) daemon will be sta
 
 **Note** that `hostapd` package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
+See also [[captive-portal.conf]].
+
 ## File Format
 
 The file format and available options can be seen [here](https://w1.fi/cgit/hostap/plain/hostapd/hostapd.conf).
