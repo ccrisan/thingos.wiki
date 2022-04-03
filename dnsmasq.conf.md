@@ -14,6 +14,6 @@ If the file is present, the [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.h
 
 Following is a simple example of a dnsmasq configuration that will enable the DHCP server on the `wlan0` interface, offering IP addresses in the range of `192.168.27.50` to `192.168.27.150`, valid for 24 hours:
 
-    interface=wlan0
+    interface=ap0  # Use %i for default OS_AP interface
     dhcp-range=192.168.27.50,192.168.27.150,24h
     dhcp-leasefile=/data/dnsmasq.leases
