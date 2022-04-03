@@ -6,6 +6,8 @@ If the file is present, the [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.h
 
 **Note** that `dnsmasq` package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
+See also [[captive-portal.conf]].
+
 ## File Format
 
 [Here](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html#lbAF) are some details on the file format.
@@ -21,5 +23,3 @@ Following is a simple example of a dnsmasq configuration that will enable the DH
 Add the following line to obtain a captive-portal DNS-level redirect effect:
 
     address=/#/192.168.27.1
-
-See also [[captive-portal.conf]].
