@@ -14,11 +14,11 @@ The file format and available options can be seen [here](https://w1.fi/cgit/host
 
 Following is a simple example of a hostapd configuration that will create an access point with network name `myssid`, key `12345678` and WPA2 encryption, on channel 1:
 
-    ssid=myssid
+    ssid=myssid  # Use "%h" for hostname
     wpa_passphrase=12345678
     wpa=2
     wpa_key_mgmt=WPA-PSK
-    interface=wlan0
+    interface=wlan0  # Use %i for default OS_AP interface
     channel=1
     driver=nl80211
     hw_mode=g
