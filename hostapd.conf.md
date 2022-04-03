@@ -18,7 +18,7 @@ Following is a simple example of a hostapd configuration that will create an acc
     wpa_passphrase=12345678
     wpa=2
     wpa_key_mgmt=WPA-PSK
-    interface=wlan0  # Use %i for default OS_AP interface
+    interface=ap0  # Use %i for default OS_AP interface
     channel=1
     driver=nl80211
     hw_mode=g
