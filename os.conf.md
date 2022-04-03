@@ -28,7 +28,11 @@ Determines the name of the ethernet (wired) network interface. Defaults to `eth0
 
 ##### `OS_WLAN`
 
-Determines the name of the WiFi (wireless) network interface. Defaults to `wlan0`.
+Determines the name of the Wi-Fi (station) network interface. Defaults to `wlan0`.
+
+##### `OS_AP`
+
+Determines the name of the Wi-Fi AP network interface. Defaults to `ap0`.
 
 ##### `OS_PPP`
 
