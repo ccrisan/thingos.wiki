@@ -1,0 +1,25 @@
+## File Location And Role
+
+The following paths are searched: `/etc/captive-portal.conf`, `/data/etc/captive-portal.conf` and `/boot/captive-portal.conf`, in this order, and sourced in.
+
+The file contains settings for the captive portal functionality. If `hostapd` and `dnsmasq` are configured on the system, enabling the captive portal will determine them to function together like a captive portal:
+ * they will be started at boot only if the system hasn't been configured yet
+ * they will be automatically stopped after a timeout
+
+## File Format
+
+This is a simple shell script that should contain only `NAME="value"` lines. The file is *sourced* by the `hostapd` and `dnsmasq` init scripts to configure a captive-portal experience.
+
+## Available Variables
+
+##### `CAPTIVE_PORTAL_ENABLED`
+
+Set to `true` to enable the captive portal functionality. Defaults to `false`.
+
+##### `CAPTIVE_PORTAL_TIMEOUT`
+
+Indicates the timeout in seconds to keep the captive portal enabled at boot. Defaults to `0` which keeps the captive portal enabled indefinitely.
+
+##### `CAPTIVE_PORTAL_CONFIGURED_CMD`
+
+Sets a command to be executed to determine whether the unit has already been configured or not. A `0` exit code indicates a configured unit. When a unit has been configured, the captive portal will not be automatically started at boot. By default, this variable is unset and no check is being done.
