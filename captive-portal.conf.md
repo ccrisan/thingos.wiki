@@ -5,6 +5,7 @@ The following paths are searched: `/etc/captive-portal.conf`, `/data/etc/captive
 The file contains settings for the captive portal functionality. If `hostapd` and `dnsmasq` are configured on the system, enabling the captive portal will determine them to function together like a captive portal:
  * they will be started at boot only if the system hasn't been configured yet
  * they will be automatically stopped after a timeout
+ * `dnsmasq` will be configured to redirect all DNS queries to the unit
 
 ## File Format
 
