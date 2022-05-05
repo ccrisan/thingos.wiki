@@ -23,4 +23,12 @@ Indicates the timeout in seconds to keep the captive portal enabled at boot. Def
 
 ##### `CAPTIVE_PORTAL_CONFIGURED_CMD`
 
-Sets a command to be executed to determine whether the unit has already been configured or not. A `0` exit code indicates a configured unit. When a unit has been configured, the captive portal will not be automatically started at boot. By default, this variable is unset and no check is being done.
+Sets a command to be executed to determine whether the unit has already been configured or not. A `0` exit code indicates a configured unit. When a unit has been configured, the captive portal will not be automatically started. By default, this variable is unset and no check is being done.
+
+##### `CAPTIVE_PORTAL_CONFIGURED_INTERVAL`
+
+If this variable is set to a non-zero value, the command specified by `CAPTIVE_PORTAL_CONFIGURED_CMD` will be run periodically at regular intervals indicated by this variable (in seconds). If the unit is found unconfigured, the captive portal will be started automatically.
+
+The default value is `0`, which disables periodic configuration checks (the check will only be done once, at boot).
+
+Set to `true` to enable the captive portal functionality. Defaults to `false`.
