@@ -8,9 +8,9 @@
 
 ## The `passwd` And `shadow` Files
 
-The standard [`passwd`](https://github.com/ccrisan/thingos/blob/master/system/skeleton/etc/passwd) Unix file provides the available user accounts. This file is read-only and therefore no user accounts can be added/removed to/from a running system. You can statically configure available user accounts by editing this file before building your OS.
+The standard [`passwd`](https://github.com/ccrisan/thingos/blob/main/system/skeleton/etc/passwd) Unix file provides the available user accounts. This file is read-only and therefore no user accounts can be added/removed to/from a running system. You can statically configure available user accounts by editing this file before building your OS.
 
-The [`shadow`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/shadow) file however is a symlink to `/data/etc/shadow` and is normally writable on a running system, allowing passwords to be changed.
+The [`shadow`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/shadow) file however is a symlink to `/data/etc/shadow` and is normally writable on a running system, allowing passwords to be changed.
 
 
 ## Administrator Account
@@ -20,14 +20,14 @@ By default, the `admin` username is an alias to `root`. It is this way because p
 
 ## Default Password
 
-Passwords are stored on the data partition. The data partition is created at first boot and an empty root/admin password is automatically set by the [`S00datapart`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S00datapart) init script.
+Passwords are stored on the data partition. The data partition is created at first boot and an empty root/admin password is automatically set by the [`S00datapart`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S00datapart) init script.
 
 
 ## Automatically Update Passwords
 
 While passwords can be changed using the well-known `passwd` command, thingOS is often used to host a service that may have a user-friendly frontend (e.g. an administrative web interface), where people can change their admin passwords.
 
-The service-specific password can be synchronized with the Unix account password, so that all other services running on the machine (such as SSH or an FTP server) will accept the same credentials. This is done by the [`adminpasswd`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/sbin/adminpasswd) helper script.
+The service-specific password can be synchronized with the Unix account password, so that all other services running on the machine (such as SSH or an FTP server) will accept the same credentials. This is done by the [`adminpasswd`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/sbin/adminpasswd) helper script.
 
 Executing `adminpasswd` with the `PASSWORD` environment variable set to the new password will update the Unix root/admin password accordingly.
 

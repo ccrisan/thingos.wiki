@@ -30,7 +30,7 @@ Init scripts work with a command line argument, which represents the internal co
 
 Running an init script without arguments should simply print its usage, along with supported commands.
 
-At startup, [`/etc/init.d/rcS`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/rcS) runs each of these scripts in order, with the `start` command. At shutdown, [`/etc/init.d/rcK`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/rcK) runs each of these scripts in reverse order, with the `stop` command. See [[Boot Process]] for more details.
+At startup, [`/etc/init.d/rcS`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/rcS) runs each of these scripts in order, with the `start` command. At shutdown, [`/etc/init.d/rcK`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/rcK) runs each of these scripts in reverse order, with the `stop` command. See [[Boot Process]] for more details.
 
 
 ## Automatic Functionality Detection
@@ -42,7 +42,7 @@ Init scripts whose functionality is optional will check for a proper configurati
 
 ## Manual Control
 
-Init scripts can be manually run using commands such as `/etc.init.d/<script> restart`. There is however a more convenient way to control them, using the [`service`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/sbin/service) helper command. For example, restarting the WiFi service can be done running:
+Init scripts can be manually run using commands such as `/etc.init.d/<script> restart`. There is however a more convenient way to control them, using the [`service`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/sbin/service) helper command. For example, restarting the WiFi service can be done running:
 
     service wifi restart
 
@@ -58,9 +58,9 @@ Given the purpose of thingOS, users probably shouldn't manually disable scripts 
 
 Being regular shell scripts, one can do anything in an init scripts. Following are a few pointers though on what to do and what not to do.
 
- * The best way to write a new init script is to take an existing one as example. [`S12udev`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S12udev) is a simple init script and may be a good starting point
+ * The best way to write a new init script is to take an existing one as example. [`S12udev`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S12udev) is a simple init script and may be a good starting point
  * Define the configuration file(s) and executable program name(s) at the beginning and use them throughout the script.
- * The following line ensures the inclusion of the [`base`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/base) for init scripts:
+ * The following line ensures the inclusion of the [`base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base) for init scripts:
 
         test -n "${OS_VERSION}" || source /etc/init.d/base
 

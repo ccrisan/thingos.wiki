@@ -18,7 +18,7 @@ As soon as the system has booted, log in (e.g. via [[SSH]]) and identify the blo
 
     fdisk -l | grep "Disk /dev"
 
-Now use the [`toemmc`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/sbin/toemmc) command to copy the OS from your SD card to your eMMC memory:
+Now use the [`toemmc`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/sbin/toemmc) command to copy the OS from your SD card to your eMMC memory:
 
     toemmc /dev/mmcblk1
 

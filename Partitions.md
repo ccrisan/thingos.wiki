@@ -20,7 +20,7 @@ thingOS uses three partitions on the SD card:
 
 ## Partition Sizes
 
-The size of the *boot* and *root* partitions are set in [mkimage.sh](https://github.com/ccrisan/thingos/blob/master/board/common/mkimage.sh). By default they are set to `30MB` and `200MB`, respectively. The offsets at which they live on the card are set in such a way that some spare space remains between them, for future partition enlargements. By default, boot start depends on the board, while root start is set to `100MB`. Data partition will start at `1024MB`, as dictated by [S00datapart](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/init.d/S00datapart) init script.
+The size of the *boot* and *root* partitions are set in [mkimage.sh](https://github.com/ccrisan/thingos/blob/main/board/common/mkimage.sh). By default they are set to `30MB` and `200MB`, respectively. The offsets at which they live on the card are set in such a way that some spare space remains between them, for future partition enlargements. By default, boot start depends on the board, while root start is set to `100MB`. Data partition will start at `1024MB`, as dictated by [S00datapart](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/init.d/S00datapart) init script.
 
 
 ## Read-only Mounts
@@ -44,7 +44,7 @@ The *data* partition contains all the editable configuration files, logs and all
 
 ## Overlay Filesystems
 
-To circumvent the read-only state of *root* and *boot* partitions when user changes really need to me made to these partitions, the power of [OverlayFS](https://www.kernel.org/doc/Documentation/filesystems/overlayfs.txt) is leveraged. [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) will mount all overlay filesystems defined in [`/etc/fstab.overlay`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.overlay), if the running kernel supports OverlayFS.
+To circumvent the read-only state of *root* and *boot* partitions when user changes really need to me made to these partitions, the power of [OverlayFS](https://www.kernel.org/doc/Documentation/filesystems/overlayfs.txt) is leveraged. [`S01mountall`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S01mountall) will mount all overlay filesystems defined in [`/etc/fstab.overlay`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/fstab.overlay), if the running kernel supports OverlayFS.
 
 By default, the following overlay filesystems are mounted:
 
@@ -59,19 +59,19 @@ Just add more entries to `/etc/fstab.overlay` to cover other parts of the *root*
 
 Different *fstab* files are used to mount the various available filesystems, as follows:
 
-* [`/etc/fstab.sys`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.sys) is used by [`mountsys`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/mountsys) to mount the pseudo-filesystems before executing any init script.
+* [`/etc/fstab.sys`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/fstab.sys) is used by [`mountsys`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/mountsys) to mount the pseudo-filesystems before executing any init script.
 
-* [`/etc/fstab.disk`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.disk) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount the filesystems on the SD card.
+* [`/etc/fstab.disk`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/fstab.disk) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S01mountall) to mount the filesystems on the SD card.
 
-* [`/etc/fstab.extra`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.extra) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any additional filesystems required by the OS.
+* [`/etc/fstab.extra`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/fstab.extra) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S01mountall) to mount any additional filesystems required by the OS.
 
-* [`/etc/fstab.overlay`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.overlay) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount overlay filesystems.
+* [`/etc/fstab.overlay`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/fstab.overlay) is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S01mountall) to mount overlay filesystems.
 
-* `/data/etc/fstab.user`, if present, is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S01mountall) to mount any user-configured filesystems.
+* `/data/etc/fstab.user`, if present, is used by [`S01mountall`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S01mountall) to mount any user-configured filesystems.
 
 
 ## External Drives
 
 Common partitions found on any connected drives are automatically mounted at `/data/media`. These partition types include *ext2*, *ext3*, *ext4*, *fat32* and *ntfs*. The mount point is built based on the block device name (e.g. `/data/media/sdb2`).
 
-This job is done by *udev* and its [storage rules file](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/udev/rules.d/61-usb-storage.rules).
+This job is done by *udev* and its [storage rules file](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/udev/rules.d/61-usb-storage.rules).

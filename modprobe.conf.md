@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The following paths are searched: [`/etc/modprobe.d/modprobe.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/modprobe.d/modprobe.conf), `/boot/modprobe.conf` and `/data/etc/modprobe.conf` and used if present. They can be used load some kernel modules with custom parameters or to be blacklisted.
+The following paths are searched: [`/etc/modprobe.d/modprobe.conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/modprobe.d/modprobe.conf), `/boot/modprobe.conf` and `/data/etc/modprobe.conf` and used if present. They can be used load some kernel modules with custom parameters or to be blacklisted.
 
 ## File Format
 

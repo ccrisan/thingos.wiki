@@ -20,11 +20,11 @@ This script is responsible of making the last tweaks and adjustments for the boo
 
 #### The `cleanups.sh` Script
 
-In addition to the common cleanups performed by [`board/common/cleanups.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/cleanups.sh), if a `board/<name>/cleanups.sh` script exists, it will be called to remove unnecessary files/directories that are specific to this board and that end up on the target filesystem. The `$TARGET` variable points to the root of the target filesystem.
+In addition to the common cleanups performed by [`board/common/cleanups.sh`](https://github.com/ccrisan/thingos/blob/main/board/common/cleanups.sh), if a `board/<name>/cleanups.sh` script exists, it will be called to remove unnecessary files/directories that are specific to this board and that end up on the target filesystem. The `$TARGET` variable points to the root of the target filesystem.
 
 #### The `mkimage.sh` Script
 
-This script is responsible of creating the actual OS image for the board. It is usually just a simple wrapper around [`board/common/mkimage.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/mkimage.sh), 
+This script is responsible of creating the actual OS image for the board. It is usually just a simple wrapper around [`board/common/mkimage.sh`](https://github.com/ccrisan/thingos/blob/main/board/common/mkimage.sh), 
 exporting variables `$IMG_DIR` and `$BOARD`.
 
 #### The Initramfs File
@@ -34,7 +34,7 @@ Each board should have a special initramfs file, built separately using `./build
 
 ## The Overlay Files
 
-The contents `board/<name>/overlay` directory will be overlaid on the target root filesystem, just like [`board/common/overlay`](https://github.com/ccrisan/thingos/tree/master/board/common/overlay) is. This `board/<name>/overlay` directory contains board-specific files that will overwrite or augment the common ones.
+The contents `board/<name>/overlay` directory will be overlaid on the target root filesystem, just like [`board/common/overlay`](https://github.com/ccrisan/thingos/tree/main/board/common/overlay) is. This `board/<name>/overlay` directory contains board-specific files that will overwrite or augment the common ones.
 
 The following files should be present for each board.
 
@@ -46,9 +46,9 @@ This file lives in `board/<name>/overlay/etc/board` and should simply contain a 
 
 This script lives in `board/<name>/overlay/etc/init.d/boardsn`. By convention, thingOS unit serial numbers are made of 8 hex digits. In the absence of such a script, thingOS will simply use `00000000`.
 
-If the board has a way to read its CPU serial number, it should use this script to do so (see [`board/raspberrypi/overlay/etc/init.d/boardsn`](https://github.com/ccrisan/thingos/blob/master/board/raspberrypi/overlay/etc/init.d/boardsn) for an example).
+If the board has a way to read its CPU serial number, it should use this script to do so (see [`board/raspberrypi/overlay/etc/init.d/boardsn`](https://github.com/ccrisan/thingos/blob/main/board/raspberrypi/overlay/etc/init.d/boardsn) for an example).
 
-Otherwise, it is a good idea to use the *mac address* of the network adapter to build a unique serial number (see [`board/odroidxu4/overlay/etc/init.d/boardsn`](https://github.com/ccrisan/thingos/blob/master/board/odroidxu4/overlay/etc/init.d/boardsn) for an example).
+Otherwise, it is a good idea to use the *mac address* of the network adapter to build a unique serial number (see [`board/odroidxu4/overlay/etc/init.d/boardsn`](https://github.com/ccrisan/thingos/blob/main/board/odroidxu4/overlay/etc/init.d/boardsn) for an example).
 
 #### The `/usr/libexec/fw-prepare-boot` Script
 
@@ -80,11 +80,11 @@ Use `./build.sh <board> linux-xconfig` to configure your kernel. After tweaking 
 
 #### Custom `fstab.disk`
 
-thingOS uses `/dev/mmcblk0p*` as the "local disk" block device. In case your board uses a different block device, you can change this by providing a custom `board/<board>/overlay/etc/fstab.disk`, starting from the common [`board/common/overlay/etc/fstab.disk`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/fstab.disk).
+thingOS uses `/dev/mmcblk0p*` as the "local disk" block device. In case your board uses a different block device, you can change this by providing a custom `board/<board>/overlay/etc/fstab.disk`, starting from the common [`board/common/overlay/etc/fstab.disk`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/fstab.disk).
 
 #### Custom `os.conf`
 
-If, for some reason, your board requires a slightly different [`os.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/os.conf) than the common one, you can create a file called `board/<board>/os.conf` and add only the lines that differ.
+If, for some reason, your board requires a slightly different [`os.conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/os.conf) than the common one, you can create a file called `board/<board>/os.conf` and add only the lines that differ.
 
 #### Additional Kernel Modules
 

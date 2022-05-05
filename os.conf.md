@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The following paths are searched: [`/etc/os.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/os.conf), `/data/etc/os.conf` and `/boot/os.conf`, in this order, and sourced in for all init scripts, through [`/etc/init.d/os_conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/os_conf).
+The following paths are searched: [`/etc/os.conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/os.conf), `/data/etc/os.conf` and `/boot/os.conf`, in this order, and sourced in for all init scripts, through [`/etc/init.d/os_conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/os_conf).
 
 These files contain settings that affect the functioning of the entire operating system.
 
@@ -17,10 +17,6 @@ If set to `true`, enables verbose logging and various debugging options. Default
 ##### `OS_PRERELEASES`
 
 If set to `true`, the system will consider prereleases/beta versions when checking for updates. Defaults to `false.
-
-##### `OS_TTY_LOGIN`
-
-Determines the tty to be used as a login console (used for debugging purposes). The default value depends on the board, but it usually is either `tty1` or `ttyS0`.
 
 ##### `OS_ETH`
 

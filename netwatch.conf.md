@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The following paths are searched, in this order: [`/etc/netwatch.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/netwatch.conf), `/data/etc/netwatch.conf` and `/boot/netwatch.conf`. Files that are present are used to source in options for configuring how various network-related parts of the system (such as services or network connectivity) are watched over.
+The following paths are searched, in this order: [`/etc/netwatch.conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/netwatch.conf), `/data/etc/netwatch.conf` and `/boot/netwatch.conf`. Files that are present are used to source in options for configuring how various network-related parts of the system (such as services or network connectivity) are watched over.
 
 ## File Format
 

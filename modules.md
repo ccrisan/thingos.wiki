@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The following paths are searched: [`/etc/modules`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/modules), `/boot/modules` and `/data/etc/modules`.
+The following paths are searched: [`/etc/modules`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/modules), `/boot/modules` and `/data/etc/modules`.
 
 They are used to load extra kernel modules.
 

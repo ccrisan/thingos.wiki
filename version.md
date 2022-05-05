@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file can be found at `/data/etc/version`. After a [[firmware update|Firmware Updates]], it is updated from the file [`/etc/version`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/version).
+The file can be found at `/data/etc/version`. After a [[firmware update|Firmware Updates]], it is updated from the file [`/etc/version`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/version).
 
 The file contains information about the current OS name and version.
 

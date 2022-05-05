@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file, if present at `/data/etc/dyndns-update.sh`, is executed at boot by [`S97dyndns`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S97dyndns) and by Cron, every 15 minutes.
+The file, if present at `/data/etc/dyndns-update.sh`, is executed at boot by [`S97dyndns`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S97dyndns) and by Cron, every 15 minutes.
 
 `dyndns-update.sh` is responsible for updating the DNS record of a dynamic DNS service used to access the system. See [[Dynamic DNS]] for more details.
 

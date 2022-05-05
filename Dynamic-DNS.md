@@ -9,7 +9,7 @@
 
 Systems that live behind a network with a dynamic *public* IP address can be accessed via a known domain name managed by a so-called dynamic DNS service.
 
-The init script [`S97dyndns`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S97dyndns) runs at each boot and executes [`dyndns-update`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/sbin/dyndns-update). Cron will also execute `dyndns-update` every 15 minutes.
+The init script [`S97dyndns`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S97dyndns) runs at each boot and executes [`dyndns-update`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/sbin/dyndns-update). Cron will also execute `dyndns-update` every 15 minutes.
 
 `dyndns-update` will do nothing unless the [`/data/etc/dyndns-update.sh`](https://github.com/ccrisan/thingos/wiki/dyndns-update.sh) is present. `/data/etc/dyndns-update.sh` is ultimately responsible of actually updating the DNS record.
 

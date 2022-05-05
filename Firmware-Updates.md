@@ -54,7 +54,7 @@ The system is then rebooted.
 
 The board-specific initramfs image file that is present on the boot partition is now used to assure an in-memory root filesystem so that the actual root partition can be safely overwritten.
     
-The special [`init`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay-initramfs/init) script on the initramfs partition is executed. It starts by mounting the required pseudo-filesystems, the *boot* and the *data* partitions.
+The special [`init`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay-initramfs/init) script on the initramfs partition is executed. It starts by mounting the required pseudo-filesystems, the *boot* and the *data* partitions.
     
 If the optional, board-specific file `/prepare_initramfs` is present on the initramfs image, it is executed to help preparing the board ramfs environment.
     
@@ -67,7 +67,7 @@ The system is then rebooted.
 
 ## The `fwupdate` Command
 
-The firmware update process is controlled via one single shell script called [`fwupdate`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/sbin/fwupdate). It can be invoked separately for each upgrade phase or it can be executed once and be instructed to perform a full "unattended" upgrade. The separate phases way is meant to be used by frontends so that some kind of progress can be displayed. The full upgrade command is usually helpful when upgrading manually, from the command line.
+The firmware update process is controlled via one single shell script called [`fwupdate`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/sbin/fwupdate). It can be invoked separately for each upgrade phase or it can be executed once and be instructed to perform a full "unattended" upgrade. The separate phases way is meant to be used by frontends so that some kind of progress can be displayed. The full upgrade command is usually helpful when upgrading manually, from the command line.
 
 Here's a brief explanation of the `fwupdate` script usage:
 
@@ -101,7 +101,7 @@ The file `/etc/version` contains the version of the currently running firmware. 
 
 ## Version Listing Scripts
 
-The shell script [`list-versions-github`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/list-versions-github), for example, will give details about all available versions for all supported boards. There's a corresponding variant for BitBucket, [`list-versions-bitbucket`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/usr/libexec/list-versions-bitbucket).
+The shell script [`list-versions-github`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/libexec/list-versions-github), for example, will give details about all available versions for all supported boards. There's a corresponding variant for BitBucket, [`list-versions-bitbucket`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/libexec/list-versions-bitbucket).
 
 Other methods of listing firmware versions can be added by writing a corresponding helper script, naming it `list-versions-<method>` and placing it in `/usr/libexec/`. The new `method` should then be configured in `os.conf` in the variable [`OS_FIRMWARE_METHOD`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_method).
 
@@ -141,11 +141,11 @@ If a script returns a non-zero exit code, the upgrade process is aborted.
 
 Using the contents of the files `/etc/version` and `/data/etc/version`, the OS can detect if the firmware has been updated and can execute a series of scripts called *post-upgrade scripts*. Knowing that the data partition is not updated by the firmware update mechanism, these can be used to apply any migrations required for the data partition to properly function with the new version.
 
-Post-upgrade scripts live in `/usr/share/post-upgrade` and must have the name `<version>.sh` (e.g. `3.14.15-beta.2.sh`). The [`S14postupgrade`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S14postupgrade) init script will check if system version higher than the one on the data partition and will run all post-upgrade scripts that correspond to versions higher than the data version, one by one, in order.
+Post-upgrade scripts live in `/usr/share/post-upgrade` and must have the name `<version>.sh` (e.g. `3.14.15-beta.2.sh`). The [`S14postupgrade`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S14postupgrade) init script will check if system version higher than the one on the data partition and will run all post-upgrade scripts that correspond to versions higher than the data version, one by one, in order.
 
 If the file `/usr/share/post-upgrade/post-upgrade.sh` is present and executable, it will be executed after each upgrade.
 
-Normally post-upgrade scripts do not require a network connection and are executed as early as possible. If however some of your post-upgrade scripts require a network connection, just add a `-net` suffix to the filename and the [`S42postupgradenet`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S42postupgradenet) will execute it right after the network connection is established. For example, `3.14.15-beta.2-net.sh` and `post-upgrade-net.sh` will be executed with a network connection.
+Normally post-upgrade scripts do not require a network connection and are executed as early as possible. If however some of your post-upgrade scripts require a network connection, just add a `-net` suffix to the filename and the [`S42postupgradenet`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S42postupgradenet) will execute it right after the network connection is established. For example, `3.14.15-beta.2-net.sh` and `post-upgrade-net.sh` will be executed with a network connection.
 
 All output from upgrade scripts goes to `/var/log/post-upgrade.log`.
 

@@ -16,4 +16,4 @@ The file is used as configuration for the `wpa_supplicant` daemon. Following is 
 
 ## Initial Setup
 
-When using the [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/master/writeimage.sh), one could pass the `-n ssid:psk` option to the script to easily create an initial wireless configuration file on the boot partition.
+When using the [`writeimage.sh`](https://github.com/ccrisan/thingos/blob/main/writeimage.sh), one could pass the `-n ssid:psk` option to the script to easily create an initial wireless configuration file on the boot partition.

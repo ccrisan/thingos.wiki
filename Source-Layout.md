@@ -14,18 +14,18 @@
 
 ## `board` Folder
 
-The [`board`](https://github.com/ccrisan/thingos/blob/master/board) folder contains files required to put together the boot and root filesystems of the OS. It is divided into two parts: a *common* part (living under [`board/common`](https://github.com/ccrisan/thingos/blob/master/board/common)), dealing with things that are common to all boards and a *board-specific* part, dealing with the particularities of each board (living under `board/<board>`.
+The [`board`](https://github.com/ccrisan/thingos/blob/main/board) folder contains files required to put together the boot and root filesystems of the OS. It is divided into two parts: a *common* part (living under [`board/common`](https://github.com/ccrisan/thingos/blob/main/board/common)), dealing with things that are common to all boards and a *board-specific* part, dealing with the particularities of each board (living under `board/<board>`.
 
 #### `board/common` Scripts
 
-In [`board/common`](https://github.com/ccrisan/thingos/blob/master/board/common) you can find the following scripts:
+In [`board/common`](https://github.com/ccrisan/thingos/blob/main/board/common) you can find the following scripts:
 
- * [`postscript.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/postscript.sh) - gives the final touches to the root filesystem
- * [`cleanups.sh`](https://github.com/ccrisan/thingos/blob/master/board/common/cleanups.sh) - called from `postscript.sh`, removes unnecessary files installed by packages
+ * [`postscript.sh`](https://github.com/ccrisan/thingos/blob/main/board/common/postscript.sh) - gives the final touches to the root filesystem
+ * [`cleanups.sh`](https://github.com/ccrisan/thingos/blob/main/board/common/cleanups.sh) - called from `postscript.sh`, removes unnecessary files installed by packages
 
 #### `board/common/overlay` Folder
 
-Contents of [`board/common/overlay`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay) are used to add common files to the root filesystem. New files can be added and existing files (provided by packages) can be overwritten. This is part of the final root filesystem preparation stage, taking place after installing all the packages.
+Contents of [`board/common/overlay`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay) are used to add common files to the root filesystem. New files can be added and existing files (provided by packages) can be overwritten. This is part of the final root filesystem preparation stage, taking place after installing all the packages.
 
 #### Board-specific Files & Folders
 
@@ -39,7 +39,7 @@ Each supported board has a corresponding subfolder in `board`. In a board-specif
 
 ## `configs` Folder
 
-In the [`configs`](https://github.com/ccrisan/thingos/blob/master/configs) folder you'll find two files for each supported board:
+In the [`configs`](https://github.com/ccrisan/thingos/blob/main/configs) folder you'll find two files for each supported board:
 
  * `<board>_defconfig` - the default thingOS configuration corresponding to that board
  * `<board>_initramfs_defconfig` - the default initramfs configuration corresponding to that board
@@ -49,7 +49,7 @@ See [[Board Configurations]] for more details.
 
 ## `package` Folder
 
-The [`package`](https://github.com/ccrisan/thingos/blob/master/package) folder contains all the available packages. See [[Add New Packages]] for understanding how to add your own packages to the source tree.
+The [`package`](https://github.com/ccrisan/thingos/blob/main/package) folder contains all the available packages. See [[Add New Packages]] for understanding how to add your own packages to the source tree.
 
 
 ## `output` Folder
@@ -74,9 +74,9 @@ Everything that needs to be downloaded goes to this `dl` folder.
 
 ## `build.sh` Script
 
-[`build.sh`](https://github.com/ccrisan/thingos/blob/master/build.sh) is the main script that should be used to configure, build and prepare the OS image. See [[Getting Started/Building|Getting-Started#building]] for more details.
+[`build.sh`](https://github.com/ccrisan/thingos/blob/main/build.sh) is the main script that should be used to configure, build and prepare the OS image. See [[Getting Started/Building|Getting-Started#building]] for more details.
 
 
 ## `writeimage.sh` Script
 
-[`writeimage.sh`](https://github.com/ccrisan/thingos/blob/master/writeimage.sh) is a helper script that should be used to transfer an OS image to an SD card. See [[Getting Started/Installing|Getting-Started#installing]] for more details.
+[`writeimage.sh`](https://github.com/ccrisan/thingos/blob/main/writeimage.sh) is a helper script that should be used to transfer an OS image to an SD card. See [[Getting Started/Installing|Getting-Started#installing]] for more details.

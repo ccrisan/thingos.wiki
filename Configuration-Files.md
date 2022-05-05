@@ -28,6 +28,6 @@ Provisioning via the *boot* partition is particularly useful for Windows or Mac 
 
 ## Examples
 
-The [`S35wifi`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/init.d/S35wifi) init script will look for `/boot/wpa_supplicant.conf` and will move it to `/data/etc/wpa_supplicant.conf` if found. In the absence of a `/data/etc/wpa_supplicant.conf` and `/boot/wpa_supplicant.conf`, the `/etc/wpa_supplicant.conf` will be used as a default and copied over to `/data/etc/wpa_supplicant.conf`.
+The [`S35wifi`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S35wifi) init script will look for `/boot/wpa_supplicant.conf` and will move it to `/data/etc/wpa_supplicant.conf` if found. In the absence of a `/data/etc/wpa_supplicant.conf` and `/boot/wpa_supplicant.conf`, the `/etc/wpa_supplicant.conf` will be used as a default and copied over to `/data/etc/wpa_supplicant.conf`.
 
-The `modprobe` command uses the `/etc/modprobe.d` folder to read its configuration. thingOS provides a system [`/etc/modprobe.d/modprobe.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/modprobe.d/modprobe.conf) as well as a symlink to [`/data/etc/modprobe.conf`](https://github.com/ccrisan/thingos/blob/master/board/common/overlay/etc/modprobe.d/user-modprobe.conf) for this purpose.
+The `modprobe` command uses the `/etc/modprobe.d` folder to read its configuration. thingOS provides a system [`/etc/modprobe.d/modprobe.conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/modprobe.d/modprobe.conf) as well as a symlink to [`/data/etc/modprobe.conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/modprobe.d/user-modprobe.conf) for this purpose.
