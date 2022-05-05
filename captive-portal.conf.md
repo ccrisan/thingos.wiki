@@ -30,5 +30,3 @@ Sets a command to be executed to determine whether the unit has already been con
 If this variable is set to a non-zero value, the command specified by `CAPTIVE_PORTAL_CONFIGURED_CMD` will be run periodically at regular intervals indicated by this variable (in seconds). If the unit is found unconfigured, the captive portal will be started automatically.
 
 The default value is `0`, which disables periodic configuration checks (the check will only be done once, at boot).
-
-Set to `true` to enable the captive portal functionality. Defaults to `false`.
