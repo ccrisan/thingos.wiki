@@ -27,13 +27,13 @@ Sets a command to be executed to determine whether the unit has already been con
 
 ##### `CAPTIVE_PORTAL_CONFIGURED_INTERVAL`
 
-If this variable is set to a non-zero value, the command specified by `CAPTIVE_PORTAL_CONFIGURED_CMD` will be run periodically at regular intervals indicated by this variable (in seconds). After running `CAPTIVE_PORTAL_CONFIGURED_CMD`:
+If this variable is set, the command specified by `CAPTIVE_PORTAL_CONFIGURED_CMD` will be run periodically at regular intervals indicated by this variable (in seconds). After running `CAPTIVE_PORTAL_CONFIGURED_CMD`:
 
  * if the unit is found unconfigured, the captive portal will be started automatically, if stopped
  * if the unit is found configured, the captive portal will be stopped automatically, if started
 
-If this variable is set to a non-zero value, `CAPTIVE_PORTAL_TIMEOUT` is ignored and the captive portal will not be stopped after a timeout.
+If this variable is set, `CAPTIVE_PORTAL_TIMEOUT` is ignored and the captive portal will not be stopped after a timeout.
 
 If `CAPTIVE_PORTAL_CONFIGURED_CMD` is unset, this variable is ignored.
 
-The default value is `0`, which disables periodic configuration checks (the check will only be done once, at boot).
+The default value is unset, which disables periodic configuration checks (the check will only be done once, at boot).
