@@ -24,7 +24,7 @@ Another possibly interesting use case is using the [SSH client](#ssh-client) fro
 
 By default, `root` is the only user that is available for login (with its `admin` alias). At boot, its password is empty. You should make the necessary steps to set a root password as soon as you've booted up your system. See [[User Accounts]] for more details.
 
-#### SSH Key
+#### SSH Keys
 
 First, ensure you have your SSH private/public key pair, *on your laptop* (assuming you run Linux), hitting *Enter* whenever asked for something:
 
@@ -36,6 +36,7 @@ Then transfer your public key to the device:
     
 The SSH server uses the authorized keys from `/data/etc/ssh_authorized_keys` file to determine which public keys are authorized to log in to the device. The `ssh-copy-id` command will create it for you. Alternatively, you can just copy the contents of your laptop's `~/.ssh/id_rsa.pub` to the device's `/data/etc/ssh_authorized_keys`.
 
+If you want to customize your OS to include a fixed, specific set of authorized SSH keys, you can simply replace the `board/common/overlay/etc/ssh/authorized_keys` symlink with a regular file containing your keys.
 
 ## Command Line
 
