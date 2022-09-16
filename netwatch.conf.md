@@ -22,7 +22,19 @@ Enables or disables a watch routine that makes sure all configured network inter
 
 ##### `IP_WATCH_TIMEOUT`
 
-Determines the timeout, in seconds, after which a network that has lost its IP address will cause a [[panic reboot|Panic Reboots]]. Defaults to `40`.
+Determines the timeout, in seconds, after which a network interface that has lost its IP address will cause a [[panic reboot|Panic Reboots]]. Defaults to `40`.
+
+##### `GW_WATCH`
+
+Enables or disables a watch routine that makes sure the default gateway is set and is reachable. Defaults to `false`.
+
+##### `GW_WATCH_INTERVAL`
+
+Determines the interval, in seconds, at which the gateway watch test will be run. Defaults to `60`.
+
+##### `GW_WATCH_RETRIES`
+
+Determines the number of retries in case of a gateway test failure, when using the gateway watch mechanism, after which the system will go into [[panic reboot|Panic Reboots]]. Defaults to `3`.
 
 ##### `NET_WATCH_HOST`
 
@@ -46,4 +58,4 @@ Determines the timeout, in seconds, to wait for a successful TCP connection esta
 
 ##### `NET_WATCH_INTERVAL`
 
-Determines the interval, in seconds, at which the netwatch test will be run. Defaults to `20`.
+Determines the interval, in seconds, at which the netwatch test will be run. Defaults to `60`.
