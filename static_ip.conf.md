@@ -12,9 +12,15 @@ This is a simple shell script that should contain only `NAME="value"` lines. The
 
 ##### `STATIC_IP`
 
-If set, will assign the defined static IP to the *first* enabled network adapter, in this order: `wlan0` and `eth0`. If both wireless and ethernet connections are enabled, the ethernet connection will always use DHCP.
+If set, will assign the defined static IP to the *first* enabled network interface. Remaining enabled connections will use DHCP.
 
 The format is the following: `ip/mask` (e.g. `192.168.1.16/24`).
+
+##### `STATIC_IP_<iface>`
+
+If set, will assign the defined static IP to the given network interface. The complete, uppercase network interface name must be used, such as `STATIC_IP_ETH0`.
+
+The format is identical to `STATIC_IP`.
 
 ##### `STATIC_GW`
 
