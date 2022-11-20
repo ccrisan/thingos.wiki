@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The file lives at `/etc/redis.conf`. It can be provisioned using `/boot/redis.conf` and uses `/etc/redis.conf` as a default. The file is not present by default and should be created by the user, if redis is needed.
+The file lives at `/data/etc/redis.conf`. It can be provisioned using `/boot/redis.conf` and uses `/etc/redis.conf` as a default. The file is not present by default and should be created by the user, if redis is needed.
 
 If the file is present, the [redis-server](https://redis.io/) daemon will be started to run the Redisserver on your system.
 
