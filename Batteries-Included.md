@@ -20,6 +20,7 @@ thingOS comes with many useful services:
 * [PostgreSQL](#postgresql)
 * [Dynamic DNS](#dynamic-dns)
 * [HTTPS](#https)
+* [Docker](#docker)
 
 ---
 
@@ -150,3 +151,10 @@ A script can be configured to automatically update a DNS record upon boot and at
 ## HTTPS
 
 The system can be configured to automatically install and update SSL certificates provided by [Let's Encrypt](https://letsencrypt.org/). See [HTTPS](https://github.com/ccrisan/thingos/wiki/https) for more details.
+
+## Docker
+
+The [`S60dockerd`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S60dockerd) init script starts the docker engine daemon.
+The [`S80dockercompose`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S80dockercompose) init script starts a docker-compose project, if the [`docker-compose.yml`](https://github.com/ccrisan/thingos/wiki/docker-compose.yml) configuration file is present.
+
+**Note** that the following packages are not enabled by default in thingOS and must be enabled for docker/docker-compose to work: `docker-cli`, `docker-engine`, `docker-compose` and `fuse-overlayfs`.
