@@ -17,6 +17,7 @@
  * [[cpufreq.conf]]
  * [[date.conf]]
  * [[dnsmasq.conf]]
+ * [[docker-compose.yml]]
  * [[dtoverlays]]
  * [[dyndns-update.sh]]
  * [[environment]]
