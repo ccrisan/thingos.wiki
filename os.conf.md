@@ -16,7 +16,7 @@ If set to `true`, enables verbose logging and various debugging options. Default
 
 ##### `OS_PRERELEASES`
 
-If set to `true`, the system will consider prereleases/beta versions when checking for updates. Defaults to `false.
+If set to `true`, the system will consider prereleases/beta versions when checking for updates. Defaults to `false`.
 
 ##### `OS_ETH`
 
@@ -25,6 +25,10 @@ Determines the name of the ethernet (wired) network interface. Defaults to `eth0
 ##### `OS_WLAN`
 
 Determines the name of the Wi-Fi (station) network interface. Defaults to `wlan0`.
+
+##### `OS_WLAN1`
+
+Determines the name of a secondary Wi-Fi (station) network interface. Defaults to ``.
 
 ##### `OS_AP`
 
@@ -41,6 +45,18 @@ When `true`, the system won't start any services that depend on (require) a netw
 ##### `OS_COUNTRY`
 
 Represents the country and is currently used for selecting the wireless regulatory domain. The value must be given as an ISO3166 alpha2 (two letters) country code. Defaults to `US`.
+
+##### `OS_FACTORY_RESET_GPIO`
+
+Indicates the GPIO number of a reset button. Defaults to ``. See [[Factory Defaults]] for more details.
+
+##### `OS_FACTORY_RESET_GPIO_LEVEL`
+
+Indicates the active logic level of the reset GPIO. Defaults to `1`. See [[Factory Defaults]] for more details.
+
+##### `OS_FACTORY_RESET_HOLD_SECONDS`
+
+Indicates hold time, in seconds, for a reset trigger. Defaults to `10`. See [[Factory Defaults]] for more details.
 
 ##### `OS_FIRMWARE_METHOD`
 
