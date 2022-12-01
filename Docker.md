@@ -23,4 +23,6 @@ Docker Engine will automatically be started by the [`S60dockerd`](https://github
 
 ## Compose
 
-You can provide a [docker-compose.yml] file containing a Compose project and it will be automatically started at boot by the [`S80dockercompose`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S80dockercompose) init script.
+You can provide a [[docker-compose.yml]] file containing a Compose project and it will be automatically started at boot by the [`S80dockercompose`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S80dockercompose) init script.
+
+Keep in mind that the first run may take a lot of time (tens of minutes), depending on the size of Docker images you have in your Compose file.
