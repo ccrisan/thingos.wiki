@@ -12,7 +12,7 @@ thingOS allows the user to restore their device to the "factory" defaults, norma
 
 ## How It Works
 
-If properly configured in [[`os.conf`]], a GPIO is continuously monitored by the [`S39factoryreset`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S39factoryreset) init script. If held for a given amount of time to a given "active" level (i.e. reset button pressed), the script will start the factory reset procedure, consisting of (in this order):
+If properly configured in [[os.conf]], a GPIO is continuously monitored by the [`S39factoryreset`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S39factoryreset) init script. If held for a given amount of time to a given "active" level (i.e. reset button pressed), the script will start the factory reset procedure, consisting of (in this order):
 
  * executing the script `/usr/libexec/before-factory-reset`, if present and executable
  * removing the `data` partition (so it will be created from scratch at next boot
@@ -29,7 +29,7 @@ The file factory defaults file is preserved across firmware updates, meaning tha
 
 ## Configuration
 
-Make sure to set the following variables in [[`os.conf`]]:
+Make sure to set the following variables in [[os.conf]]:
 
  * `OS_FACTORY_RESET_GPIO=<your gpio>`
  * `OS_FACTORY_RESET_GPIO_LEVEL=0|1`
