@@ -131,7 +131,7 @@ The following conditions are met when these scripts are executed:
 
  * the `boot` and `root` partitions are mounted as read-write and still contain the old OS
  * the new `boot` and `root` partitions are mounted at `${TMP_BOOT_DIR}` and `${TMP_ROOT_DIR}`, respectively
- * all environment variables [defined](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/sbin/fwupdate#L34) in `fwupdate` are available
+ * all environment variables [defined](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/sbin/fwupdate#L34) in `fwupdate` are available
  * all environment variables from [[os.conf|os.conf]] and [[version|version]] are available
  
 If a script returns a non-zero exit code, the upgrade process is aborted.

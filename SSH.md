@@ -76,7 +76,7 @@ You may want to run remote commands (or transfer files) from your thingOS device
 
 #### How It Works
 
-At first boot, the [`S60sshd`](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/init.d/S60sshd) init script will create your device's SSH *host* keys and place them in `/data/etc/ssh`.
+At first boot, the [`S60sshd`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S60sshd) init script will create your device's SSH *host* keys and place them in `/data/etc/ssh`.
 
 At each boot, the `S60sshd` init script will create a temporary `sshd_config` made from merging together the system provided `/etc/ssh/sshd_config` and the user-provided `/data/etc/ssh/sshd_config` (see [[ssh/sshd_config]]); directives in the latter take precedence.
 

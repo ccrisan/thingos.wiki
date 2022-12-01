@@ -20,7 +20,7 @@ thingOS uses three partitions on the SD card:
 
 ## Partition Sizes
 
-The size of the *boot* and *root* partitions are set in [mkimage.sh](https://github.com/ccrisan/thingos/blob/main/board/common/mkimage.sh). By default they are set to `30MB` and `200MB`, respectively. The offsets at which they live on the card are set in such a way that some spare space remains between them, for future partition enlargements. By default, boot start depends on the board, while root start is set to `100MB`. Data partition will start at `1024MB`, as dictated by [S00datapart](https://github.com/ccrisan/thingos/blob/dev/board/common/overlay/etc/init.d/S00datapart) init script.
+The size of the *boot* and *root* partitions are set in [mkimage.sh](https://github.com/ccrisan/thingos/blob/main/board/common/mkimage.sh). By default they are set to `30MB` and `200MB`, respectively. The offsets at which they live on the card are set in such a way that some spare space remains between them, for future partition enlargements. By default, boot start depends on the board, while root start is set to `100MB`. Data partition will start at `1024MB`, as dictated by [S00datapart](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S00datapart) init script.
 
 
 ## Read-only Mounts
