@@ -48,6 +48,7 @@
 #### Core Features
  * [[Reliability]]
  * [[Firmware Updates]]
+ * [[Factory Defaults]]
  * [[Backup/Restore]]
  * [[Other Goodies]]
 
