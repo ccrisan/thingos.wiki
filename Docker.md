@@ -19,8 +19,8 @@ To have Docker built on your OS, simply enable the following packages:
  * `docker-compose` (optional)
  * `fuse-overlayfs`
 
-Docker Engine will automatically be started by the [S60dockerd](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S60dockerd) init script.
+Docker Engine will automatically be started by the [`S60dockerd`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S60dockerd) init script.
 
 ## Compose
 
-You can provide a [docker-compose.yml] file containing a Compose project and it will be automatically started at boot by the [S80dockercompose](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S80dockercompose) init script.
+You can provide a [docker-compose.yml] file containing a Compose project and it will be automatically started at boot by the [`S80dockercompose`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S80dockercompose) init script.
