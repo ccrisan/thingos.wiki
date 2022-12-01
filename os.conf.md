@@ -28,7 +28,7 @@ Determines the name of the Wi-Fi (station) network interface. Defaults to `wlan0
 
 ##### `OS_WLAN1`
 
-Determines the name of a secondary Wi-Fi (station) network interface. Defaults to ``.
+Determines the name of a secondary Wi-Fi (station) network interface. Defaults to `wlan1`.
 
 ##### `OS_AP`
 
