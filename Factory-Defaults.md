@@ -31,8 +31,8 @@ The file factory defaults file is preserved across firmware updates, meaning tha
 
 Make sure to set the following variables in [[os.conf]]:
 
- * `OS_FACTORY_RESET_GPIO=<your gpio>`  # e.g. `23`
- * `OS_FACTORY_RESET_INPUT=<your input>`  # e.g. `event0`
+ * `OS_FACTORY_RESET_GPIO=<your gpio>`  (e.g. `23`)
+ * `OS_FACTORY_RESET_INPUT=<your input>`  (e.g. `event0`)
  * `OS_FACTORY_RESET_LEVEL=0|1`
  * `OS_FACTORY_RESET_HOLD_SECONDS=10`
 
