@@ -50,9 +50,13 @@ Represents the country and is currently used for selecting the wireless regulato
 
 Indicates the GPIO number of a reset button. Defaults to ``. See [[Factory Defaults]] for more details.
 
-##### `OS_FACTORY_RESET_GPIO_LEVEL`
+##### `OS_FACTORY_RESET_INPUT`
 
-Indicates the active logic level of the reset GPIO. Defaults to `1`. See [[Factory Defaults]] for more details.
+Indicates the input device of a reset button (e.g. `event0` for `/dev/input/event0`). Defaults to ``. See [[Factory Defaults]] for more details.
+
+##### `OS_FACTORY_RESET_LEVEL`
+
+Indicates the active logic level of the reset button. Defaults to `1`. See [[Factory Defaults]] for more details.
 
 ##### `OS_FACTORY_RESET_HOLD_SECONDS`
 
