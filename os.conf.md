@@ -48,11 +48,11 @@ Represents the country and is currently used for selecting the wireless regulato
 
 ##### `OS_FACTORY_RESET_GPIO`
 
-Indicates the GPIO number of a reset button. Defaults to ``. See [[Factory Defaults]] for more details.
+Indicates the GPIO number of a reset button. Unset by default. See [[Factory Defaults]] for more details.
 
 ##### `OS_FACTORY_RESET_INPUT`
 
-Indicates the input device of a reset button (e.g. `event0` for `/dev/input/event0`). Defaults to ``. See [[Factory Defaults]] for more details.
+Indicates the input device of a reset button (e.g. `event0` for `/dev/input/event0`). Unset by default. See [[Factory Defaults]] for more details.
 
 ##### `OS_FACTORY_RESET_LEVEL`
 
