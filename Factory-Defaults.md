@@ -31,8 +31,11 @@ The file factory defaults file is preserved across firmware updates, meaning tha
 
 Make sure to set the following variables in [[os.conf]]:
 
- * `OS_FACTORY_RESET_GPIO=<your gpio>`
- * `OS_FACTORY_RESET_GPIO_LEVEL=0|1`
+ * `OS_FACTORY_RESET_GPIO=<your gpio>`  # e.g. `23`
+ * `OS_FACTORY_RESET_INPUT=<your input>`  # e.g. `event0`
+ * `OS_FACTORY_RESET_LEVEL=0|1`
  * `OS_FACTORY_RESET_HOLD_SECONDS=10`
 
-Additionaly, if you want to signal a successful reset to the user, you could, for example, flash or turn off a LED in `/usr/libexec/after-factory-reset`.
+Either set `OS_FACTORY_RESET_GPIO` or `OS_FACTORY_RESET_INPUT`, not both, depending on whether your reset button is attached to a GPIO or an input (e.g. `/dev/input/event0`)
+
+Additionally, if you want to signal a successful reset to the user, you could, for example, flash or turn off a LED in `/usr/libexec/after-factory-reset`.
