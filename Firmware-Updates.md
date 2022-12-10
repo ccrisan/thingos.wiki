@@ -18,7 +18,13 @@ The firmware update process is divided into five successive steps:
 
 The very first thing the update process does is to make sure there's enough space on the SD card. The process will stop immediately unless there are at least 500MB available on the data partition
     
-The `OS_FIRMWARE_*` settings from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf) are used to determine the URL where the OS images live and what the latest available version is. See [Latest Version](#latest-version) below for more details.
+The `OS_FIRMWARE_*` settings from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf) are used to determine the URL where the OS images live and what the latest available version is. See [Latest Version](#latest-version) below for more details on how the latest version is determined.
+
+The `OS_FIRMWARE_URL` variable defines a parametrized URL where the firmware OS images can be downloaded for. If the variable is defined, an arbitrary version can be downloaded and installed onto the system. The following placeholders are defined for the content of this variable:
+ * `${version}` - the version name
+ * `${platform}` - the name of the platform (board), e.g. `raspberrypi64`
+ * `${os_prefix}` - the OS prefix, defined by the `OS_PREFIX` OS variable
+ * `${os_short_name}` - the OS short name, defined by the `OS_SHORT_NAME` OS variable
 
 The archive file is downloaded in the `/data/.fwupdate` folder, using `curl`.
 
