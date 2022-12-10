@@ -75,3 +75,7 @@ Represents the full URL to a JSON file containing details about the latest stabl
 ##### `OS_FIRMWARE_LATEST_BETA`
 
 Represents the full URL to a JSON file containing details about the latest beta version. See [[Firmware-Updates#latest-version]] for details.
+
+##### `OS_FIRMWARE_URL`
+
+Represents a parametrized full URL where OS images can be downloaded from. See [[Firmware-Updates]] for details.
