@@ -68,18 +68,10 @@ Indicates the active logic level of the reset button. Defaults to `1`. See [[Fac
 
 Indicates hold time, in seconds, for a reset trigger. Defaults to `10`. See [[Factory Defaults]] for more details.
 
-##### `OS_FIRMWARE_METHOD`
+##### `OS_FIRMWARE_LATEST_STABLE`
 
-Indicates the firmware updating method. Currently supported methods are `github` and `bitbucket`. Defaults to `github`. See [[Firmware Updates]] for more details.
+Represents the full URL to a JSON file containing details about the latest stable version. See [[Firmware-Updates#latest-version]] for details.
 
-##### `OS_FIRMWARE_REPO`
+##### `OS_FIRMWARE_LATEST_BETA`
 
-Points to the firmware repository. This should normally have the form *username/repo*. Defaults to `ccrisan/thingos`. See [[Firmware Updates]] for more details.
-
-##### `OS_FIRMWARE_USERNAME`
-
-Indicates a username to be used to authenticate with the firmware repository. Defaults to empty string (i.e. no username). See [[Firmware Updates]] for more details.
-
-##### `OS_FIRMWARE_PASSWORD`
-
-Indicates a password to be used to authenticate with the firmware repository. Defaults to empty string (i.e. no password). See [[Firmware Updates]] for more details.
+Represents the full URL to a JSON file containing details about the latest beta version. See [[Firmware-Updates#latest-version]] for details.
