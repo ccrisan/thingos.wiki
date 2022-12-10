@@ -1,8 +1,14 @@
 ## File Location And Role
 
-The following paths are searched: [`/etc/os.conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/os.conf), `/data/etc/os.conf` and `/boot/os.conf`, in this order, and sourced in for all init scripts, through [`/etc/init.d/os_conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/os_conf).
+The following paths are searched:
+ * [`/etc/os.conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/os.conf)
+ * `/etc/os-platform.conf`
+ * `/data/etc/os.conf`
+ * `/boot/os.conf`
 
-These files contain settings that affect the functioning of the entire operating system.
+Files that are found are then sourced, in this order, for all init scripts, through [`/etc/init.d/os_conf`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/os_conf).
+
+These files contain settings that affect the functioning of the entire operating system. `os-platform.conf`, if present, should contain platform-specific OS settings (as opposed to common OS settings).
 
 ## File Format
 
