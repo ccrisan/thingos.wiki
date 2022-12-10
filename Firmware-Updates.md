@@ -103,7 +103,7 @@ If the `OS_FIRMWARE_LATEST_STABLE`/`OS_FIRMWARE_LATEST_BETA` OS variables are se
 
 The contents of the latest version info file is an object with the following fields:
  * `url`: a full URL to the OS image
- * `path`: a path (relative to the HTTP root of the domain indicated by `OS_FIRMWARE_LATEST`) to the OS image
+ * `path`: a path (relative to the HTTP root of the domain indicated by `OS_FIRMWARE_LATEST_*`) to the OS image
  * `version`: the version name
  * `date`: the release date in the following format: `YYYY-MM-DD`
 
