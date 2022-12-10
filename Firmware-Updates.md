@@ -1,7 +1,7 @@
 * [How It Works](#how-it-works)
 * [The `fwupdate` Command](#the-fwupdate-command)
 * [Versions](#versions)
-* [Version Listing Scripts](#version-listing-scripts)
+* [Latest Version](#latest-version)
 * [Pre-upgrade Scripts](#pre-upgrade-scripts)
 * [Post-upgrade Scripts](#post-upgrade-scripts)
 * [Partition Sizes](#partition-sizes)
@@ -18,10 +18,8 @@ The firmware update process is divided into five successive steps:
 
 The very first thing the update process does is to make sure there's enough space on the SD card. The process will stop immediately unless there are at least 500MB available on the data partition
     
-The `OS_FIRMWARE_*` settings from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_method) are used to determine the version listing script that tells us where the OS images live (see [Version Listing Scripts](#version-listing-scripts below)). 
+The `OS_FIRMWARE_*` settings from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf) are used to determine the URL where the OS images live and what the latest available version is. See [Latest Version](#latest-version) below for more details.
 
-The board type from `/etc/board` and the given version string are used to determine which of the available listed versions will be used and from which URL the archive will be downloaded.
-    
 The archive file is downloaded in the `/data/.fwupdate` folder, using `curl`.
 
 #### Extracting The OS Image Archive
@@ -71,9 +69,9 @@ The firmware update process is controlled via one single shell script called [`f
 
 Here's a brief explanation of the `fwupdate` script usage:
 
- * `fwupdate versions [-j]` will simply list all available versions that match the currently running system; if `-j` is supplied, output is formatted as JSON and will contain all available details
  * `fwupdate current` will display the current version
- * `fwupdate download <version|url|file>` will download the OS image with the given version, from the given URL or local file
+ * `fwupdate latest` will display the latest available firmware version
+ * `fwupdate download <version|latest|url|file>` will download the OS image with the given version, from the given URL or local file
  * `fwupdate extract` will extract the previously downloaded OS image
  * `fwupdate flashboot` will flash the boot partition using the previously extracted OS image
  * `fwupdate flashreboot` will switch the boot configuration to flashing mode and will reboot
@@ -87,7 +85,7 @@ Here's a brief explanation of the `fwupdate` script usage:
      * `boot flashed [version]`
      * `rebooting [version]`
      * `error: message`
- * `fwupdate upgrade <version|url|file>` will perform a full upgrade to the given version, URL or local file
+ * `fwupdate install <version|latest|url|file>` will perform a full install of the given version, URL or local file
 
 If the phase order is not respected (e.g. `extract` is called before `download`), the `fwupdate` script will complain about missing required files. Calling the script for the same phase twice will simply repeat the phase (e.g. redownload the OS image).
 
@@ -99,28 +97,29 @@ The version text should respect the [semver](https://semver.org/) specifications
 The file `/etc/version` contains the version of the currently running firmware. The file is also copied to `/data/etc/version` so that the OS can detect version mismatches between the system (root partition) and the data partition.
 
 
-## Version Listing Scripts
+## Latest Version
 
-The shell script [`list-versions-github`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/libexec/list-versions-github), for example, will give details about all available versions for all supported boards. There's a corresponding variant for BitBucket, [`list-versions-bitbucket`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/libexec/list-versions-bitbucket).
+If the `OS_FIRMWARE_LATEST_STABLE`/`OS_FIRMWARE_LATEST_BETA` OS variables are set, their conteint will be used to download a JSON file with the latest version info. Depending on the `OS_PRERELEASES` value, the _stable_ or the _beta_ variant will be used.
 
-Other methods of listing firmware versions can be added by writing a corresponding helper script, naming it `list-versions-<method>` and placing it in `/usr/libexec/`. The new `method` should then be configured in `os.conf` in the variable [`OS_FIRMWARE_METHOD`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_method).
+The contents of the latest version info file is an object with the following fields:
+ * `url`: a full URL to the OS image
+ * `path`: a path (relative to the HTTP root of the domain indicated by `OS_FIRMWARE_LATEST`) to the OS image
+ * `version`: the version name
+ * `date`: the release date in the following format: `YYYY-MM-DD`
 
-The script will be called with the value from [`OS_FIRMWARE_REPO`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_repo) as argument. It is then expected to write each known version at the standard output, line by line, in the following format:
+Either `url` or `path` must be specified, but not both. They can contain the following placeholders:
+ * `${platform}` - the name of the platform (board), e.g. `raspberrypi64`
+ * `${os_prefix}` - the OS prefix, defined by the `OS_PREFIX` OS variable
+ * `${os_short_name}` - the OS short name, defined by the `OS_SHORT_NAME` OS variable
 
-    <version>|<prerelease>|<board>|<url>|<date>|<published>
+In the absence of the `OS_FIRMWARE_LATEST_*` OS variables, the script `/usr/libexec/os-latest-version` is executed and is expected to return two lines:
+ * the first line is the latest _stable_ version
+ * the second line is the latest _beta_ version
 
-The returned fields have the following meaning:
-
- * `version` is the version string of the OS image (e.g. `3.14.15-beta.2`)
- * `prerelease` is either `true` or `false`, helping the system distinguish between *stable* releases and *prereleases*
- * `board` is the name of the board, helping the system select OS images that match the current board, based on `/etc/board`
- * `url` is the actual URL where the OS image archive can be downloaded from
- * `date` is the release date in the format `YYYY-MM-DD`
- * `published` is either `true` or `false`, indicating whether the version has been published or is just available if explicitly requested
-    
-The helper script will be invoket with two special environment variables that contain the credentials set in [`OS_FIRMWARE_USERNAME`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_username) and [`OS_FIRMWARE_PASSWORD`](https://github.com/ccrisan/thingos/wiki/os.conf#os_firmware_password). The corresponding environment variables are `FW_USERNAME` and `FW_PASSWORD`. The same credentials will be used by the `curl` command to download the OS image from the given URL.
-
-Prerelease versions will only be considered if [`OS_PRERELEASES`](https://github.com/ccrisan/thingos/wiki/os.conf#os_prereleases) is set to `true`.
+Each version line is a space-separated line with the following fields:
+ * the version name
+ * the full URL to the OS image
+ * the release date in the following format: `YYYY-MM-DD`
 
 
 ## Pre-upgrade Scripts
