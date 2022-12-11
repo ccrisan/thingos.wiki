@@ -40,11 +40,11 @@ The default value is unset, which disables periodic configuration checks (the ch
 
 ##### `CAPTIVE_PORTAL_START_GPIO`
 
-Indicates the GPIO number of a button to be pushed (and held) to start the captive portal. Unset by default.
+Indicates the GPIO number of a button to be pushed (and held) to start/stop the captive portal. Unset by default.
 
 ##### `CAPTIVE_PORTAL_START_INPUT`
 
-Indicates the input device of a button to be pushed (and held) to start the captive portal (e.g. `event0` for `/dev/input/event0`). Unset by default.
+Indicates the input device of a button to be pushed (and held) to start/stop the captive portal (e.g. `event0` for `/dev/input/event0`). Unset by default.
 
 ##### `CAPTIVE_PORTAL_START_LEVEL`
 
@@ -52,4 +52,4 @@ Indicates the active logic level of the captive portal start button. Defaults to
 
 ##### `CAPTIVE_PORTAL_START_HOLD_SECONDS`
 
-Indicates the time (in seconds) for the button to be held pressed in order for the captive portal to be started. Defaults to `5`.
+Indicates the time (in seconds) for the button to be held pressed in order for the captive portal to be started/stopped. Defaults to `5`.
