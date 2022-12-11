@@ -115,7 +115,9 @@ The contents of the latest version info file is an object with the following fie
  * `version`: the version name
  * `date`: the release date in the following format: `YYYY-MM-DD`
 
-Either `url` or `path` must be specified, but not both. They can contain the following placeholders:
+Either `url` or `path` must be specified, but not both.
+
+The value of `OS_FIRMWARE_LATEST_*` variables, as well as the content of the `url` and `path` fields` may can contain the following placeholders:
  * `\${platform}` - the name of the platform (board), e.g. `raspberrypi64`
  * `\${os_prefix}` - the OS prefix, defined by the `OS_PREFIX` OS variable
  * `\${os_short_name}` - the OS short name, defined by the `OS_SHORT_NAME` OS variable
