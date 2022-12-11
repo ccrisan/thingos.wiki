@@ -37,3 +37,19 @@ If this variable is set, `CAPTIVE_PORTAL_TIMEOUT` is ignored and the captive por
 If `CAPTIVE_PORTAL_CONFIGURED_CMD` is unset, this variable is ignored.
 
 The default value is unset, which disables periodic configuration checks (the check will only be done once, at boot).
+
+##### `CAPTIVE_PORTAL_START_GPIO`
+
+Indicates the GPIO number of a button to be pushed (and held) to start the captive portal. Unset by default.
+
+##### `CAPTIVE_PORTAL_START_INPUT`
+
+Indicates the input device of a button to be pushed (and held) to start the captive portal (e.g. `event0` for `/dev/input/event0`). Unset by default.
+
+##### `CAPTIVE_PORTAL_START_LEVEL`
+
+Indicates the active logic level of the captive portal start button. Defaults to `1`.
+
+##### `CAPTIVE_PORTAL_START_HOLD_SECONDS`
+
+Indicates the time (in seconds) for the button to be held pressed in order for the captive portal to be started. Defaults to `5`.
