@@ -1,8 +1,13 @@
 ## File Location And Role
 
-The file lives at `/data/etc/hostapd.conf`. It can be provisioned using `/boot/hostapd.conf` and uses `/etc/hostapd.conf` as a default. The file is not present by default and should be created by the user, if hostapd is needed.
+The following files are tested in this order and the first one that is found will be used to configure the `hostapd` daemon:
+ * `/data/etc/hostapd.conf`
+ * `/boot/hostapd.conf`
+ * `/etc/hostapd.conf`
 
-If the file is present, the [hostapd](https://w1.fi/hostapd/) daemon will be started to enable the *WiFi access point* on your system.
+The file is not present by default and should be created by the user, if `hostapd` is needed.
+
+If the file is present, the [hostapd](https://w1.fi/hostapd/) daemon will be started to enable the *Wi-Fi access point* on your system.
 
 **Note** that `hostapd` package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
@@ -12,7 +17,7 @@ See also [[captive-portal.conf]].
 
 The file format and available options can be seen [here](https://w1.fi/cgit/hostap/plain/hostapd/hostapd.conf).
 
-The file is first preprocessed and any environment variables of the form `$var` or `${var}` are replaced. You can use any variables exported by [`/etc/init.d/base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base), which include all [[os.conf]] variables and others such as `BOARD_SN` and `BOARD_NAME`.
+The file is first preprocessed and any environment variables of the form `$var` or `${var}` are replaced. You can use any variables exported by [`/etc/init.d/base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base), which include all [[os.conf]] variables and others such as `HOSTNAME`, `BOARD_SN` and `BOARD_NAME`.
 
 ## Example
 
