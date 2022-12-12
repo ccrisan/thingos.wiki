@@ -18,7 +18,7 @@ The file is first preprocessed and any environment variables of the form `$var` 
 
 Following is a simple example of a hostapd configuration that will create an access point with network name `myssid`, key `12345678` and WPA2 encryption, on channel 1:
 
-    ssid={OS_PREFIX}-${BOARD_SN}
+    ssid=${OS_PREFIX}-${BOARD_SN}
     wpa_passphrase=12345678
     wpa=2
     wpa_key_mgmt=WPA-PSK
