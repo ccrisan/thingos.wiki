@@ -12,10 +12,12 @@ See also [[captive-portal.conf]].
 
 [Here](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html#lbAF) are some details on the file format.
 
+The file is first preprocessed and any environment variables of the form `$var` or `${var}` are replaced. You can use any variables exported by [`/etc/init.d/base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base), which include all [[os.conf]] variables and others such as `BOARD_SN` and `BOARD_NAME`.
+
 ## Example
 
 Following is a simple example of a dnsmasq configuration that will enable the DHCP server on the `wlan0` interface, offering IP addresses in the range of `192.168.27.50` to `192.168.27.150`, valid for 24 hours:
 
-    interface=%i
+    interface=${OS_AP}
     dhcp-range=192.168.27.50,192.168.27.150,24h
     dhcp-leasefile=/data/dnsmasq.leases
