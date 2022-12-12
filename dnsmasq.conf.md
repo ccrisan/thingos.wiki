@@ -25,4 +25,4 @@ Following is a simple example of a dnsmasq configuration that will enable the DH
 
     interface=${OS_AP}
     dhcp-range=192.168.27.50,192.168.27.150,24h
-    dhcp-leasefile=/data/dnsmasq.leases
+    dhcp-leasefile=/var/lib/dnsmasq.leases
