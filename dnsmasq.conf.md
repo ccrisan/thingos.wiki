@@ -1,6 +1,11 @@
 ## File Location And Role
 
-The file lives at `/data/etc/dnsmasq.conf`. It can be provisioned using `/boot/dnsmasq.conf` and uses `/etc/dnsmasq.conf` as a default. The file is not present by default and should be created by the user, if dnsmasq is needed.
+The following files are tested in this order and the first one that is found will be used to configure the `dnsmasq` daemon:
+ * `/data/etc/dnsmasq.conf`
+ * `/boot/dnsmasq.conf`
+ * `/etc/dnsmasq.conf`
+
+The file is not present by default and should be created by the user, if `dnsmasq` is needed.
 
 If the file is present, the [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.html) daemon will be started to make your system act as a *DHCP server* (and other possible dnsmasq functionalities).
 
@@ -12,7 +17,7 @@ See also [[captive-portal.conf]].
 
 [Here](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html#lbAF) are some details on the file format.
 
-The file is first preprocessed and any environment variables of the form `$var` or `${var}` are replaced. You can use any variables exported by [`/etc/init.d/base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base), which include all [[os.conf]] variables and others such as `BOARD_SN` and `BOARD_NAME`.
+The file is first preprocessed and any environment variables of the form `$var` or `${var}` are replaced. You can use any variables exported by [`/etc/init.d/base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base), which include all [[os.conf]] variables and others such as `HOSTNAME, `BOARD_SN` and `BOARD_NAME`.
 
 ## Example
 
