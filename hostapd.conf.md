@@ -12,15 +12,17 @@ See also [[captive-portal.conf]].
 
 The file format and available options can be seen [here](https://w1.fi/cgit/hostap/plain/hostapd/hostapd.conf).
 
+The file is first preprocessed and any environment variables of the form `$var` or `${var}` are replaced. You can use any variables exported by [`/etc/init.d/base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base), which include all [[os.conf]] variables and others such as `BOARD_SN` and `BOARD_NAME`.
+
 ## Example
 
 Following is a simple example of a hostapd configuration that will create an access point with network name `myssid`, key `12345678` and WPA2 encryption, on channel 1:
 
-    ssid=myssid  # Use "%h" for hostname
+    ssid={OS_PREFIX}-${BOARD_SN}
     wpa_passphrase=12345678
     wpa=2
     wpa_key_mgmt=WPA-PSK
-    interface=ap0  # Use "%i" for default OS_AP interface
+    interface=${OS_AP}
     channel=1
     driver=nl80211
     hw_mode=g
