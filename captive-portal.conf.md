@@ -23,7 +23,7 @@ Indicates the timeout in seconds to keep the captive portal enabled at boot. Def
 
 ##### `CAPTIVE_PORTAL_CONFIGURED_CMD`
 
-Sets a command to be executed to determine whether the unit has already been configured or not. A `0` exit code indicates a configured unit. When a unit has been configured, the captive portal will not be automatically started. By default, this variable is unset and no check is being done.
+Sets a command to be executed to determine whether the unit has already been configured or not. A `0` exit code indicates a configured unit. When a unit has been configured, the captive portal will not be automatically started. By default, this variable is set to `true`, indicating that the network is always being considered configured.
 
 ##### `CAPTIVE_PORTAL_CONFIGURED_INTERVAL`
 
