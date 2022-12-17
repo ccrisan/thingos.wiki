@@ -38,6 +38,10 @@ If `CAPTIVE_PORTAL_CONFIGURED_CMD` is unset, this variable is ignored.
 
 The default value is unset, which disables periodic configuration checks (the check will only be done once, at boot).
 
+##### `CAPTIVE_PORTAL_START_NET_FAIL`
+
+If set to `true`, the captive portal will automatically start if a network connection cannot be established at boot. Defaults to `false`.
+
 ##### `CAPTIVE_PORTAL_START_GPIO`
 
 Indicates the GPIO number of a button to be pushed (and held) to start/stop the captive portal. Unset by default.
