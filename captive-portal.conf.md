@@ -27,10 +27,6 @@ Sets a command to be executed to determine whether the unit has already been con
 
 This variable is commonly set to `ip route | grep -q default` to trigger the captive portal when there's no default route (basically when there's no network connection).
 
-##### `CAPTIVE_PORTAL_START_NET_FAIL`
-
-If set to `true`, the captive portal will automatically start if a network connection cannot be established at boot. Defaults to `false`.
-
 ##### `CAPTIVE_PORTAL_START_GPIO`
 
 Indicates the GPIO number of a button to be pushed (and held) to start/stop the captive portal. Unset by default.
