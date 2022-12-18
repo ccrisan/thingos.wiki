@@ -19,7 +19,11 @@ Set to `true` to enable the captive portal functionality. Defaults to `false`.
 
 ##### `CAPTIVE_PORTAL_TIMEOUT`
 
-Indicates the timeout in seconds to keep the captive portal enabled at boot. Defaults to `0` which keeps the captive portal enabled indefinitely.
+Indicates the timeout in seconds to wait for a client to connect to the captive portal, before stopping the captive portal. Defaults to `0` which keeps the captive portal enabled indefinitely.
+
+##### `CAPTIVE_PORTAL_TIMEOUT_REBOOT`
+
+If set to `true`, will reboot the system on captive portal timeout, instead of stopping the captive portal. Defaults to `false`.
 
 ##### `CAPTIVE_PORTAL_CONFIGURED_CMD`
 
