@@ -23,7 +23,7 @@ Indicates the timeout in seconds to keep the captive portal enabled at boot. Def
 
 ##### `CAPTIVE_PORTAL_CONFIGURED_CMD`
 
-Sets a command to be executed to determine whether the unit has already been configured or not. A `0` exit code indicates a configured unit. When a unit has been configured, the captive portal will not be automatically started. By default, this variable is set to `true`, indicating that the network is always being considered configured.
+Sets a command to be executed to determine whether the unit has already been configured or not. A `0` exit code indicates a configured unit. When a unit has been configured, the captive portal will not be automatically started. By default, this variable is unset, which will skip the initial configuration test and leave the captive portal stopped.
 
 This variable is commonly set to `ip route | grep -q default` to trigger the captive portal when there's no default route (basically when there's no network connection).
 
