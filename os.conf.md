@@ -79,3 +79,7 @@ Represents the full URL to a JSON file containing details about the latest beta 
 ##### `OS_FIRMWARE_URL`
 
 Represents a parametrized full URL where OS images can be downloaded from. See [[Firmware-Updates]] for details.
+
+##### `OS_FIRMWARE_AUTO_UPDATE`
+
+If set to `true`, the system will automatically check for firmware updates. Defaults to `false`.
