@@ -24,7 +24,7 @@ In addition to the common cleanups performed by [`board/common/cleanups.sh`](htt
 
 #### The `mkimage.sh` Script
 
-This script is responsible of creating the actual OS image for the board. It is usually just a simple wrapper around [`board/common/mkimage.sh`](https://github.com/ccrisan/thingos/blob/main/board/common/mkimage.sh), 
+This script is responsible of creating the actual OS image for the board. It is usually just a simple wrapper around [`support/scripts/mkimage.sh`](https://github.com/ccrisan/thingos/blob/main/support/scripts/mkimage.sh), 
 exporting variables `$IMG_DIR` and `$BOARD`.
 
 #### The Initramfs File
