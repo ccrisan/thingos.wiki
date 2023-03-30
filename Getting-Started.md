@@ -103,16 +103,13 @@ To build the OS image for your board, run:
 
 Go and fix yourself a coffee, because this is going to take a while (1-2 hours, depending on your machine).
 
-If your build succeeded, after tons of mesmerizing text, you should see a line saying `build successful`. It's now time to build the final OS image (compressed .xz and .gz variants with the entire SD card image):
+If your build succeeded, after tons of mesmerizing text, you should see a line saying `build successful`. It's now time to build the final OS image (compressed as .xz):
 
     ./build.sh <board_name> mkrelease
 
 If the image has been put together successfully, you'll get the following lines:
 
     your xz image is ready at /path/to/mythingos-<board_name>-<version>.img.xz
-    your gz image is ready at /path/to/mythingos-<board_name>-<version>.img.gz
-
-You only need one of them. Using the .xz variant is generally recommended as it's smaller than the .gz one.
 
 
 ## Installing
