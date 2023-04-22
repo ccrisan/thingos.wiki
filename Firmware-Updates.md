@@ -104,10 +104,22 @@ The version text should respect the [semver](https://semver.org/) specifications
 
 The file `/etc/version` contains the version of the currently running firmware. The file is also copied to `/data/etc/version` so that the OS can detect version mismatches between the system (root partition) and the data partition.
 
+If the `OS_FIRMWARE_VERSIONS_STABLE`/`OS_FIRMWARE_VERSIONS_BETA` OS variables are set, their content will be used as an URL to download a JSON file with with available versions. Depending on the `OS_PRERELEASES` value, the _stable_ or the _beta_ variant will be used.
+
+The contents of the versions file is a list of objects with the following fields:
+ * `url`: a full URL to the OS image
+ * `version`: the version name
+ * `date`: the release date in the following format: `YYYY-MM-DD`
+
+The value of `OS_FIRMWARE_VERSIONS_*` variables, as well as the content of the `url` field may can contain the following placeholders:
+ * `\${platform}` - the name of the platform (board), e.g. `raspberrypi64`
+ * `\${os_prefix}` - the OS prefix, defined by the `OS_PREFIX` OS variable
+ * `\${os_short_name}` - the OS short name, defined by the `OS_SHORT_NAME` OS variable
+
 
 ## Latest Version
 
-If the `OS_FIRMWARE_LATEST_STABLE`/`OS_FIRMWARE_LATEST_BETA` OS variables are set, their conteint will be used to download a JSON file with the latest version info. Depending on the `OS_PRERELEASES` value, the _stable_ or the _beta_ variant will be used.
+If the `OS_FIRMWARE_LATEST_STABLE`/`OS_FIRMWARE_LATEST_BETA` OS variables are set, their content will be used as an URL to download a JSON file with the latest version info. Depending on the `OS_PRERELEASES` value, the _stable_ or the _beta_ variant will be used.
 
 The contents of the latest version info file is an object with the following fields:
  * `url`: a full URL to the OS image
@@ -117,7 +129,7 @@ The contents of the latest version info file is an object with the following fie
 
 Either `url` or `path` must be specified, but not both.
 
-The value of `OS_FIRMWARE_LATEST_*` variables, as well as the content of the `url` and `path` fields` may can contain the following placeholders:
+The value of `OS_FIRMWARE_LATEST_*` variables, as well as the content of the `url` and `path` fields may can contain the following placeholders:
  * `\${platform}` - the name of the platform (board), e.g. `raspberrypi64`
  * `\${os_prefix}` - the OS prefix, defined by the `OS_PREFIX` OS variable
  * `\${os_short_name}` - the OS short name, defined by the `OS_SHORT_NAME` OS variable
