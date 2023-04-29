@@ -3,6 +3,7 @@
 * [Versions](#versions)
 * [Latest Version](#latest-version)
 * [Pre-upgrade Scripts](#pre-upgrade-scripts)
+* [Initrafms Init Script](#initramfs-init-script)
 * [Post-upgrade Scripts](#post-upgrade-scripts)
 * [Partition Sizes](#partition-sizes)
 * [Rebuilding Initramfs Images](#rebuilding-initramfs-images)
@@ -156,6 +157,19 @@ The following conditions are met when these scripts are executed:
  * all environment variables from [[os.conf|os.conf]] and [[version|version]] are available
  
 If a script returns a non-zero exit code, the upgrade process is aborted.
+
+
+## Initramfs Init Script
+
+When the firmware update initramfs boots, it will execute its [`init`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay-initramfs/init) script, which will:
+
+ * mount the system SD card/eMMC partitions as needed
+ * prepare the Initramfs environment
+ * check the firmware files (normally the root partition)
+ * write the root partition using `dd`
+ * switch to normal (non-initramfs) boot
+
+As part of the Initramfs prepare step, the `/data/.fwupdate/exec_initramfs` script will be executed, if present and executable. If the script exits with non-zero status, the Initramfs process is halted. This allows for customizing whatever happens during the Initramfs step.
 
 
 ## Post-upgrade Scripts
