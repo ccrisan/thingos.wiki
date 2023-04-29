@@ -3,7 +3,7 @@
 * [Versions](#versions)
 * [Latest Version](#latest-version)
 * [Pre-upgrade Scripts](#pre-upgrade-scripts)
-* [Initrafms Init Script](#initramfs-init-script)
+* [Initramfs Init Script](#initramfs-init-script)
 * [Post-upgrade Scripts](#post-upgrade-scripts)
 * [Partition Sizes](#partition-sizes)
 * [Rebuilding Initramfs Images](#rebuilding-initramfs-images)
