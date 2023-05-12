@@ -1,8 +1,11 @@
 ## File Location And Role
 
-The file lives at `/data/etc/docker-compose.yml`. It can be provisioned using `/boot/docker-compose.yml` and uses `/etc/docker-compose.yml` as a default. The file is not present by default and should be created by the user, if a docker-compose project is needed.
+The following files are tested in this order and the first one that is found will be used to configure `docker-compose`:
+ * `/data/etc/docker-compose.yml`
+ * `/boot/docker-compose.yml`
+ * `/etc/docker-compose.yml`
 
-If the file is present, a [docker-compose](https://docs.docker.com/compose/) project will be started on your system, with the services described by it.
+If a config file is present, a [docker-compose](https://docs.docker.com/compose/) project will be started on your system, with the services described by it. The file is not present by default and should be created by the user, if a docker-compose project is needed.
 
 **Note** that the following packages are not enabled by default in thingOS and must be enabled for docker/docker-compose to work: `docker-cli`, `docker-engine`, `docker-compose` and `fuse-overlayfs`.
 
