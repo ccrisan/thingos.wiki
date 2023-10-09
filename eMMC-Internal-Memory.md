@@ -26,6 +26,7 @@ If you have initially configured your [[network connection]] by providing config
 
     toemmc /dev/mmcblk1 --net-config
 
+If you have injected [[factory defaults]] into the SD card image, they will be copied to eMMC as well by `toemmc`.
 
 ## Remarks
 
