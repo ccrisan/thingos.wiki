@@ -95,6 +95,8 @@ Here's a brief explanation of the `fwupdate` script usage:
      * `rebooting [version]`
      * `error: message`
  * `fwupdate install <version|latest|url|file>` will perform a full install of the given version, URL or local file
+ * `fwupdate auto [on|off]` controls automatic updates
+ * `fwupdate prereleases [on|off]` controls prereleases channel
 
 If the phase order is not respected (e.g. `extract` is called before `download`), the `fwupdate` script will complain about missing required files. Calling the script for the same phase twice will simply repeat the phase (e.g. redownload the OS image).
 
