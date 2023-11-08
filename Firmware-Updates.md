@@ -184,6 +184,8 @@ If the file `/usr/share/post-upgrade/post-upgrade.sh` is present and executable,
 
 Normally post-upgrade scripts do not require a network connection and are executed as early as possible. If however some of your post-upgrade scripts require a network connection, just add a `-net` suffix to the filename and the [`S52postupgradenet`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S52postupgradenet) will execute it right after the network connection is established. For example, `3.14.15-beta.2-net.sh` and `post-upgrade-net.sh` will be executed with a network connection.
 
+Similarly, If some of your post-upgrade scripts require most of the services to be running (e.g. a database), just add an `-app` suffix to the filename and the [`S79postupgradeapp`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S79postupgradeapp) will execute it right before starting the app services. For example, `3.14-app.sh` and `post-upgrade-app.sh` will be executed right before starting the app services.
+
 All output from upgrade scripts goes to `/var/log/post-upgrade.log`.
 
 
