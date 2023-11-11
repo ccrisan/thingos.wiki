@@ -23,3 +23,13 @@ If set, determines the thermal zone used to read the system temperature (e.g. `t
 ##### `MAX_TEMP`
 
 Determines the temperature threshold, in degrees Celsius, above which the system generates a panic. Disabled by default.
+
+##### `TEMP_INTERVAL`
+
+Determines how often, in seconds, to check the temperature. Defaults to `10`.
+
+##### `CHECK_INTERVAL`
+
+Determines how often, in seconds, to run the watchdog check scripts (if present and executable). Defaults to `10`.
+
+The system watchdog check script is located at `/usr/libexec/watchdog-check`, while the user watchdog check script is located at `/data/etc/watchdog-check`. They need to be executable and their exit code must be `0` if everything works fine. Other exit codes will determine a system panic.
