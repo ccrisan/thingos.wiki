@@ -32,4 +32,4 @@ Determines how often, in seconds, to check the temperature. Defaults to `10`.
 
 Determines how often, in seconds, to run the watchdog check scripts (if present and executable). Defaults to `10`.
 
-The system watchdog check script is located at `/usr/libexec/watchdog-check`, while the user watchdog check script is located at `/data/etc/watchdog-check`. They need to be executable and their exit code must be `0` if everything works fine. Other exit codes will determine a system panic.
+The system watchdog check script is located at `/usr/libexec/watchdog-check`, while the user watchdog check script is located at `/data/etc/watchdog-check`. They need to be executable and their exit code should be `0` if everything works fine. Other exit codes will determine a system panic.
