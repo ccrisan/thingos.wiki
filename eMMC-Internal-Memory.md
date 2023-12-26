@@ -32,7 +32,7 @@ If you have injected [[factory defaults]] into the SD card image, they will be c
 
 ## Autoflashing
 
-If you wish to automatically flash the eMMC when booting from an SD card, there's a [S01toemmc](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S01toemmc) init script that will check for a [[`/boot/toemmc.conf`|toemmc.conf]] file and run `toemmc` accordingly.
+If you wish to automatically flash the eMMC when booting from an SD card, there's a [`S01toemmc`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S01toemmc) init script that will check for a [`/boot/toemmc.conf`](https://github.com/ccrisan/thingos/wiki/toemmc.conf) file and run `toemmc` accordingly.
 
 
 ## Remarks
