@@ -1,5 +1,6 @@
 * [About](#about)
 * [Procedure](#procedure)
+* [Autoflashing](#autoflashing)
 * [Remarks](#remarks)
 
 
@@ -27,6 +28,12 @@ If you have initially configured your [[network connection]] by providing config
     toemmc /dev/mmcblk1 --net-config
 
 If you have injected [[factory defaults]] into the SD card image, they will be copied to eMMC as well by `toemmc`.
+
+
+## Autoflashing
+
+If you wish to automatically flash the eMMC when booting from an SD card, there's a [S01toemmc](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S01toemmc) init script that will check for a [[`/boot/toemmc.conf`|toemmc.conf]] file and run `toemmc` accordingly.
+
 
 ## Remarks
 
