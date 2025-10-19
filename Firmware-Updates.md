@@ -150,7 +150,9 @@ Each version line is a space-separated line with the following fields:
 
 ## Automatic Updates
 
-The firmware update mechanism has support for automatic firmware updates. The [crontab](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/crontabs/root) file contains a cron line that calls [`/usr/libexec/fwupdate-auto`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/libexec/fwupdate-auto) at midnight UTC. The script will only perform a firmware update if `OS_FIRMWARE_AUTO_UPDATE` from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf) is set to `true`.
+The firmware update mechanism has support for automatic firmware updates. The [crontab](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/crontabs/root) file contains a cron line that calls [`/usr/libexec/fwupdate-auto`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/libexec/fwupdate-auto) at midnight UTC. The script will only perform a firmware update if `OS_FIRMWARE_AUTO_UPDATE` from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf) is set to `true` and `OS_DEBUG` is `false`.
+
+Additionally, if a `/usr/libexec/fwupdate-auto-hook` file exists and is executable, it will be executed *before* and if its exit code is non-zero, an OS reboot is ensured afterwards. The purpose of this script is to perform automatic firmware updates on other parts of the system, if necessary.
 
 
 ## Pre-upgrade Scripts
