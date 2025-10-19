@@ -2,6 +2,7 @@
 * [The `fwupdate` Command](#the-fwupdate-command)
 * [Versions](#versions)
 * [Latest Version](#latest-version)
+* [Automatic Updates](#automatic-updates)
 * [Pre-upgrade Scripts](#pre-upgrade-scripts)
 * [Initramfs Init Script](#initramfs-init-script)
 * [Post-upgrade Scripts](#post-upgrade-scripts)
@@ -145,6 +146,11 @@ Each version line is a space-separated line with the following fields:
  * the version name
  * the full URL to the OS image
  * the release date in the following format: `YYYY-MM-DD`
+
+
+## Automatic Updates
+
+The firmware update mechanism has support for automatic firmware updates. The [crontab](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/crontabs/root) file contains a cron line that calls [`/usr/libexec/fwupdate-auto`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/usr/libexec/fwupdate-auto) at midnight UTC. The script will only perform a firmware update if `OS_FIRMWARE_AUTO_UPDATE` from [`os.conf`](https://github.com/ccrisan/thingos/wiki/os.conf) is set to `true`.
 
 
 ## Pre-upgrade Scripts
