@@ -154,6 +154,8 @@ The firmware update mechanism has support for automatic firmware updates. The [c
 
 Additionally, if a `/usr/libexec/fwupdate-auto-hook` file exists and is executable, it will be executed *before* and if its exit code is non-zero, an OS reboot is ensured afterwards. The purpose of this script is to perform automatic firmware updates on other parts of the system, if necessary.
 
+When dealing with large fleets of devices, simultaneous checks for new firmware versions at a specific hour can be problematic for the infrastructure. Therefore, the automatic firmware update checker script will delay the actual check by a random period of time between 0 and 23 hours.
+
 
 ## Pre-upgrade Scripts
 
