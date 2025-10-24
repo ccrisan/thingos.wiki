@@ -1,6 +1,6 @@
 ## File Location And Role
 
-The following files are tested in this order and the first one that is found will be used to configure `docker compose`:
+The following files are tested for presence and are used, in this order, to configure `docker compose`:
  * `/data/etc/docker-compose.yml`
  * `/boot/docker-compose.yml`
  * `/etc/docker-compose.yml`
