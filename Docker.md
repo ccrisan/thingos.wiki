@@ -16,7 +16,6 @@ To have Docker built on your OS, simply enable the following packages:
 
  * `docker-engine`
  * `docker-cli`
- * `docker-compose` (optional)
  * `fuse-overlayfs`
 
 Docker Engine will automatically be started by the [`S60dockerd`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S60dockerd) init script.
