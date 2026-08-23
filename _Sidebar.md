@@ -44,6 +44,7 @@
  * [[static_ip.conf]]
  * [[sysctl.conf]]
  * [[toemmc.conf]]
+ * [[udev.rules]]
  * [[version]]
  * [[watchdog.conf]]
  * [[wpa_supplicant.conf]]
