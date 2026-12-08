@@ -11,17 +11,19 @@ If the file is present, the [dnsmasq](http://www.thekelleys.org.uk/dnsmasq/doc.h
 
 **Note** that `dnsmasq` package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
-See also [[captive-portal.conf]].
+The file always starts `dnsmasq`, as a plain service. The captive portal does not use this file, and won't start while it is present. For an access point that only runs while the unit is not configured, use [[captive-portal.conf]] and don't create this file.
+
+The init script gives the `interface=` interface the `.1` address of the `dhcp-range` subnet (e.g. `192.168.27.1`).
 
 ## File Format
 
 [Here](http://www.thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html#lbAF) are some details on the file format.
 
-The file is first preprocessed and any environment variables of the form `$var` or `${var}` are replaced. You can use any variables exported by [`/etc/init.d/base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base), which include all [[os.conf]] variables and others such as `HOSTNAME, `BOARD_SN` and `BOARD_NAME`.
+The file is first preprocessed and any environment variables of the form `$var` or `${var}` are replaced. You can use any variables exported by [`/etc/init.d/base`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/base), which include all [[os.conf]] variables and others such as `HOSTNAME`, `BOARD_SN` and `BOARD_NAME`.
 
 ## Example
 
-Following is a simple example of a dnsmasq configuration that will enable the DHCP server on the `wlan0` interface, offering IP addresses in the range of `192.168.27.50` to `192.168.27.150`, valid for 24 hours:
+Following is a simple example of a dnsmasq configuration that will enable the DHCP server on the `${OS_AP}` interface, offering IP addresses in the range of `192.168.27.50` to `192.168.27.150`, valid for 24 hours:
 
     interface=${OS_AP}
     dhcp-range=192.168.27.50,192.168.27.150,24h

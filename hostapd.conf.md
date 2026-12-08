@@ -9,9 +9,11 @@ The file is not present by default and should be created by the user, if `hostap
 
 If the file is present, the [hostapd](https://w1.fi/hostapd/) daemon will be started to enable the *Wi-Fi access point* on your system.
 
+At boot, an `apN` interface is created for each `wlanN` interface. So `${OS_AP}` (`ap0` by default) must follow that name. The access point also needs an IP address. Use a [[dnsmasq.conf]] or a static IP for that.
+
 **Note** that `hostapd` package is not enabled by default in thingOS. You'll need to enable it in your configurations to have this functionality.
 
-See also [[captive-portal.conf]].
+The file always starts `hostapd`, as a plain service. The captive portal does not use this file, and won't start while it is present. For an access point that only runs while the unit is not configured, use [[captive-portal.conf]] and don't create this file.
 
 ## File Format
 
@@ -21,7 +23,7 @@ The file is first preprocessed and any environment variables of the form `$var` 
 
 ## Example
 
-Following is a simple example of a hostapd configuration that will create an access point with network name `myssid`, key `12345678` and WPA2 encryption, on channel 1:
+Following is a simple example of a hostapd configuration that will create an access point with network name `${OS_PREFIX}-${BOARD_SN}`, key `12345678` and WPA2 encryption, on channel 1, on the `${OS_AP}` interface:
 
     ssid=${OS_PREFIX}-${BOARD_SN}
     wpa_passphrase=12345678

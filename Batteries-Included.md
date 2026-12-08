@@ -32,7 +32,9 @@ The wireless connection is handled by the `wpa_supplicant` daemon. The [`S35wifi
 
 ## WiFi Access Point
 
-The wireless access point is handled by the `hostapd` daemon. The [`S33hostapd`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S33hostapd) init script starts and monitors the daemon, if the [`hostapd.conf`](https://github.com/ccrisan/thingos/wiki/hostapd.conf) configuration file is present.
+The wireless access point is handled by the `hostapd` daemon. The [`S44hostapd`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S44hostapd) init script starts the daemon, if the [`hostapd.conf`](https://github.com/ccrisan/thingos/wiki/hostapd.conf) configuration file is present.
+
+For a captive portal that only runs while the unit is not configured, see the [`S44captiveportal`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S44captiveportal) init script and [`captive-portal.conf`](https://github.com/ccrisan/thingos/wiki/captive-portal.conf).
 
 Keep in mind however that:
 
@@ -60,6 +62,8 @@ TODO
 ## DHCP Server
 
 The DHCP server is handled by the `dnsmasq` daemon. The [`S45dnsmasq`](https://github.com/ccrisan/thingos/blob/main/board/common/overlay/etc/init.d/S45dnsmasq) init script starts the daemon, if the [`dnsmasq.conf`](https://github.com/ccrisan/thingos/wiki/dnsmasq.conf) configuration file is present.
+
+The captive portal runs its own `dnsmasq`, configured by [`captive-portal.conf`](https://github.com/ccrisan/thingos/wiki/captive-portal.conf).
 
 **Note** that `dnsmasq` package is not enabled by default in thingOS.
 
